@@ -17,6 +17,15 @@ const handleResponse = async (res) => {
 };
 
 export const api = {
+  sendContactMessage: async (messageData) => {
+    const res = await fetch(`${API_URL}/contact`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(messageData)
+    });
+    return handleResponse(res);
+  },
+
   // Auth
   signup: async (userData) => {
     const res = await fetch(`${API_URL}/auth/signup`, {

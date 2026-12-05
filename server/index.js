@@ -24,9 +24,67 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}[character]));
+
+const sendIyonicMailerEmail = async ({ to, subject, text, html }) => {
+  const apiKey = process.env.IYONIC_MAILER_API_KEY;
+  if (!apiKey) throw new Error('IyonicMailer is not configured');
+
+  const response = await fetch(`${process.env.IYONIC_MAILER_API_URL || 'https://api.iyonicorp.com/api/mailer/v1'}/send`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+    },
+    body: JSON.stringify({ to, subject, text, html }),
+  });
+
+  if (!response.ok) {
+    const error = new Error(`IyonicMailer request failed with status ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+
+  return response.json();
+};
+
 // --- Health Check ---
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
+});
+
+app.post('/api/contact', async (req, res) => {
+  const { firstName, lastName, email, inquiryType, message } = req.body || {};
+  const normalizedFirstName = typeof firstName === 'string' ? firstName.trim() : '';
+  const normalizedLastName = typeof lastName === 'string' ? lastName.trim() : '';
+  const fullName = [normalizedFirstName, normalizedLastName].filter(Boolean).join(' ');
+  const normalizedEmail = String(email || '').trim();
+  const normalizedMessage = String(message || '').trim();
+
+  if (!normalizedFirstName || !normalizedLastName || !/^\S+@\S+\.\S+$/.test(normalizedEmail) || !normalizedMessage) {
+    return res.status(400).json({ error: 'Please provide your name, a valid email address, and a message.' });
+  }
+  if (fullName.length > 120 || normalizedEmail.length > 254 || normalizedMessage.length > 5000) {
+    return res.status(400).json({ error: 'Your message is too long.' });
+  }
+
+  const safeInquiryType = String(inquiryType || 'General Inquiry').trim().slice(0, 80);
+  const text = `New contact inquiry\n\nName: ${fullName}\nEmail: ${normalizedEmail}\nInquiry type: ${safeInquiryType}\n\n${normalizedMessage}`;
+  const html = `<h2>New contact inquiry</h2><p><strong>Name:</strong> ${escapeHtml(fullName)}</p><p><strong>Email:</strong> ${escapeHtml(normalizedEmail)}</p><p><strong>Inquiry type:</strong> ${escapeHtml(safeInquiryType)}</p><p>${escapeHtml(normalizedMessage).replace(/\n/g, '<br>')}</p>`;
+
+  try {
+    await sendIyonicMailerEmail({ to: 'concierge@shabil.com', subject: `Website inquiry: ${safeInquiryType}`, text, html });
+    res.status(202).json({ message: 'Your message has been sent.' });
+  } catch (error) {
+    console.error('[MAILER] Contact email failed:', error.message);
+    res.status(502).json({ error: 'We could not send your message right now. Please try again later.' });
+  }
 });
 
 // --- Authentication ---

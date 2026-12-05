@@ -1,8 +1,26 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, MapPin, Phone, Instagram } from 'lucide-react'
+import { api } from '../utils/api'
 
 const Contact = () => {
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', inquiryType: 'General Inquiry', message: '' })
+  const [status, setStatus] = useState({ submitting: false, message: '', error: false })
+
+  const updateField = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }))
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setStatus({ submitting: true, message: '', error: false })
+    try {
+      const result = await api.sendContactMessage(form)
+      setStatus({ submitting: false, message: result.message || 'Your message has been sent.', error: false })
+      setForm({ firstName: '', lastName: '', email: '', inquiryType: 'General Inquiry', message: '' })
+    } catch (error) {
+      setStatus({ submitting: false, message: error.message || 'We could not send your message. Please try again.', error: true })
+    }
+  }
+
   return (
     <div className="pt-32 pb-20">
       <div className="max-w-7xl mx-auto px-6">
@@ -67,24 +85,24 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div className="bg-gray-50 p-8 md:p-12 rounded-sm shadow-sm">
-            <form className="space-y-8">
+            <form className="space-y-8" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500">First Name</label>
-                  <input type="text" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors" />
+                  <input required name="firstName" value={form.firstName} onChange={updateField} type="text" autoComplete="given-name" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Last Name</label>
-                  <input type="text" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors" />
+                  <input required name="lastName" value={form.lastName} onChange={updateField} type="text" autoComplete="family-name" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Email Address</label>
-                <input type="email" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors" />
+                <input required name="email" value={form.email} onChange={updateField} type="email" autoComplete="email" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Inquiry Type</label>
-                <select className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors appearance-none">
+                <select name="inquiryType" value={form.inquiryType} onChange={updateField} className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors appearance-none">
                   <option>General Inquiry</option>
                   <option>Press & Media</option>
                   <option>Wholesale</option>
@@ -93,9 +111,10 @@ const Contact = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Message</label>
-                <textarea rows="4" className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                <textarea required name="message" value={form.message} onChange={updateField} rows="4" maxLength={5000} className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
               </div>
-              <button type="submit" className="w-full bg-primary text-white py-6 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-colors">Send Message</button>
+              {status.message && <p role="status" aria-live="polite" className={status.error ? 'text-sm text-red-700' : 'text-sm text-green-700'}>{status.message}</p>}
+              <button disabled={status.submitting} type="submit" className="w-full bg-primary text-white py-6 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-colors disabled:opacity-60">{status.submitting ? 'Sending…' : 'Send Message'}</button>
             </form>
           </div>
         </div>
