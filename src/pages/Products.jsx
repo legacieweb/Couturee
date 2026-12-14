@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { products as localProducts } from '../data/products'
-import { api } from '../utils/api'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Search, ChevronRight, Loader2 } from 'lucide-react'
 import { categories } from '../components/CollectionsNavBar'
@@ -39,15 +38,7 @@ const Products = ({ forcedCategory }) => {
 
   useEffect(() => {
     setProducts(localProducts)
-    api.getProducts()
-      .then((catalog) => {
-        if (Array.isArray(catalog) && catalog.length > 0) setProducts(catalog.map((product) => ({
-          ...product,
-          shippingTime: localProducts.find((localProduct) => String(localProduct.id) === String(product.id))?.shippingTime,
-        })))
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false))
+    setLoading(false)
   }, [])
 
   useEffect(() => {

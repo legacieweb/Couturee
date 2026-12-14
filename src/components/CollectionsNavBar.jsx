@@ -5,5 +5,6 @@ export const categories = [
   { name: 'DRESSES', slug: 'dresses' },
   { name: 'JUMPSUITS', slug: 'jumpsuits' },
   { name: 'BOTTOMS', slug: 'bottoms' },
-  { name: 'BAGS', slug: 'bags' }
+  { name: 'BAGS', slug: 'bags' },
+  { name: 'SETS', slug: 'sets' }
 ]

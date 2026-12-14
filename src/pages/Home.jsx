@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { products as localProducts } from '../data/products'
-import { api } from '../utils/api'
 import { ArrowUpRight, Globe, Award, Sparkles } from 'lucide-react'
 
 const getPriceRange = (variants) => {
@@ -14,13 +13,7 @@ const getPriceRange = (variants) => {
 }
 
 const Home = () => {
-  const [products, setProducts] = useState(localProducts)
-
-  useEffect(() => {
-    api.getProducts().then((catalog) => {
-      if (Array.isArray(catalog) && catalog.length > 0) setProducts(catalog)
-    }).catch(() => {})
-  }, [])
+  const products = localProducts
   return (
     <div className="bg-white">
       <section className="relative min-h-[min(820px,100svh)] overflow-hidden bg-[#f5f4ef] pt-20 md:pt-28">

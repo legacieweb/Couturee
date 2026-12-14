@@ -1,4 +1,4 @@
-import { query } from './db.js';
+import { query, withTransaction } from './db.js';
 import { products } from '../src/data/products.js';
 import fs from 'fs';
 import path from 'path';
@@ -15,14 +15,18 @@ const seed = async () => {
     await query(schema);
     console.log('Schema initialized successfully.');
 
-    console.log('Seeding products...');
-    for (const product of products) {
-      try {
-        await query(
-          'INSERT INTO products (name, price, description, category, gender, rating, images, variants) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
+    console.log('Syncing database catalog to src/data/products.js...');
+    await withTransaction(async (client) => {
+      const catalogIds = products.map((product) => product.id);
+      for (const product of products) {
+        const prices = product.variants.flatMap((variant) => variant.prices || []).map(Number);
+        const price = Math.min(...prices);
+        await client.query(
+          'INSERT INTO products (id, name, price, description, category, gender, rating, images, variants) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, price = EXCLUDED.price, description = EXCLUDED.description, category = EXCLUDED.category, gender = EXCLUDED.gender, rating = EXCLUDED.rating, images = EXCLUDED.images, variants = EXCLUDED.variants',
           [
+            product.id,
             product.name,
-            product.price,
+            price,
             product.description,
             product.category,
             product.gender,
@@ -31,12 +35,11 @@ const seed = async () => {
             JSON.stringify(product.variants)
           ]
         );
-        console.log(`Inserted ${product.name}`);
-      } catch (error) {
-        console.error(`Error inserting ${product.name}:`, error.message);
       }
-    }
-    console.log('Seeding completed.');
+      await client.query('DELETE FROM products WHERE id <> ALL($1::int[])', [catalogIds]);
+      await client.query("SELECT setval(pg_get_serial_sequence('products', 'id'), COALESCE((SELECT MAX(id) FROM products), 1), true)");
+    });
+    console.log(`Catalog synchronized: ${products.length} products; database-only entries removed.`);
   } catch (error) {
     console.error('Initialization/Seeding failed:', error.message);
   } finally {

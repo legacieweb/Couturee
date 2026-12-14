@@ -1,5 +1,5 @@
 export const products = [
-  // TOPS (2 products)
+  // TOPS (4 products)
   {
     id: 1,
     name: "Red Match Day Rugby Football Graphic Thermal Knitting Top",
@@ -124,7 +124,7 @@ export const products = [
     rating: 5.0
   },
 
-  // DRESS (4 products)
+  // DRESSES (7 products)
   {
     id: 9,
     name: "Halter Strapless Dresses For Women Solid Pleated Skirt Summer Beach Sundress",
@@ -308,7 +308,7 @@ export const products = [
     rating: 4.7
   },
 
-  // BAGS (4 products)
+  // BAGS (7 products)
   {
     id: 17,
     name: "Women's All-match European And American Retro Large-capacity Handbag",
@@ -653,10 +653,10 @@ export const products = [
     variants: [
       { id: 'v30-1', color: 'Blue', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 1 },
             { id: 'v30-2', color: 'Apricot', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 2 },
-      { id: 'v30-1', color: 'Black', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 3 },
-      { id: 'v30-1', color: 'Fluorescent Yellow', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 4 },
-      { id: 'v30-1', color: 'White', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 5 },
-      { id: 'v30-1', color: 'Wine Red', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 6 },
+      { id: 'v30-3', color: 'Black', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 3 },
+      { id: 'v30-4', color: 'Fluorescent Yellow', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 4 },
+      { id: 'v30-5', color: 'White', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 5 },
+      { id: 'v30-6', color: 'Wine Red', sizes: 'S,M,L,XL,2XL,3XL', prices: [39,39,39,39,39,39], stocks: [14, 10, 8, 6,7,63], imageIndex: 6 },
 
 
 
@@ -826,6 +826,118 @@ export const products = [
       { id: 'v36-3', color: 'Yellow', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 2 },
       { id: 'v36-4', color: 'White', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 3 },
       { id: 'v36-5', color: 'Purple', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 4 },
+
+    ],
+    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 37,
+    name: "Spider webTank Tops Kawaii Tank Tops Gothic Tank Tops Punk Tank Tops Dark Tops Street Tank Tops aesthetic Tank Tops y2k Tops",
+    description: "Make a bold statement with this Spider Web Tank Top, designed for effortless Y2K, gothic, and punk street style. Crafted from a soft, stretchy, and breathable fabric blend, this versatile piece features a striking web graphic that hugs your silhouette for a flattering fit.",
+    images: [
+      "https://cf.cjdropshipping.com/1621825158177.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1621825158168.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1621825158169.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1621825158161.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v37-1', color: 'White', sizes: 'S,M,L', prices: [18, 18, 18], stocks: [15, 12, 8], imageIndex: 0 },
+            { id: 'v37-2', color: 'Red', sizes: 'S,M,L', prices: [18, 18, 18], stocks: [15, 12, 8], imageIndex: 1},
+
+
+    ],
+    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+  // SETS (2 products)
+     {
+    id: 38,
+    name: "Women's Knitted Asymmetric Sweater Set Casual Two Piece Outfit With Irregular Hem Design For Daily Clothing",
+    description: "Made from a cozy, soft-touch knit, this two-piece outfit pairs a stylish irregular-hem top with matching bottoms for an effortlessly modern silhouette. Wear them together for an instant, polished look, or style each piece separately to get more mileage out of your everyday wardrobe.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/09/03/02/1c605021-dd39-4c79-97f0-2fc6bc678f0d.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/09/03/02/216793f9-14fd-4d67-9689-ba9f2e55dfea.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/09/03/02/03c17a2f-8217-4c7d-b460-cfcafa61cfa3.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/09/03/02/df867e27-d999-4775-a4b8-b77154408918.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/12/05/fae7d226-26c7-4329-9a8a-ca46d9e2798b.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/21/07/47ffff42-e5e5-4444-8feb-c25f27245cce.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/12/05/8c5e0438-1fbe-444a-a462-cce2cfb0ce9a.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/09/03/02/76b18140-19ed-4e0d-8879-1629a4c35934.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/09/03/02/bd6072a3-15aa-4677-bc1d-73cb0e297b45.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/21/07/a8b4a436-45c7-41d9-9e8f-3d6e685934ae.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/21/07/9381d663-6ca5-407f-ba3e-163170c82449.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/12/01/6725c658-d8a6-4cd9-9167-ae6442184349.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/12/05/f2fe48fe-a858-40e7-ae0e-f90d5e6fa620.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/12/05/7acb562f-ba05-495c-8a34-cf32120a6227.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800"
+    ],
+    variants: [
+      { id: 'v38-1', color: 'Wine Red', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 0 },
+      { id: 'v38-2', color: 'Apricot', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 1 },
+      { id: 'v38-3', color: 'Army Green', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 2 },
+      { id: 'v38-4', color: 'Black', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 3 },
+      { id: 'v38-5', color: 'Dark brown', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 4 },
+      { id: 'v38-6', color: 'Dark gray', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 5 },
+      { id: 'v38-7', color: 'Emerald green', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 6 },
+      { id: 'v38-8', color: 'Gray', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 7 },
+      { id: 'v38-9', color: 'Light Blue', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 8 },
+      { id: 'v38-10', color: 'Milky white', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 9 },
+      { id: 'v38-11', color: 'Navy Blue', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 10 },
+      { id: 'v38-12', color: 'Orange', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 11 },
+      { id: 'v38-13', color: 'Purple', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 12 },
+      { id: 'v38-14', color: 'Yellow', sizes: 'S,M,L,XL,XXL,3XL', prices: [51,51,51,51,51,51], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 13 },
+
+
+    ],
+    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Sets",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 39,
+    name: "Fashion Casual Set",
+    description: "A lightweight matching top and trouser set made for effortless everyday dressing. Pair together or mix each piece with your wardrobe favourites.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/49f0b13c-122f-4235-b3bd-b846530a88dc.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://cf.cjdropshipping.com/quick/product/e979a942-f15b-4853-954f-7a72ceb66be3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/e07476db-1b98-4d41-bd23-d0d9e0f1061b.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/ab6c50e2-7697-42b1-a488-0da36adcc296.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/42c5a942-1beb-4272-b5fb-01598924d474.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/0af3eaf2-bc5b-49ef-b182-414e236f5c65.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/ffcfc58d-7905-48d7-a2ae-20e39f358483.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/6f4bf29c-e6c3-4a77-b22b-9214e20f3648.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/fafdd341-fb1f-433e-bd17-ada4fffe35ab.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/a3aa6678-48b6-4a30-b161-bcdc95081fde.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v39-1', color: 'Silver Gray', sizes: 'S,M,L,XL,XXL', prices: [44, 44, 44, 44,44], stocks: [12, 10, 8, 6,3], imageIndex: 0 },
+      { id: 'v39-2', color: 'Rose Red', sizes: 'S,M,L,XL,XXL', prices: [44, 44, 44, 44,44], stocks: [12, 10, 8, 6,3], imageIndex: 1 }
+    ],
+    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Sets",
+    gender: "female",
+    rating: 4.7
+  },
+    {
+    id: 40,
+    name: "Multicolor Round Neck Abstract Long-Sleeved Tops and Tops",
+    description: "Crafted from a soft, breathable fabric for all-day comfort, this versatile piece features a vibrant abstract print and a classic crew neckline that flatters any look. Easily dress it up with tailored trousers or keep it casual with your favorite denim for effortless, eye-catching style every day.",
+    images: [
+      "https://cf.cjdropshipping.com/299da0ec-97e1-482d-9fc3-bb501afb1a33.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/f5bfd03f-b5ff-49b1-ac0b-068678c71119.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/8255da46-a99a-4eee-bf8d-4b2f2b863e2a.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/30533923-c59d-4ba0-a870-7caed297eda7.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v40-1', color: 'Yellow', sizes: 'S,M,L,XL,XXL,3XL', prices: [22,22,22,22,22,22], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 0 },
+            { id: 'v40-2', color: 'Blue', sizes: 'S,M,L,XL,XXL,3XL', prices: [22,22,22,22,22,22], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 1 },
+      { id: 'v40-3', color: 'Red', sizes: 'S,M,L,XL,XXL,3XL', prices: [22,22,22,22,22,22], stocks: [15, 12, 8, 6, 4, 2], imageIndex: 2 },
+
 
     ],
     shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },

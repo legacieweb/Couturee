@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { products } from '../data/products'
-import { api } from '../utils/api'
 import { categorySizeGuides } from '../data/sizeGuides'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plus, Share2, Info, Check, X } from 'lucide-react'
@@ -37,15 +36,6 @@ useEffect(() => {
       }
     }
     applyProduct(localProduct)
-    api.getProducts()
-      .then((catalog) => {
-        const remoteProduct = catalog.find((entry) => String(entry.id) === String(id))
-        applyProduct(remoteProduct ? {
-          ...remoteProduct,
-          shippingTime: remoteProduct.shippingTime || localProduct?.shippingTime,
-        } : localProduct)
-      })
-      .catch(() => applyProduct(localProduct))
   }, [id])
 
   const nextImage = () => {
@@ -82,6 +72,7 @@ if (!product) return null
       addToCart(product, currentVariant, quantity, currentPrice, selectedColor, selectedSize);
       navigate('/checkout');
     }
+  };
 
   const handleShare = async () => {
     try {
@@ -95,7 +86,6 @@ if (!product) return null
     } catch (error) {
       if (error.name !== 'AbortError') setShareMessage('Unable to share this product right now.')
     }
-  }
   };
 
   return (
