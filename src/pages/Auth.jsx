@@ -206,9 +206,9 @@ const Auth = () => {
 
               {isLogin && (
                 <div className="flex justify-end">
-                  <button type="button" className="text-[10px] font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors">
-                    Reset Password?
-                  </button>
+                  <Link to="/contact" className="text-[10px] font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors">
+                    Need help signing in?
+                  </Link>
                 </div>
               )}
 

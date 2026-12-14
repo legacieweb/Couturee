@@ -806,4 +806,31 @@ export const products = [
     gender: "female",
     rating: 4.7
   },
+    {
+    id: 36,
+    name: "Amazon Cross-Border Summer New Tops Women's European And American Fashion Ruffled Tube Top Halterneck Sexy Hot Girl Tops",
+    description: "This Amazon cross-border summer new tops for women feature a stylish and trendy design that is perfect for the European and American fashion scene. The ruffled tube top halterneck adds a touch of elegance and femininity, making it a must-have for any hot girl looking to make a statement this summer.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/3cb049ed-e337-4439-b398-cb0659257ba3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/bd8699c4-5721-4da6-84b3-f9bbcf49c7d1.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/fb384fbd-1be5-4a7a-b0ab-e7f47b7ce078.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/a15c1e0f-09a6-4595-8b92-57a1db86b134.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/b1248ab7-dbeb-4a7d-8f39-d7827a77a915.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/88ef998f-09f4-49ae-a124-0cd88057c3af.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/4d4d9700-9609-4c70-a308-0ed08bb6a6b3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/2b94437c-f188-40ea-ab0e-7705d8fa674d.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v36-1', color: 'Blue', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 0 },
+            { id: 'v36-2', color: 'Black', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 1},
+      { id: 'v36-3', color: 'Yellow', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 2 },
+      { id: 'v36-4', color: 'White', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 3 },
+      { id: 'v36-5', color: 'Purple', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 4 },
+
+    ],
+    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
 ];

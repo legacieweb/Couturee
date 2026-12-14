@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { products } from '../data/products'
+import { api } from '../utils/api'
 import { categorySizeGuides } from '../data/sizeGuides'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plus, Share2, Info, Check, X } from 'lucide-react'
@@ -19,12 +20,14 @@ const ProductDetails = () => {
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false)
   const [activeAccordion, setActiveAccordion] = useState('details')
   const [addedToCart, setAddedToCart] = useState(false)
+  const [shareMessage, setShareMessage] = useState('')
 
 useEffect(() => {
-    const foundProduct = products.find(p => p.id === parseInt(id))
-    if (foundProduct) {
+    const localProduct = products.find(p => String(p.id) === String(id))
+    const applyProduct = (foundProduct) => {
+      if (!foundProduct) return
       setProduct(foundProduct)
-      if (foundProduct.variants.length > 0) {
+      if (foundProduct.variants?.length > 0) {
         const firstVariant = foundProduct.variants[0]
         const firstSizes = firstVariant.sizes.split(',').map(s => s.trim())
         setSelectedSize(firstSizes[0])
@@ -33,6 +36,16 @@ useEffect(() => {
         setSelectedImage(firstVariant.imageIndex !== undefined ? firstVariant.imageIndex : 0)
       }
     }
+    applyProduct(localProduct)
+    api.getProducts()
+      .then((catalog) => {
+        const remoteProduct = catalog.find((entry) => String(entry.id) === String(id))
+        applyProduct(remoteProduct ? {
+          ...remoteProduct,
+          shippingTime: remoteProduct.shippingTime || localProduct?.shippingTime,
+        } : localProduct)
+      })
+      .catch(() => applyProduct(localProduct))
   }, [id])
 
   const nextImage = () => {
@@ -58,7 +71,7 @@ if (!product) return null
 
   const handleAddToCart = () => {
     if (inStock && currentVariant) {
-      addToCart(product, currentVariant, quantity, currentPrice, selectedColor);
+      addToCart(product, currentVariant, quantity, currentPrice, selectedColor, selectedSize);
       setAddedToCart(true);
       setTimeout(() => setAddedToCart(false), 3000);
     }
@@ -66,9 +79,23 @@ if (!product) return null
 
   const handleBuyNow = () => {
     if (inStock && currentVariant) {
-      addToCart(product, currentVariant, quantity, currentPrice, selectedColor);
+      addToCart(product, currentVariant, quantity, currentPrice, selectedColor, selectedSize);
       navigate('/checkout');
     }
+
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.name, url: window.location.href })
+      } else {
+        await navigator.clipboard.writeText(window.location.href)
+        setShareMessage('Product link copied.')
+        window.setTimeout(() => setShareMessage(''), 2500)
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') setShareMessage('Unable to share this product right now.')
+    }
+  }
   };
 
   return (
@@ -139,10 +166,11 @@ if (!product) return null
                     <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-4 block">Signature Collection</span>
                     <h1 className="text-5xl font-black elegant-font tracking-tighter leading-[0.9] uppercase">{product.name}</h1>
                   </div>
-                  <button className="h-12 w-12 border border-gray-100 flex items-center justify-center rounded-full hover:bg-gray-50 transition-all">
+                  <button onClick={handleShare} aria-label="Share this product" className="h-12 w-12 border border-gray-100 flex items-center justify-center rounded-full hover:bg-gray-50 transition-all">
                     <Share2 size={18} strokeWidth={1.5} />
                   </button>
                 </div>
+                {shareMessage && <p role="status" className="-mt-4 text-xs text-gray-500">{shareMessage}</p>}
                 
 <div className="flex items-end space-x-4 mb-8">
                     <p className="text-3xl font-black elegant-font">$ {currentPrice?.toLocaleString()}</p>
@@ -151,7 +179,7 @@ if (!product) return null
 
                 <div className="p-6 bg-gray-50 border-l-2 border-accent mb-10">
                   <p className="text-sm italic text-gray-600 leading-relaxed font-serif">
-                    "A masterclass in silhouette and texture. This piece embodies the soul of modern Nairobi luxury." 
+                    "A masterclass in silhouette and texture. This piece brings a confident, contemporary feel to your wardrobe."
                     <span className="block mt-2 text-[10px] font-bold uppercase tracking-widest text-primary">— Maison Note</span>
                   </p>
                 </div>
@@ -277,7 +305,7 @@ if (!product) return null
                 {[
                   { id: 'details', label: 'Artisanal Details', content: product.description },
                   { id: 'care', label: 'Composition & Care', content: '100% Premium Kenya Silk. Dry clean only. Handle with extreme care to preserve the hand-beaded elements.' },
-                  { id: 'shipping', label: 'Delivery & Returns', content: 'Complimentary shipping within Nairobi. Worldwide express shipping available. 14-day return policy for unused pieces.' }
+                  { id: 'shipping', label: 'Delivery & Returns', content: 'Available delivery destinations and estimates are shown at checkout for this item. See our shipping and returns policies for more information.' }
                 ].map((item) => (
                   <div key={item.id} className="border-b border-gray-100 pb-6">
                     <button 
@@ -435,18 +463,16 @@ if (!product) return null
                   {/* Bespoke CTA */}
                   <div className="pt-12 border-t border-gray-100">
                     <div className="p-8 bg-primary text-white text-center space-y-6">
-                      <h4 className="text-xl font-black elegant-font uppercase tracking-tighter">Bespoke Fit</h4>
+                      <h4 className="text-xl font-black elegant-font uppercase tracking-tighter">Need help with sizing?</h4>
                       <p className="text-xs font-serif italic text-gray-300 leading-relaxed">
-                        If our standard sizes do not reflect your form, our Master Tailors offer private consultations for a perfect, personalized fit.
+                        Our team can help you choose a size or answer questions about this piece before you order.
                       </p>
-                      <button className="w-full py-4 bg-white text-primary text-[10px] font-bold uppercase tracking-[0.4em] hover:bg-accent hover:text-white transition-all">
-                        Request Fitting
-                      </button>
+                      <Link to="/contact" className="block w-full py-4 bg-white text-primary text-[10px] font-bold uppercase tracking-[0.4em] hover:bg-accent hover:text-white transition-all">Ask our team</Link>
                     </div>
                   </div>
 
                   <div className="py-8 text-center">
-                    <p className="text-[8px] font-bold uppercase tracking-[0.5em] text-gray-300">SHABIL Nairobi • Artisanal Precision</p>
+                    <p className="text-[8px] font-bold uppercase tracking-[0.5em] text-gray-300">SHABIL • A considered edit</p>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, MapPin, Phone, Instagram } from 'lucide-react'
+import { Mail, ShoppingBag, Instagram } from 'lucide-react'
 import { api } from '../utils/api'
 
 const Contact = () => {
@@ -43,18 +43,14 @@ const Contact = () => {
                   <Mail size={20} className="text-primary" />
                   <span>concierge@shabil.com</span>
                 </div>
-                <div className="flex items-center space-x-6 text-lg text-gray-600">
-                  <Phone size={20} className="text-primary" />
-                  <span>+254 700 000 000</span>
-                </div>
               </div>
             </div>
 
             <div>
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent mb-8">Our Maison</h2>
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent mb-8">Shop online</h2>
               <div className="flex items-start space-x-6 text-lg text-gray-600">
-                <MapPin size={20} className="text-primary mt-1 flex-shrink-0" />
-                <span>Nairobi Design District, <br />Westlands, Nairobi, Kenya</span>
+                <ShoppingBag size={20} className="text-primary mt-1 flex-shrink-0" />
+                <span>We’re an online store, so there’s no showroom to visit. Browse and order anytime, then contact us if you need help.</span>
               </div>
             </div>
 

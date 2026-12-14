@@ -17,6 +17,11 @@ const handleResponse = async (res) => {
 };
 
 export const api = {
+  getHealth: async () => {
+    const res = await fetch(`${API_URL}/health`);
+    return handleResponse(res);
+  },
+
   sendContactMessage: async (messageData) => {
     const res = await fetch(`${API_URL}/contact`, {
       method: 'POST',
@@ -52,6 +57,14 @@ export const api = {
   createProduct: async (productData) => {
     const res = await fetch(`${API_URL}/products`, {
       method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(productData)
+    });
+    return handleResponse(res);
+  },
+  updateProduct: async (productId, productData) => {
+    const res = await fetch(`${API_URL}/products/${productId}`, {
+      method: 'PATCH',
       headers: getHeaders(),
       body: JSON.stringify(productData)
     });
@@ -117,6 +130,14 @@ export const api = {
     const res = await fetch(`${API_URL}/users/${userId}`, {
       method: 'DELETE',
       headers: getHeaders()
+    });
+    return handleResponse(res);
+  },
+  updateProfile: async (userId, profileData) => {
+    const res = await fetch(`${API_URL}/users/${userId}`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(profileData)
     });
     return handleResponse(res);
   },

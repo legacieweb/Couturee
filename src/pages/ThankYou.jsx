@@ -6,7 +6,7 @@ import { CheckCircle, ArrowRight, Instagram, Mail } from 'lucide-react'
 const ThankYou = () => {
   const location = useLocation()
   const order = location.state?.order
-  const orderNumber = order?.order_number || `ORD-${Math.floor(Math.random() * 90000) + 10000}`
+  const orderNumber = order?.order_number
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center p-6 pt-40 pb-20 overflow-hidden relative">
@@ -24,41 +24,46 @@ const ThankYou = () => {
         >
           <div className="flex justify-center mb-8">
             <div className="h-24 w-24 bg-primary text-white flex items-center justify-center rounded-full shadow-2xl">
-              <CheckCircle size={40} strokeWidth={1.5} />
+              {order ? <CheckCircle size={40} strokeWidth={1.5} /> : <Mail size={36} strokeWidth={1.5} />}
             </div>
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-6">Shabil Confirmation</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-6">{order ? 'Shabil Confirmation' : 'Shabil Orders'}</p>
             <h1 className="text-6xl md:text-8xl font-black elegant-font tracking-tighter leading-none uppercase mb-8">
-              Gratitude. <br />
-              <span className="italic font-normal serif">Bienvenue.</span>
+              {order ? <>Gratitude. <br /><span className="italic font-normal serif">Bienvenue.</span></> : <>Order details <br /><span className="italic font-normal serif">not found.</span></>}
             </h1>
             <p className="text-gray-500 text-lg leading-relaxed max-w-xl mx-auto italic font-serif">
-              "Your choice reflects a taste for excellence. Your piece is now being carefully prepared in our Nairobi atelier."
+              {order ? 'Your order is confirmed and is being prepared for delivery. We’ll keep you updated on its progress.' : 'Open this page from your order confirmation to view its details, or visit your account to check your order history.'}
             </p>
+            {order?.email_delivery?.customer === 'accepted' && (
+              <p className="mt-5 text-sm text-gray-500">Your order confirmation is on its way to {order.shipping_details?.email}.</p>
+            )}
+            {order?.email_delivery?.customer === 'failed' && (
+              <p role="status" className="mt-5 text-sm text-amber-700">Your order is recorded, but we couldn’t send the confirmation email. Please contact our team if you need a copy.</p>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-16 border-y border-gray-100">
+          {order && <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-16 border-y border-gray-100">
             <div className="text-center md:text-right md:border-r border-gray-100 md:pr-12">
               <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Order Archive Reference</p>
               <h4 className="text-2xl font-black elegant-font uppercase tracking-tighter">{orderNumber}</h4>
             </div>
             <div className="text-center md:text-left md:pl-12">
               <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Estimated Delivery</p>
-              <h4 className="text-2xl font-black elegant-font uppercase tracking-tighter">{order?.shipping_time || '2 - 3 Business Days'}</h4>
+              <h4 className="text-2xl font-black elegant-font uppercase tracking-tighter">{order?.shipping_time || order?.shipping_details?.shipping_time || 'See order details'}</h4>
             </div>
-          </div>
+          </div>}
 
           <div className="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-12">
             <Link to="/products" className="group relative px-12 py-6 overflow-hidden border border-primary w-full md:w-auto">
               <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.3em] group-hover:text-white transition-colors duration-500">Back to Archives</span>
               <div className="absolute inset-0 bg-primary -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
             </Link>
-            <Link to="/dashboard" className="text-[10px] font-bold uppercase tracking-[0.3em] flex items-center group">
+            {order && <Link to="/dashboard" className="text-[10px] font-bold uppercase tracking-[0.3em] flex items-center group">
               <span>View Order Progress</span>
               <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
-            </Link>
+            </Link>}
           </div>
 
           <div className="pt-20 flex justify-center space-x-12 text-gray-400">
@@ -68,7 +73,7 @@ const ThankYou = () => {
             </div>
             <div className="flex items-center space-x-2 cursor-pointer hover:text-accent transition-colors">
               <Mail size={16} />
-              <span className="text-[10px] font-bold uppercase tracking-widest">concierge@Shabilkenya.com</span>
+              <a href="mailto:concierge@shabil.com" className="text-[10px] font-bold uppercase tracking-widest hover:text-primary">concierge@shabil.com</a>
             </div>
           </div>
         </motion.div>

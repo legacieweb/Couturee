@@ -17,23 +17,22 @@ const ShippingPolicy = () => {
         <div className="space-y-12 text-gray-600 leading-relaxed prose prose-lg max-w-none">
           <section>
             <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">Delivery Estimates</h2>
-            <p>Each SHABIL piece is handcrafted with precision. Please allow 2-3 business days for standard delivery within Kenya. International shipping times vary by destination and typically take 10-15 business days.</p>
+            <p>Delivery estimates depend on the items in your order and your destination. Available destinations and current estimates are shown during checkout before you pay.</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">Shipping Rates</h2>
-            <p>Our standard delivery rate within Kenya is a flat $3 USD.</p>
-            <p className="mt-4">Rates are applied at checkout based on your selected delivery location.</p>
+            <p>Our current delivery fee is a flat $1 USD and is displayed in the order total before payment.</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">Order Tracking</h2>
-            <p>Once your order has been shipped, you will receive a confirmation email with a tracking number, allowing you to monitor its progress until it reaches your doorstep.</p>
+            <p>Order confirmation and status updates are sent to the email address provided at checkout. You can also check the latest order status in your account.</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">International Shipping</h2>
-            <p>We ship worldwide. Please note that international orders may be subject to customs duties and taxes, which are the responsibility of the recipient.</p>
+            <p>International delivery is available for destinations supported by the items in your order. Any customs duties or local taxes charged by the destination country are the recipient’s responsibility.</p>
           </section>
 
           <section>

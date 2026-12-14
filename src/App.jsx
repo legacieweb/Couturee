@@ -244,170 +244,51 @@ const Navbar = () => {
 }
 
 const Footer = () => (
-  <footer className="bg-[#050505] text-white pt-40 pb-12 overflow-hidden relative">
-    {/* Dynamic Background Text - More Layers */}
-    <div className="absolute top-10 left-0 w-full overflow-hidden pointer-events-none select-none opacity-[0.03] whitespace-nowrap">
-      <div className="text-[25vw] font-black elegant-font leading-none flex animate-marquee">
-        <span className="mx-10">Shabil</span>
-        <span className="mx-10">NAIROBI ARCHIVE</span>
-      </div>
-    </div>
-    <div className="absolute bottom-20 right-0 w-full overflow-hidden pointer-events-none select-none opacity-[0.02] whitespace-nowrap">
-      <div className="text-[20vw] font-black elegant-font leading-none flex animate-marquee-reverse">
-        <span className="mx-10">NAIROBI DESIGN</span>
-        <span className="mx-10">LUXURY CRAFT</span>
-      </div>
-    </div>
-
-    <div className="max-w-[1800px] mx-auto px-6 md:px-12 relative z-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-40">
-        
-        {/* Brand Statement */}
-        <div className="lg:col-span-6 space-y-16">
-          <Link to="/" className="block group">
-            <img src="https://i.imgur.com/QPJRRvJ.png" alt="Logo" className="h-24 md:h-40 w-auto object-contain brightness-0 invert" />
-          </Link>
-          <div className="space-y-6">
-            <div className="w-20 h-1 bg-accent" />
-          </div>
-          <div className="flex space-x-12">
-            {[
-              { icon: Instagram, label: 'Instagram', url: 'https://www.instagram.com/shabil/' }, 
-              { 
-                icon: (props) => (
-                  <svg 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    strokeWidth="1" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" 
-                    {...props}
-                  >
-                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-                  </svg>
-                ), 
-                label: 'TikTok', 
-                url: 'https://www.tiktok.com/@shabil.fashion.co'
-              }
-            ].map((social) => (
-              <a 
-                key={social.label} 
-                href={social.url} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="group flex flex-col space-y-3 text-[10px] font-bold uppercase tracking-[0.4em] text-gray-500 hover:text-white transition-all"
-              >
-                <social.icon size={24} className="group-hover:text-accent group-hover:-translate-y-1 transition-all" />
-                <span>{social.label}</span>
-              </a>
-            ))}
+  <footer className="relative overflow-hidden border-t border-[#b49a66]/40 bg-[#171612] text-[#f7f4ec]">
+    <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
+        <div>
+          <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#c6ad7b]">A more personal way to shop</p>
+          <Link to="/" className="mt-3 inline-block text-5xl font-normal elegant-font tracking-tight">SHABIL</Link>
+          <p className="mt-4 max-w-sm font-serif text-base italic leading-7 text-white/60">Find the pieces that feel like you. We’ll bring them to your door.</p>
+          <Link to="/products" className="mt-7 inline-flex items-center gap-3 border-b border-[#b49a66]/60 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#e3d4b3] transition-colors hover:text-white">Explore the collection <ArrowRight size={14} /></Link>
+          <div className="mt-8 flex items-center gap-5">
+            <a href="https://www.instagram.com/shabil/" target="_blank" rel="noopener noreferrer" aria-label="Shabil on Instagram" className="text-white/50 hover:text-[#e3d4b3] transition-colors"><Instagram size={18} /></a>
+            <a href="https://www.tiktok.com/@shabil.fashion.co" target="_blank" rel="noopener noreferrer" aria-label="Shabil on TikTok" className="text-white/50 hover:text-[#e3d4b3] transition-colors">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
+            </a>
           </div>
         </div>
 
-        {/* Navigation Links */}
-        <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-16">
-          <div className="space-y-12">
-            <div>
-              <h3 className="text-[11px] font-black uppercase tracking-[0.6em] text-accent mb-10">The Collections</h3>
-<ul className="space-y-8">
-                 {[
-                   { name: 'All Pieces', path: '/products' },
-                   { name: 'Male', path: '/products?gender=male' },
-                   { name: 'Female', path: '/products?gender=female' }
-                 ].map(link => (
-                   <li key={link.name}>
-                     <Link to={link.path} className="text-sm font-bold text-gray-400 uppercase tracking-[0.2em] hover:text-white transition-all group flex items-center">
-                       <span className="w-0 group-hover:w-8 h-[1px] bg-accent transition-all duration-300 mr-0 group-hover:mr-4" />
-                       {link.name}
-                     </Link>
-                   </li>
-                 ))}
-               </ul>
-            </div>
-            <div>
-              <h3 className="text-[11px] font-black uppercase tracking-[0.6em] text-accent mb-10">The Maison</h3>
-              <ul className="space-y-8">
-                {[
-                  { name: 'Our Heritage', path: '/about' },
-                  { name: 'Inquiries', path: '/contact' },
-                  { name: 'Showrooms', path: '/store-locator' }
-                ].map(link => (
-                  <li key={link.name}>
-                    <Link to={link.path} className="text-sm font-bold text-gray-400 uppercase tracking-[0.2em] hover:text-white transition-all group flex items-center">
-                      <span className="w-0 group-hover:w-8 h-[1px] bg-accent transition-all duration-300 mr-0 group-hover:mr-4" />
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div>
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c6ad7b]">The collection</h3>
+          <ul className="mt-6 space-y-4 font-serif text-[15px] text-white/70">
+            {[{ name: 'All pieces', path: '/products' }, { name: 'Shop men', path: '/products?gender=male' }, { name: 'Shop women', path: '/products?gender=female' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-white">{item.name}</Link></li>)}
+          </ul>
+        </div>
 
-          <div className="space-y-12">
-            <div>
-              <h3 className="text-[11px] font-black uppercase tracking-[0.6em] text-accent mb-10">Registry</h3>
-              <p className="text-xs text-gray-500 uppercase tracking-widest leading-loose mb-10">
-                Join the inner circle for private access to our limited releases and bespoke services.
-              </p>
-              <form className="relative group">
-                <input 
-                  type="email" 
-                  placeholder="IDENTITY@EMAIL.COM" 
-                  className="w-full bg-transparent border-b-2 border-gray-900 py-6 text-[10px] font-black tracking-[0.4em] focus:outline-none focus:border-accent transition-all placeholder:text-gray-800"
-                />
-                <button className="absolute right-0 bottom-6 text-accent hover:text-white transition-all transform hover:translate-x-2">
-                  <ArrowRight size={24} />
-                </button>
-              </form>
-            </div>
-            
-            <div className="pt-10">
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-600 mb-6">Maison Headquarters</p>
-              <p className="text-xs text-gray-400 font-serif italic leading-relaxed">
-                Nairobi Design District<br/>
-                Westlands, 4th Avenue<br/>
-                Kenya
-              </p>
-            </div>
-          </div>
+        <div>
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c6ad7b]">Here to help</h3>
+          <ul className="mt-6 space-y-4 font-serif text-[15px] text-white/70">
+            {[{ name: 'How to shop', path: '/store-locator' }, { name: 'Shipping & delivery', path: '/shipping-policy' }, { name: 'Returns', path: '/refunds-policy' }, { name: 'Contact us', path: '/contact' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-white">{item.name}</Link></li>)}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c6ad7b]">Your Shabil</h3>
+          <ul className="mt-6 space-y-4 font-serif text-[15px] text-white/70">
+            <li><Link to="/auth" className="transition-colors hover:text-white">Sign in</Link></li>
+            <li><Link to="/wishlist" className="transition-colors hover:text-white">Saved pieces</Link></li>
+            <li><Link to="/cart" className="transition-colors hover:text-white">Shopping bag</Link></li>
+            <li><Link to="/about" className="transition-colors hover:text-white">Our story</Link></li>
+          </ul>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="pt-16 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 items-center gap-12">
-        {/* Left: Copyright */}
-        <div className="text-center md:text-left">
-          <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-600">
-            © 2026 Shabil • ALL RIGHTS RESERVED
-          </p>
-        </div>
-
-        {/* Center: Policy Links */}
-        <div className="flex flex-wrap justify-center gap-x-12 gap-y-6">
-          {[
-            { name: 'Privacy', path: '/privacy-policy' },
-            { name: 'Terms of Service', path: '/terms-of-service' },
-            { name: 'Shipping', path: '/shipping-policy' },
-            { name: 'Refunds', path: '/refunds-policy' }
-          ].map(item => (
-            <Link key={item.name} to={item.path} className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-600 hover:text-white transition-all">
-              {item.name}
-            </Link>
-          ))}
-        </div>
-        
-        {/* Right: Mastered by */}
-        <div className="flex justify-center md:justify-end items-center space-x-3 group cursor-default">
-          <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-500">Mastered by</span>
-          <a 
-            href="https://iyonicorp.com" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="text-sm font-black uppercase tracking-[0.5em] text-accent hover:text-white transition-all transform hover:scale-105 inline-block"
-          >
-            iyonicorp
-          </a>
+      <div className="mt-14 border-t border-white/10 pt-6 flex flex-col gap-4 text-[10px] font-medium uppercase tracking-[0.12em] text-white/40 md:flex-row md:items-center md:justify-between">
+        <p>© 2026 Shabil. All rights reserved.</p>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {[{ name: 'Privacy', path: '/privacy-policy' }, { name: 'Terms', path: '/terms-of-service' }].map((item) => <Link key={item.name} to={item.path} className="transition-colors hover:text-white">{item.name}</Link>)}
         </div>
       </div>
     </div>

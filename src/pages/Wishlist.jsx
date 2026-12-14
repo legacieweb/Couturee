@@ -11,7 +11,7 @@ const Wishlist = () => {
     if (product.variants && product.variants.length > 0) {
       const firstVariant = product.variants[0]
       const firstSize = firstVariant.sizes.split(',')[0]?.trim()
-      addToCart(product, firstVariant, 1, firstVariant.prices[0], firstVariant.color)
+      addToCart(product, firstVariant, 1, firstVariant.prices[0], firstVariant.color, firstSize)
       toggleWishlist(product)
     }
   }

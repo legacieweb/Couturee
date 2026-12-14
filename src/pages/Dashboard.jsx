@@ -3,13 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate, Link } from 'react-router-dom'
 import { api } from '../utils/api'
+import { useCart } from '../context/CartContext'
 import { 
   ShoppingBag, Heart, User, Settings, LogOut, Package, MapPin, 
-  CreditCard, ChevronRight, Bell, Search, Star, Clock, Plus, DollarSign, Menu, X, Home, Loader2
+  CreditCard, ChevronRight, Bell, Search, Star, Clock, DollarSign, Menu, X, Home, Loader2
 } from 'lucide-react'
 
 const Dashboard = () => {
-  const { user, logout } = useAuth()
+  const { user, logout, updateUser } = useAuth()
+  const { addToCart, toggleWishlist } = useCart()
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('Overview')
   const [orders, setOrders] = useState([])
@@ -18,7 +20,34 @@ const Dashboard = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [claimOrderNumber, setClaimOrderNumber] = useState('')
   const [claimStatus, setClaimStatus] = useState({ loading: false, message: '', error: '' })
+  const [profile, setProfile] = useState({ name: user?.name || '', email: user?.email || '' })
+  const [profileStatus, setProfileStatus] = useState({ saving: false, message: '', error: false })
   const mainContentRef = useRef(null)
+
+  useEffect(() => {
+    setProfile({ name: user?.name || '', email: user?.email || '' })
+  }, [user?.name, user?.email])
+
+  const handleProfileSave = async (event) => {
+    event.preventDefault()
+    setProfileStatus({ saving: true, message: '', error: false })
+    try {
+      const result = await api.updateProfile(user.id, profile)
+      updateUser(result.user)
+      setProfileStatus({ saving: false, message: 'Your account details have been updated.', error: false })
+    } catch (error) {
+      setProfileStatus({ saving: false, message: error.message || 'We could not update your account details.', error: true })
+    }
+  }
+
+  const moveWishlistItemToCart = (product) => {
+    const variant = product.variants?.[0]
+    if (!variant) return
+    const size = variant.sizes.split(',').map((value) => value.trim())[0]
+    const price = variant.prices?.[0]
+    addToCart(product, variant, 1, price, variant.color, size)
+    toggleWishlist(product)
+  }
 
   const handleClaimOrder = async (e) => {
     e.preventDefault()
@@ -46,7 +75,7 @@ const Dashboard = () => {
           setOrders(ordersData)
           
           // Wishlist is still locally managed in CartContext, but we can display it here
-          const savedWishlist = localStorage.getItem('maison_wishlist')
+          const savedWishlist = localStorage.getItem('shabil_wishlist')
           setWishlist(savedWishlist ? JSON.parse(savedWishlist) : [])
         } catch (error) {
           console.error('Failed to fetch dashboard data:', error)
@@ -140,7 +169,7 @@ const Dashboard = () => {
                   </div>
                   <div>
                     <p className="text-2xl font-black elegant-font text-primary uppercase">Gold Tier</p>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Nairobi Design Circle Member</p>
+                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Shabil Style Circle Member</p>
                   </div>
                 </div>
                 <div className="flex-grow max-w-md w-full bg-gray-100 h-2 rounded-full overflow-hidden">
@@ -197,7 +226,7 @@ const Dashboard = () => {
                              </div>
                           </td>
                           <td className="p-8 text-right">
-                            <button className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1 text-nowrap">Track Piece</button>
+                            <Link to="/contact" className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1 text-nowrap">Need help?</Link>
                           </td>
                         </tr>
                       ))}
@@ -281,7 +310,7 @@ const Dashboard = () => {
                     <p className="text-[8px] font-bold uppercase tracking-[0.4em] text-accent mb-2">{item.category}</p>
                     <h4 className="text-xl font-black elegant-font text-primary uppercase leading-none mb-4">{item.name}</h4>
                     <p className="text-sm font-bold text-primary mb-4">$ {item.variants[0]?.prices?.[0]?.toLocaleString() || 'N/A'}</p>
-                    <button className="text-[10px] font-bold uppercase tracking-widest border border-primary px-4 py-2 hover:bg-primary hover:text-white transition-all">Move to Bag</button>
+                    <button onClick={() => moveWishlistItemToCart(item)} className="text-[10px] font-bold uppercase tracking-widest border border-primary px-4 py-2 hover:bg-primary hover:text-white transition-all">Move to Bag</button>
                   </div>
                 </div>
               )) : (
@@ -306,36 +335,21 @@ const Dashboard = () => {
                 <div className="absolute top-8 right-8 text-[8px] font-black uppercase tracking-widest text-accent">Default</div>
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-8">Shipping Address</h4>
                 <div className="space-y-2 text-sm text-gray-600 font-medium">
-                  <p className="text-primary font-bold">{user.name}</p>
-                  <p>Nairobi Design District</p>
-                  <p>Westlands, Block 4</p>
-                  <p>Nairobi, Kenya</p>
-                  <p>+254 700 000 000</p>
+                  <p className="text-primary font-bold">No delivery address saved</p>
+                  <p>Add your preferred delivery address during checkout. We’ll use it to get your order to you.</p>
                 </div>
-                <button className="mt-8 text-[10px] font-bold uppercase tracking-widest border-b border-gray-200 hover:border-primary transition-all pb-1">Edit Address</button>
               </div>
               <div className="bg-white p-10 border border-gray-100 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-8">Current Shipping Rates</h4>
-<div className="space-y-4">
-                     <div className="flex justify-between items-center pb-2 border-b border-gray-50">
-                       <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Nairobi</span>
-                       <span className="text-sm font-black text-primary">$ 5</span>
-                     </div>
-                     <div className="flex justify-between items-center pb-2 border-b border-gray-50">
-                       <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Other Counties</span>
-                       <span className="text-sm font-black text-primary">$ 10</span>
-                     </div>
-                   </div>
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-8">Delivery details</h4>
+                  <p className="text-sm leading-6 text-gray-500">Choose your destination at checkout to see supported delivery options, estimates, and the current fee.</p>
                 </div>
                 <Link to="/shipping-policy" className="mt-8 text-[10px] font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors">View Full Shipping Policy</Link>
               </div>
-              <button className="border-2 border-dashed border-gray-100 p-10 flex flex-col items-center justify-center group hover:border-accent transition-colors">
-                <div className="w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
-                  <Plus size={20} />
-                </div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Add New Address</span>
-              </button>
+              <div className="border border-dashed border-gray-200 p-10 flex flex-col items-center justify-center text-center">
+                <MapPin size={22} className="text-accent mb-4" />
+                <p className="text-sm text-gray-500">Delivery addresses are entered securely when you place an order.</p>
+              </div>
             </div>
           </motion.div>
         )
@@ -348,23 +362,9 @@ const Dashboard = () => {
           >
             <h1 className="text-5xl md:text-8xl font-black elegant-font uppercase tracking-tighter text-primary leading-none">{activeTab}</h1>
             <div className="max-w-2xl bg-white p-10 border border-gray-100">
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-10">Saved Methods</h4>
-              <div className="space-y-6">
-                <div className="flex items-center justify-between p-6 border border-gray-50 bg-gray-50/30">
-                  <div className="flex items-center space-x-6">
-                    <div className="w-12 h-8 bg-[#1a1a1a] rounded flex items-center justify-center text-[8px] text-white font-bold italic">VISA</div>
-                    <div>
-                      <p className="text-sm font-bold text-primary">•••• •••• •••• 4242</p>
-                      <p className="text-[8px] font-bold text-gray-400 uppercase tracking-widest">Expires 12/26</p>
-                    </div>
-                  </div>
-                  <button className="text-[10px] font-bold uppercase tracking-widest text-gray-300 hover:text-red-500 transition-colors">Remove</button>
-                </div>
-                <button className="w-full py-6 border-2 border-dashed border-gray-100 flex items-center justify-center space-x-4 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:border-accent hover:text-accent transition-all">
-                  <Plus size={16} />
-                  <span>Add New Card / M-Pesa</span>
-                </button>
-              </div>
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-6">Secure checkout payments</h4>
+              <p className="max-w-xl text-sm leading-7 text-gray-500">Available payment options are shown securely during checkout. Payment details are handled by the payment provider and are not stored in your Shabil account.</p>
+              <Link to="/products" className="mt-8 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors">Continue shopping <ChevronRight size={14} /></Link>
             </div>
           </motion.div>
         )
@@ -378,27 +378,20 @@ const Dashboard = () => {
             <h1 className="text-5xl md:text-8xl font-black elegant-font uppercase tracking-tighter text-primary leading-none">{activeTab}</h1>
             <div className="max-w-3xl bg-white p-10 border border-gray-100">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-10">Maison Profile</h4>
-              <form className="space-y-10">
+              <form className="space-y-10" onSubmit={handleProfileSave}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div className="space-y-4">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Full Name</label>
-                    <input type="text" defaultValue={user.name} className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent" />
+                    <input required maxLength={255} type="text" value={profile.name} onChange={(event) => setProfile((current) => ({ ...current, name: event.target.value }))} className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent" />
                   </div>
                   <div className="space-y-4">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Email Address</label>
-                    <input type="email" defaultValue={user.email} className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent" />
+                    <input required maxLength={254} type="email" value={profile.email} onChange={(event) => setProfile((current) => ({ ...current, email: event.target.value }))} className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent" />
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Preferred Language</label>
-                  <select className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent">
-                    <option>English</option>
-                    <option>Swahili</option>
-                    <option>French</option>
-                  </select>
-                </div>
+                {profileStatus.message && <p role="status" className={profileStatus.error ? 'text-sm text-red-700' : 'text-sm text-green-700'}>{profileStatus.message}</p>}
                 <div className="pt-6">
-                  <button className="bg-primary text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-colors">Save Changes</button>
+                  <button disabled={profileStatus.saving} className="bg-primary text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-colors disabled:opacity-60">{profileStatus.saving ? 'Saving…' : 'Save Changes'}</button>
                 </div>
               </form>
             </div>

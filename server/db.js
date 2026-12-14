@@ -34,3 +34,18 @@ export const query = (text, params) => {
   console.log(`[DB] Executing query: ${text}`);
   return pool.query(text, params);
 };
+
+export const withTransaction = async (operation) => {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await operation(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+};

@@ -33,7 +33,7 @@ const Cart = () => {
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-8">
             {cart.map((item) => (
-              <div key={`${item.id}-${item.variantId}`} className="bg-white p-8 border border-gray-100 flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 hover:shadow-xl transition-shadow duration-500 group">
+              <div key={`${item.id}-${item.variantId}-${item.selectedColor}-${item.selectedSize}`} className="bg-white p-8 border border-gray-100 flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 hover:shadow-xl transition-shadow duration-500 group">
                 <div className="w-full md:w-32 aspect-[3/4] bg-gray-100 overflow-hidden flex-shrink-0">
                   <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
@@ -48,7 +48,7 @@ const Cart = () => {
                       </div>
                     </div>
                     <button 
-                      onClick={() => removeFromCart(item.id, item.variantId)}
+                      onClick={() => removeFromCart(item.id, item.variantId, item.selectedColor, item.selectedSize)}
                       className="text-gray-300 hover:text-red-500 transition-colors"
                     >
                       <Trash2 size={18} strokeWidth={1.5} />
@@ -58,14 +58,14 @@ const Cart = () => {
                   <div className="flex justify-between items-end mt-8">
                     <div className="flex items-center border border-gray-100 h-10 w-24">
                       <button 
-                        onClick={() => updateQuantity(item.id, item.variantId, -1)}
+                        onClick={() => updateQuantity(item.id, item.variantId, -1, item.selectedColor, item.selectedSize)}
                         className="flex-1 flex items-center justify-center hover:bg-gray-50 transition-colors"
                       >
                         <Minus size={12} strokeWidth={1.5} />
                       </button>
                       <span className="flex-1 text-center text-xs font-bold">{item.quantity}</span>
                       <button 
-                        onClick={() => updateQuantity(item.id, item.variantId, 1)}
+                        onClick={() => updateQuantity(item.id, item.variantId, 1, item.selectedColor, item.selectedSize)}
                         className="flex-1 flex items-center justify-center hover:bg-gray-50 transition-colors"
                       >
                         <Plus size={12} strokeWidth={1.5} />
@@ -89,7 +89,7 @@ const Cart = () => {
                   <span className="font-bold">$ {subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-400 font-medium italic">Estimated Shipping (Nairobi)</span>
+                  <span className="text-gray-400 font-medium italic">Delivery estimate (shown at checkout)</span>
                   <span className="font-bold">$ {shipping.toLocaleString()}</span>
                 </div>
                 <div className="pt-6 border-t border-gray-100 flex justify-between">
@@ -106,7 +106,7 @@ const Cart = () => {
                 <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
               </button>
               
-              <p className="text-[10px] text-gray-400 mt-6 text-center italic">Payment processed via M-PESA, Visa, or Mastercard.</p>
+              <p className="text-[10px] text-gray-400 mt-6 text-center italic">Card payments are processed securely through Paystack.</p>
             </div>
           </div>
         </div>

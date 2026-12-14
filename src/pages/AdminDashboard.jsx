@@ -6,11 +6,16 @@ import { api } from '../utils/api'
 import { products as localProducts } from '../data/products'
 import { 
   LayoutDashboard, Package, ShoppingCart, Users, Settings, 
-  LogOut, Plus, Search, Filter, MoreVertical, TrendingUp, 
+  LogOut, Plus, Search, Filter, TrendingUp,
   ArrowUpRight, ArrowDownRight, DollarSign, Clock, CheckCircle,
   AlertCircle, Menu, X, ChevronRight, RefreshCw, Home, Loader2,
   ShoppingBag, User, Mail, Phone, MapPin, Calendar
 } from 'lucide-react'
+
+const getTotalStock = (product) => (product.variants || []).reduce(
+  (total, variant) => total + (variant.stocks || []).reduce((sum, quantity) => sum + Number(quantity || 0), 0),
+  0
+)
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth()
@@ -23,16 +28,22 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true)
   const [editingProduct, setEditingProduct] = useState(null)
   const [isInventoryModalOpen, setIsInventoryModalOpen] = useState(false)
+  const [productSearch, setProductSearch] = useState('')
+  const [lowStockOnly, setLowStockOnly] = useState(false)
   const mainContentRef = useRef(null)
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [ordersData, customersData] = await Promise.all([
+        const [ordersData, customersData, productsData] = await Promise.all([
           api.getOrders(),
-          api.getCustomers()
+          api.getCustomers(),
+          api.getProducts()
         ])
-        setProducts(localProducts)
+        setProducts(Array.isArray(productsData) && productsData.length ? productsData.map((product) => ({
+          ...product,
+          shippingTime: localProducts.find((localProduct) => String(localProduct.id) === String(product.id))?.shippingTime,
+        })) : localProducts)
         setOrders(Array.isArray(ordersData) ? ordersData : [])
         setCustomers(Array.isArray(customersData) ? customersData : [])
       } catch (error) {
@@ -77,14 +88,18 @@ const AdminDashboard = () => {
 
   const handleInventoryUpdate = async (e) => {
     e.preventDefault();
-    const updatedProducts = products.map(p => 
-      p.id === editingProduct.id ? editingProduct : p
-    );
-    setProducts(updatedProducts);
-    setIsInventoryModalOpen(false);
-    // Note: In a real app, you would also call an API here
-    // await api.updateProduct(editingProduct.id, editingProduct);
-    alert('Archive updated successfully');
+    try {
+      const updated = await api.updateProduct(editingProduct.id, {
+        category: editingProduct.category,
+        variants: editingProduct.variants,
+      })
+      const updatedProduct = { ...editingProduct, ...updated, shippingTime: editingProduct.shippingTime }
+      updatedProduct.stock = getTotalStock(updatedProduct)
+      setProducts((current) => current.map((product) => String(product.id) === String(updatedProduct.id) ? updatedProduct : product))
+      setIsInventoryModalOpen(false)
+    } catch (error) {
+      alert('Inventory update failed: ' + error.message)
+    }
   };
 
   // Slide to top effect when tab changes
@@ -118,6 +133,12 @@ const AdminDashboard = () => {
     { label: 'Settings', icon: Settings },
   ]
 
+  const visibleProducts = products.filter((product) => {
+    const matchesSearch = product.name.toLowerCase().includes(productSearch.toLowerCase())
+      || product.category.toLowerCase().includes(productSearch.toLowerCase())
+    return matchesSearch && (!lowStockOnly || getTotalStock(product) < 15)
+  })
+
   const stats = [
     { 
       label: 'Total Revenue', 
@@ -142,7 +163,7 @@ const AdminDashboard = () => {
     },
     { 
       label: 'Low Stock Items', 
-      value: Array.isArray(products) ? products.filter(p => p.stock < 10).length : 0, 
+      value: Array.isArray(products) ? products.filter(p => getTotalStock(p) < 10).length : 0,
       trend: '-2', 
       icon: AlertCircle, 
       positive: false 
@@ -193,17 +214,17 @@ const AdminDashboard = () => {
               <div className="bg-white p-10 border border-gray-100">
                 <div className="flex justify-between items-center mb-10">
                   <h3 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">Recent Orders</h3>
-                  <button className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1">View All</button>
+                  <button onClick={() => setActiveTab('Orders')} className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1">View All</button>
                 </div>
                 <div className="space-y-6">
                   {orders.slice(0, 5).map((order) => (
                     <div key={order.id} className="flex items-center justify-between py-4 border-b border-gray-50 last:border-0">
                       <div className="flex items-center space-x-4">
                         <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-[10px] font-bold text-primary">
-                          {order.customerName?.charAt(0) || 'C'}
+                          {order.customer_name?.charAt(0) || 'C'}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-primary">{order.customerName}</p>
+                          <p className="text-sm font-bold text-primary">{order.customer_name}</p>
                           <p className="text-[8px] font-bold text-gray-400 uppercase tracking-widest">{order.id}</p>
                         </div>
                       </div>
@@ -219,10 +240,10 @@ const AdminDashboard = () => {
               <div className="bg-white p-10 border border-gray-100">
                 <div className="flex justify-between items-center mb-10">
                   <h3 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">Inventory Alerts</h3>
-                  <button className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1">Manage</button>
+                  <button onClick={() => setActiveTab('Products')} className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1">Manage</button>
                 </div>
                 <div className="space-y-6">
-                  {products.filter(p => p.stock < 15).slice(0, 5).map((product) => (
+                  {products.filter(p => getTotalStock(p) < 15).slice(0, 5).map((product) => (
                     <div key={product.id} className="flex items-center justify-between py-4 border-b border-gray-50 last:border-0">
                       <div className="flex items-center space-x-4">
                         <img src={product.images?.[0]} alt={product.name} className="w-10 h-10 object-cover bg-gray-50" />
@@ -232,7 +253,7 @@ const AdminDashboard = () => {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className={`text-sm font-black ${product.stock < 10 ? 'text-red-500' : 'text-orange-500'}`}>{product.stock} left</p>
+                        <p className={`text-sm font-black ${getTotalStock(product) < 10 ? 'text-red-500' : 'text-orange-500'}`}>{getTotalStock(product)} left</p>
                       </div>
                     </div>
                   ))}
@@ -272,10 +293,10 @@ const AdminDashboard = () => {
                 <div className="p-8 border-b border-gray-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="relative max-w-md w-full">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
-                    <input type="text" placeholder="SEARCH COLLECTION..." className="w-full pl-12 pr-4 py-4 bg-gray-50 border-0 text-[10px] font-bold uppercase tracking-widest focus:ring-1 focus:ring-accent outline-none" />
+                    <input type="text" placeholder="SEARCH COLLECTION..." value={productSearch} onChange={(event) => setProductSearch(event.target.value)} className="w-full pl-12 pr-4 py-4 bg-gray-50 border-0 text-[10px] font-bold uppercase tracking-widest focus:ring-1 focus:ring-accent outline-none" />
                   </div>
                   <div className="flex items-center space-x-4">
-                    <button className="p-4 bg-gray-50 text-primary hover:bg-gray-100 transition-colors">
+                    <button onClick={() => setLowStockOnly((current) => !current)} aria-pressed={lowStockOnly} aria-label={lowStockOnly ? 'Show all products' : 'Show low stock only'} className={`p-4 transition-colors ${lowStockOnly ? 'bg-primary text-white' : 'bg-gray-50 text-primary hover:bg-gray-100'}`}>
                       <Filter size={18} />
                     </button>
                   </div>
@@ -293,7 +314,7 @@ const AdminDashboard = () => {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-50">
-                      {products.map((product) => (
+                      {visibleProducts.map((product) => (
                         <tr key={product.id} className="hover:bg-gray-50/30 transition-colors">
                           <td className="p-8">
                             <div className="flex items-center space-x-6">
@@ -312,13 +333,13 @@ const AdminDashboard = () => {
                           </td>
                           <td className="p-8">
                             <div className="flex flex-col">
-                              <span className={`text-[10px] font-black uppercase tracking-widest mb-1 ${product.stock < 10 ? 'text-red-500' : 'text-green-600'}`}>
-                                {product.stock} units
+                              <span className={`text-[10px] font-black uppercase tracking-widest mb-1 ${getTotalStock(product) < 10 ? 'text-red-500' : 'text-green-600'}`}>
+                                {getTotalStock(product)} units
                               </span>
                               <div className="w-24 h-1 bg-gray-100 rounded-full overflow-hidden">
                                 <div 
-                                  className={`h-full ${product.stock < 10 ? 'bg-red-500' : 'bg-green-600'}`} 
-                                  style={{ width: `${Math.min(product.stock * 2, 100)}%` }}
+                                  className={`h-full ${getTotalStock(product) < 10 ? 'bg-red-500' : 'bg-green-600'}`}
+                                  style={{ width: `${Math.min(getTotalStock(product) * 2, 100)}%` }}
                                 />
                               </div>
                             </div>
@@ -333,9 +354,6 @@ const AdminDashboard = () => {
                                 className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1"
                               >
                                 Edit Inventory
-                              </button>
-                              <button className="text-gray-400 hover:text-primary transition-colors">
-                                <MoreVertical size={18} />
                               </button>
                             </div>
                           </td>
@@ -409,10 +427,10 @@ const AdminDashboard = () => {
                               </div>
                               <div className="flex flex-col space-y-0.5 pl-8">
                                 <div className="flex items-center text-[8px] font-bold text-gray-400 uppercase tracking-widest">
-                                  <Mail size={10} className="mr-2" /> {order.customer_email || 'N/A'}
+                                  <Mail size={10} className="mr-2" /> {order.shipping_details?.email || 'N/A'}
                                 </div>
                                 <div className="flex items-center text-[8px] font-bold text-gray-400 uppercase tracking-widest">
-                                  <MapPin size={10} className="mr-2" /> {order.city || 'N/A'}
+                                  <MapPin size={10} className="mr-2" /> {[order.shipping_details?.city, order.shipping_details?.country].filter(Boolean).join(', ') || 'N/A'}
                                 </div>
                               </div>
                             </div>
@@ -447,7 +465,7 @@ const AdminDashboard = () => {
                               </div>
                               <div className="flex flex-col mt-2 space-y-0.5">
                                 <span className="text-[8px] font-bold text-gray-500 uppercase tracking-widest">Deposit: $ {order.amount_paid?.toLocaleString()}</span>
-                                <span className="text-[8px] font-bold text-gray-400 uppercase tracking-widest">Method: {order.payment_method || 'M-PESA'}</span>
+                                <span className="text-[8px] font-bold text-gray-400 uppercase tracking-widest">Payment: Paystack</span>
                               </div>
                             </div>
                           </td>
@@ -587,22 +605,8 @@ const AdminDashboard = () => {
           >
             <h1 className="text-5xl md:text-8xl font-black elegant-font uppercase tracking-tighter text-primary leading-none">Config</h1>
             <div className="max-w-3xl bg-white p-10 border border-gray-100">
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-10">Maison Admin Profile</h4>
-              <form className="space-y-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                  <div className="space-y-4">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Full Name</label>
-                    <input type="text" defaultValue={user.name} className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent" />
-                  </div>
-                  <div className="space-y-4">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Admin Email</label>
-                    <input type="email" defaultValue={user.email} className="w-full bg-transparent border-b border-gray-100 py-3 text-sm font-bold text-primary focus:outline-none focus:border-accent" />
-                  </div>
-                </div>
-                <div className="pt-6">
-                  <button className="bg-primary text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-colors">Update Registry</button>
-                </div>
-              </form>
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-4">Administrator account</h4>
+              <p className="text-sm text-gray-500">Signed in as {user.email}. Admin login details and payment and email service keys are managed securely in the hosting environment.</p>
             </div>
           </motion.div>
         )
@@ -720,20 +724,48 @@ const AdminDashboard = () => {
                       value={editingProduct.variants?.[0]?.prices?.[0] || ''}
                       onChange={(e) => setEditingProduct({
                         ...editingProduct, 
-                        variants: editingProduct.variants?.map((v, i) => i === 0 ? {...v, prices: [parseInt(e.target.value), ...v.prices.slice(1)]} : v) || []
+                        variants: editingProduct.variants?.map((v, i) => i === 0 ? {...v, prices: [Number(e.target.value), ...v.prices.slice(1)]} : v) || []
                       })}
+                      step="0.01"
                       className="w-full border-b border-gray-100 py-3 text-sm font-bold focus:outline-none focus:border-accent"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total Stock Units</label>
-                    <input 
-                      type="number" 
-                      value={editingProduct.stock}
-                      onChange={(e) => setEditingProduct({...editingProduct, stock: parseInt(e.target.value)})}
-                      className="w-full border-b border-gray-100 py-3 text-sm font-bold focus:outline-none focus:border-accent"
-                    />
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total units in stock</label>
+                    <p className="border-b border-gray-100 py-3 text-sm font-bold text-primary">{getTotalStock(editingProduct)}</p>
                   </div>
+                </div>
+
+                <div className="space-y-5">
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Stock by variant and size</label>
+                  {editingProduct.variants?.map((variant, variantIndex) => {
+                    const sizes = variant.sizes.split(',').map((size) => size.trim())
+                    return (
+                      <div key={variant.id} className="border border-gray-100 p-5">
+                        <p className="mb-4 text-xs font-bold uppercase tracking-widest">{variant.color}</p>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                          {sizes.map((size, sizeIndex) => (
+                            <label key={`${variant.id}-${size}`} className="space-y-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                              {size}
+                              <input
+                                type="number"
+                                min="0"
+                                step="1"
+                                value={variant.stocks?.[sizeIndex] ?? 0}
+                                onChange={(event) => setEditingProduct((current) => ({
+                                  ...current,
+                                  variants: current.variants.map((currentVariant, currentIndex) => currentIndex === variantIndex
+                                    ? { ...currentVariant, stocks: currentVariant.stocks.map((quantity, index) => index === sizeIndex ? Number(event.target.value) : quantity) }
+                                    : currentVariant),
+                                }))}
+                                className="w-full border-b border-gray-100 py-2 text-sm font-bold text-primary focus:outline-none focus:border-accent"
+                              />
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
 
                 <div className="space-y-4">

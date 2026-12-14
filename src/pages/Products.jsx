@@ -23,6 +23,7 @@ const Products = ({ forcedCategory }) => {
   const [searchQuery, setSearchQuery] = useState('')
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [sortBy, setSortBy] = useState('newest')
 
   const genders = ['All', 'Male', 'Female']
 
@@ -38,7 +39,15 @@ const Products = ({ forcedCategory }) => {
 
   useEffect(() => {
     setProducts(localProducts)
-    setLoading(false)
+    api.getProducts()
+      .then((catalog) => {
+        if (Array.isArray(catalog) && catalog.length > 0) setProducts(catalog.map((product) => ({
+          ...product,
+          shippingTime: localProducts.find((localProduct) => String(localProduct.id) === String(product.id))?.shippingTime,
+        })))
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false))
   }, [])
 
   useEffect(() => {
@@ -54,7 +63,7 @@ const Products = ({ forcedCategory }) => {
   }, [location])
 
   useEffect(() => {
-    let result = products
+    let result = [...products]
     const activeFilter = forcedCategory || categoryFilter
     if (activeFilter && activeFilter !== 'all') {
       result = result.filter(p => {
@@ -70,8 +79,12 @@ const Products = ({ forcedCategory }) => {
         p.description.toLowerCase().includes(searchQuery.toLowerCase())
       )
     }
+    const getStartingPrice = (product) => Math.min(...product.variants.flatMap((variant) => variant.prices || []).map(Number))
+    if (sortBy === 'price-high') result.sort((a, b) => getStartingPrice(b) - getStartingPrice(a))
+    if (sortBy === 'price-low') result.sort((a, b) => getStartingPrice(a) - getStartingPrice(b))
+    if (sortBy === 'newest') result.sort((a, b) => Number(b.id) - Number(a.id))
     setFilteredProducts(result)
-  }, [gender, searchQuery, products, forcedCategory, categoryFilter])
+  }, [gender, searchQuery, products, forcedCategory, categoryFilter, sortBy])
 
   return (
     <div className="min-h-screen bg-white pt-40">
@@ -139,9 +152,13 @@ const Products = ({ forcedCategory }) => {
               <div>
                 <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-8">Sort By</h3>
                 <div className="flex flex-col space-y-4 text-2xl font-black elegant-font text-gray-300">
-                  <button className="text-left hover:text-accent transition-colors text-primary">Newest First</button>
-                  <button className="text-left hover:text-accent transition-colors">Price: High - Low</button>
-                  <button className="text-left hover:text-accent transition-colors">Price: Low - High</button>
+                  {[
+                    { label: 'Newest First', value: 'newest' },
+                    { label: 'Price: High - Low', value: 'price-high' },
+                    { label: 'Price: Low - High', value: 'price-low' },
+                  ].map((option) => (
+                    <button key={option.value} onClick={() => setSortBy(option.value)} className={`text-left transition-colors hover:text-accent ${sortBy === option.value ? 'text-primary' : ''}`}>{option.label}</button>
+                  ))}
                 </div>
               </div>
               <div>

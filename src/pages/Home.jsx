@@ -1,9 +1,9 @@
-import React, { useRef, useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { products as localProducts } from '../data/products'
 import { api } from '../utils/api'
-import { ArrowUpRight, Play, Globe, Award, Sparkles, Loader2 } from 'lucide-react'
+import { ArrowUpRight, Globe, Award, Sparkles } from 'lucide-react'
 
 const getPriceRange = (variants) => {
   const allPrices = variants.flatMap(v => v.prices || [])
@@ -14,24 +14,15 @@ const getPriceRange = (variants) => {
 }
 
 const Home = () => {
-  const [products, setProducts] = useState([])
-  const [loading, setLoading] = useState(true)
-  const containerRef = useRef(null)
+  const [products, setProducts] = useState(localProducts)
 
   useEffect(() => {
-    setProducts(localProducts)
-    setLoading(false)
+    api.getProducts().then((catalog) => {
+      if (Array.isArray(catalog) && catalog.length > 0) setProducts(catalog)
+    }).catch(() => {})
   }, [])
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  })
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -200])
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -500])
-
   return (
-    <div ref={containerRef} className="bg-white">
+    <div className="bg-white">
       <section className="relative min-h-[min(820px,100svh)] overflow-hidden bg-[#f5f4ef] pt-20 md:pt-28">
         <div className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-[1800px] grid-cols-1 md:grid-cols-[0.88fr_1.12fr]">
           <div className="relative z-10 flex flex-col justify-center px-6 py-6 sm:px-10 sm:py-12 md:px-12 md:py-20 lg:px-20">
@@ -42,13 +33,13 @@ const Home = () => {
             >
               <p className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#776b4d] md:mb-7">
                 <span className="h-px w-8 bg-accent" />
-                Nairobi design, made to move
+                Shop Shabil online · Delivered to you
               </p>
               <h1 className="max-w-[11ch] text-4xl font-black uppercase leading-[0.98] text-[#171816] sm:text-6xl lg:text-7xl xl:text-8xl">
                 Dress like <span className="font-normal italic normal-case text-[#a88745]">you mean it.</span>
               </h1>
               <p className="mt-4 max-w-md text-sm leading-6 text-[#555650] sm:mt-7 sm:text-base sm:leading-7">
-                Considered pieces for wherever your story takes you. Discover the latest from Shabil.
+                Discover considered pieces, shop securely from anywhere, and have your order delivered to your door.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-9 sm:gap-y-4">
                 <Link to="/products" className="group inline-flex min-h-14 items-center gap-7 bg-[#171816] px-7 text-[10px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#a88745]">
@@ -57,7 +48,7 @@ const Home = () => {
                 </Link>
               </div>
             </motion.div>
-            <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.24em] text-[#8b8b83] sm:mt-14">01 / Designed in Nairobi · Worn everywhere</p>
+            <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.24em] text-[#8b8b83] sm:mt-14">01 / Your style · Your pace · Delivered to you</p>
           </div>
 
           <motion.div
@@ -127,7 +118,7 @@ const Home = () => {
               <h2 className="text-5xl md:text-7xl font-black elegant-font tracking-tighter uppercase">Signature <br className="hidden md:block"/> Pieces</h2>
             </div>
 <p className="text-gray-400 max-w-sm text-sm uppercase tracking-widest leading-relaxed">
-               Discover our collections filtered by gender. Shop Male or Female pieces.
+               Explore the edit, choose your pieces, and order online for delivery.
 </p>
           </div>
 
@@ -183,30 +174,30 @@ const Home = () => {
       </section>
 
       {/* Horizontal Marquee Section */}
-      <div className="py-20 border-y border-gray-100 overflow-hidden relative">
-        <motion.div 
-          animate={{ x: [0, -1000] }}
-          transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-          className="flex whitespace-nowrap space-x-20 text-[8vw] font-light elegant-font opacity-20 uppercase select-none"
-        >
-          <span>Handmade in Nairobi</span>
-          <span>Premium Kenyan Silk</span>
-          <span>Bespoke Tailoring</span>
-          <span>Est. 2024</span>
-        </motion.div>
+      <div className="py-14 md:py-20 border-y border-gray-100 overflow-hidden relative" aria-label="A better way to shop. Discover your next favourite. Delivered to your door.">
+        <div className="marquee-track flex w-max whitespace-nowrap text-[12vw] md:text-[8vw] font-light elegant-font opacity-20 uppercase select-none" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0">
+              <span className="px-10">A better way to shop</span>
+              <span className="px-10">Your next favourite starts here</span>
+              <span className="px-10">Style, delivered to you</span>
+              <span className="px-10">Find your look, your way</span>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Video / Atmosphere Section */}
-      <section className="relative h-[80vh] overflow-hidden flex items-center justify-center group">
+      {/* Full-bleed editorial image */}
+      <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden flex items-center justify-center group">
         <img
           src={localProducts[1]?.images?.[0]}
           alt="Shabil collection"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 text-center text-white">
-          <h2 className="text-4xl md:text-6xl font-black elegant-font tracking-tighter">The Shabil Experience</h2>
-          <p className="text-[10px] font-bold uppercase tracking-[0.5em] mt-6">Watch the Runway Reveal</p>
+          <h2 className="text-4xl md:text-7xl font-black elegant-font tracking-tighter">Wear what feels like you.</h2>
+          <Link to="/products" className="mt-8 inline-flex items-center gap-4 border border-white/70 px-7 py-4 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-white hover:text-primary transition-colors">Discover the collection <ArrowUpRight size={15} /></Link>
         </div>
       </section>
 
@@ -217,22 +208,22 @@ const Home = () => {
             <div className="w-16 h-16 bg-gray-50 flex items-center justify-center mx-auto rounded-full">
               <Globe size={24} className="text-accent" />
             </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Global Shipping</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">From Nairobi to London, NYC, and beyond. We bring Kenyan elegance to your doorstep.</p>
+            <h3 className="text-sm font-bold uppercase tracking-widest">Delivery to you</h3>
+            <p className="text-xs text-gray-500 leading-relaxed">Browse and order online, with delivery options shown for your destination at checkout.</p>
           </div>
           <div className="text-center space-y-6">
             <div className="w-16 h-16 bg-gray-50 flex items-center justify-center mx-auto rounded-full">
               <Award size={24} className="text-accent" />
             </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Master Tailoring</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">Each piece is custom-fitted to your measurements for the perfect silhouette.</p>
+            <h3 className="text-sm font-bold uppercase tracking-widest">Shop with confidence</h3>
+            <p className="text-xs text-gray-500 leading-relaxed">Find the details, available sizes, and delivery information you need before you order.</p>
           </div>
           <div className="text-center space-y-6">
             <div className="w-16 h-16 bg-gray-50 flex items-center justify-center mx-auto rounded-full">
               <Sparkles size={24} className="text-accent" />
             </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Ethical Luxury</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">100% sustainable practices and fair wages for our team of Kenyan artisans.</p>
+            <h3 className="text-sm font-bold uppercase tracking-widest">Personal service</h3>
+            <p className="text-xs text-gray-500 leading-relaxed">A considered online edit, with support available whenever you need help choosing or ordering.</p>
           </div>
         </div>
       </section>

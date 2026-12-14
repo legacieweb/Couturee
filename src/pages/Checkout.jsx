@@ -187,6 +187,7 @@ const Checkout = () => {
   const [orderInfo, setOrderInfo] = useState(null)
   const [paymentProcessing, setPaymentProcessing] = useState(false)
   const [showCountryPopup, setShowCountryPopup] = useState(false)
+  const [checkoutServices, setCheckoutServices] = useState({ loading: true, payments: false, mailer: false })
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -217,6 +218,18 @@ const Checkout = () => {
       setFormData((prev) => ({ ...prev, country: countries[0].value }))
     }
   }, [countries, formData.country])
+
+  useEffect(() => {
+    let active = true
+    api.getHealth()
+      .then((health) => {
+        if (active) setCheckoutServices({ loading: false, payments: Boolean(health.payment_verification_configured), mailer: Boolean(health.mailer_configured) })
+      })
+      .catch(() => {
+        if (active) setCheckoutServices({ loading: false, payments: false, mailer: false })
+      })
+    return () => { active = false }
+  }, [])
 
   const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0)
   const orderTotal = subtotal + DELIVERY_FEE
@@ -347,7 +360,7 @@ const Checkout = () => {
     publicKey,
     text: "Complete Purchase",
     onSuccess: (reference) => handlePlaceOrder(reference.reference),
-    onClose: () => alert("Transaction was not completed, window closed."),
+    onClose: () => {},
   }
 
   if (cart.length === 0) {
@@ -504,7 +517,7 @@ const Checkout = () => {
                   <div className="p-4 border border-primary flex items-center justify-between">
                     <div className="flex items-center space-x-4">
                       <CreditCard size={20} className="text-primary" />
-                      <span className="text-[10px] font-bold uppercase tracking-widest">Card/M-PESA</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest">Card payment</span>
                     </div>
                     <div className="h-4 w-4 rounded-full border-4 border-primary" />
                   </div>
@@ -514,12 +527,12 @@ const Checkout = () => {
                     <ShieldCheck size={18} />
                   </div>
                   <p className="text-xs text-gray-500 leading-relaxed font-serif italic">
-                    Secure checkout. Supports all major cards and M-PESA.
+                    Secure checkout with card payments through Paystack.
                   </p>
                 </div>
               </section>
 
-              {isFormValid && (
+              {isFormValid && checkoutServices.payments && checkoutServices.mailer && publicKey && (
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -537,6 +550,13 @@ const Checkout = () => {
                     className="w-full min-h-16 bg-primary text-white text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-accent transition-colors flex items-center justify-center space-x-4"
                   />
                 </motion.div>
+              )}
+              {isFormValid && !(checkoutServices.payments && checkoutServices.mailer && publicKey) && (
+                <div className="w-full border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-900" role="status">
+                  {checkoutServices.loading
+                    ? 'Checking secure checkout services…'
+                    : 'Secure checkout is temporarily unavailable. Please try again later or contact our team before placing your order.'}
+                </div>
               )}
               {!isFormValid && (
                 <button 
@@ -565,7 +585,7 @@ const Checkout = () => {
                     {cart.map((item) => {
                       const productShippingTime = getShippingTimeForCountry(item, formData.country)
                       return (
-                        <div key={`${item.id}-${item.variantId}`} className="flex gap-4 pb-4 border-b border-gray-100 last:border-0">
+                        <div key={`${item.id}-${item.variantId}-${item.selectedColor}-${item.selectedSize}`} className="flex gap-4 pb-4 border-b border-gray-100 last:border-0">
                           <div className="h-20 w-16 bg-[#f4f5f2] flex-shrink-0">
                             <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover" />
                           </div>

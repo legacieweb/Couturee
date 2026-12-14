@@ -12,8 +12,17 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     // Check local storage for persistent login
     const storedUser = localStorage.getItem('shabil_user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    const storedToken = localStorage.getItem('shabil_token');
+    if (storedUser && storedToken) {
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch {
+        localStorage.removeItem('shabil_user');
+        localStorage.removeItem('shabil_token');
+      }
+    } else if (storedUser || storedToken) {
+      localStorage.removeItem('shabil_user');
+      localStorage.removeItem('shabil_token');
     }
     setLoading(false);
   }, []);
@@ -46,8 +55,13 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('shabil_token');
   };
 
+  const updateUser = (updatedUser) => {
+    setUser(updatedUser);
+    localStorage.setItem('shabil_user', JSON.stringify(updatedUser));
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, loading }}>
       {!loading && children}
     </AuthContext.Provider>
   );
