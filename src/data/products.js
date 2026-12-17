@@ -945,4 +945,117 @@ export const products = [
     gender: "female",
     rating: 4.8
   },
+      {
+    id: 41,
+    name: "Women's bikini bikini tops",
+    description: "This bikini top is designed to provide a flattering fit and support for all body types. The adjustable straps and back closure allow for a customizable fit, while the soft, quick-drying fabric ensures comfort and durability. Perfect for lounging by the pool or hitting the beach, this bikini top is a must-have for any summer wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/16778016/1631606105635426304.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631606098312171520.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631606110412738560.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631606124614651904.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631606119522766848.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631606115433320448.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631606143585488896.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cc-west-usa.oss-us-west-1.aliyuncs.com/2b950ef6-4edf-422b-80af-761302717507.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v41-1', color: 'White', sizes: 'S,M,L,', prices: [14,14,14], stocks: [15, 12, 8], imageIndex: 0 }
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+ {
+    id: 42,
+    name: "Women's loose shirt tops",
+    description: "This loose shirt top is designed to provide a flattering fit and support for all body types. The adjustable straps and back closure allow for a customizable fit, while the soft, quick-drying fabric ensures comfort and durability. Perfect for lounging by the pool or hitting the beach, this shirt top is a must-have for any summer wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/15993216/617883359054.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/20200906/253526747205302.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/20200906/7283241561778.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/20200906/4226860667092.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v42-1', color: 'Cream color', sizes: 'S,M,L,', prices: [32,32,32], stocks: [15, 12, 8], imageIndex: 0 }
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+ {
+    id: 43,
+    name: "Women Tight Fitness Yoga Suits Off Shoulder Tops And Shorts Tops 2pcs Set",
+    description: "This women's tight fitness yoga suit is designed for optimal performance and style. The off-shoulder tops provide a flattering fit, while the matching shorts offer comfort and flexibility during workouts. Made from high-quality, moisture-wicking fabric, this 2-piece set is perfect for yoga, gym sessions, or casual wear.",
+    images: [
+      "https://cf.cjdropshipping.com/1616048963881.jpg?x-oss-process=image%2Fformat%2Cwebphttps://elyvorallc.com/cdn/shop/files/9c31207b-288f-4d56-886f-56958c7e375e.jpg?v=1785489935&width=800",
+      "https://elyvorallc.com/cdn/shop/files/4e251aec-e839-4ce4-b38d-1c8cc5ca505f.jpg?v=1785489935&width=800",
+      "https://cf.cjdropshipping.com/1616048963876.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1616048963865.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1616048963881.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v43-1', color: 'Black', sizes: 'S,M,L,', prices: [32,32,32], stocks: [15, 12, 8], imageIndex: 0 },
+            { id: 'v43-2', color: 'Khaki', sizes: 'S,M,L,', prices: [32,32,32], stocks: [15, 12, 8], imageIndex: 1 }
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 44,
+    name: "romance Ruffles see-through tops",
+    description: "This romance ruffles see-through top is designed to provide a flattering fit and support for all body types. The adjustable straps and back closure allow for a customizable fit, while the soft, quick-drying fabric ensures comfort and durability. Perfect for lounging by the pool or hitting the beach, this see-through top is a must-have for any summer wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/16778016/1631610236001456128.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631610251776233472.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631610244230680576.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631610259237900288.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/16778016/1631610295946448896.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/caa10193-6430-4177-b7a8-6eedc62e02e5.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v44-1', color: 'Black', sizes: 'S,M,L,', prices: [22,22,22], stocks: [15, 12, 8], imageIndex: 0 },
+            { id: 'v44-2', color: 'White', sizes: 'S,M,L,', prices: [22, 22,22], stocks: [15, 12, 8], imageIndex: 1 }
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 45,
+    name: "Women's Glamour Pajamas Lingerie Tops",
+    description: "This women's glamour pajamas lingerie top is designed to provide a flattering fit and support for all body types. The adjustable straps and back closure allow for a customizable fit, while the soft, quick-drying fabric ensures comfort and durability. Perfect for lounging by the pool or hitting the beach, this lingerie top is a must-have for any summer wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/84922c72-ead6-497b-aed4-0f6d11646f70.JPG?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/bdcfbf52-e42c-433d-a98c-5631f934b218.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/ebc79c30-e633-4677-bd6b-f9b1bcb2d9ae.JPG?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/d41836fe-1abb-4344-980c-06e4f31f86d0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/36207c96-2be4-4101-bb35-b77f3d43d5ec.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v45-1', color: 'Black', sizes: 'S,M,L,', prices: [20,20,20], stocks: [15, 12, 8], imageIndex: 0 }
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
 ];
