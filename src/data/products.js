@@ -1329,4 +1329,51 @@ export const products = [
     gender: "female",
     rating: 4.8
   },
+    {
+    id: 57,
+    name: "European And American Cross-border Retro Camouflage Multi-pocket Cargo Pants, New Summer Style, Loose Casual Straight Wide-leg Curved Pants",
+    description: "These European and American cross-border retro camouflage multi-pocket cargo pants are a trendy addition to any wardrobe. Designed for summer, they feature a loose fit and straight wide-leg cut, providing comfort and style. The multiple pockets add functionality, making them perfect for casual outings or outdoor activities.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/4244f03f-124d-46c2-b9a6-306f0c47ac77.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/df8636c0-1c7c-49d4-ad08-2f1e32337ab0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/7691beca-8499-43b2-8d0d-3eda772886c1.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/2e98c954-889c-440b-92c7-8f40a9576f4d.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/f0bc16db-67dd-44b8-8975-2555e46fcc8d.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/e3622a7f-1b5d-4813-b5d4-922960341cd9.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+        { id: 'v57-1', color: 'Army green', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
+        { id: 'v57-1', color: 'Grass green camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
+        { id: 'v57-1', color: 'Orange brown camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 3 },
+        { id: 'v57-1', color: 'Snow camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 58,
+    name: "Summer New European And American Style Sexy T-Shirt And Skirt Set Women's Two-Piece Set",
+    description: "This summer new European and American style sexy T-shirt and skirt set is a chic two-piece outfit for women. The set includes a stylish T-shirt paired with a matching skirt, perfect for casual outings, parties, or beachwear. Designed to offer both comfort and fashion, this ensemble is ideal for creating a trendy summer look.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/7b5ae3b6-ff07-46b6-a958-dae4452d80b0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/6c2548f9-01ad-4d81-b473-d34464095b8c.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/e79b39d6-2ceb-4d25-8ea6-8e5257ef6720.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+        { id: 'v58-1', color: 'Army green', sizes: 'S,M,L,XL,2XL', prices: [35,35,35,35,35], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+
 ];

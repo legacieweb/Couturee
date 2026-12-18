@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { products as localProducts } from '../data/products'
@@ -14,59 +14,98 @@ const getPriceRange = (variants) => {
 
 const Home = () => {
   const products = localProducts
+  const featuredProducts = useMemo(() => {
+    const shuffled = [...localProducts]
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const randomIndex = Math.floor(Math.random() * (index + 1))
+      const currentProduct = shuffled[index]
+      shuffled[index] = shuffled[randomIndex]
+      shuffled[randomIndex] = currentProduct
+    }
+    return shuffled.slice(0, 8)
+  }, [])
+
   return (
     <div className="bg-white">
-      <section className="relative min-h-[min(820px,100svh)] overflow-hidden bg-[#f5f4ef] pt-20 md:pt-28">
-        <div className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-[1800px] grid-cols-1 md:grid-cols-[0.88fr_1.12fr]">
-          <div className="relative z-10 flex flex-col justify-center px-6 py-6 sm:px-10 sm:py-12 md:px-12 md:py-20 lg:px-20">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-            >
-              <p className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#776b4d] md:mb-7">
-                <span className="h-px w-8 bg-accent" />
-                Shop Shabil online · Delivered to you
-              </p>
-              <h1 className="max-w-[11ch] text-4xl font-black uppercase leading-[0.98] text-[#171816] sm:text-6xl lg:text-7xl xl:text-8xl">
-                Dress like <span className="font-normal italic normal-case text-[#a88745]">you mean it.</span>
-              </h1>
-              <p className="mt-4 max-w-md text-sm leading-6 text-[#555650] sm:mt-7 sm:text-base sm:leading-7">
-                Discover considered pieces, shop securely from anywhere, and have your order delivered to your door.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-9 sm:gap-y-4">
-                <Link to="/products" className="group inline-flex min-h-14 items-center gap-7 bg-[#171816] px-7 text-[10px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#a88745]">
-                  Explore the collection
-                  <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+      <section className="relative min-h-[100svh] overflow-hidden bg-[#efe9dc] text-[#171816]">
+        <div className="absolute inset-x-0 top-0 h-px bg-[#171816]/10" />
+        <div className="absolute -left-24 top-[18%] h-72 w-72 rounded-full border border-[#a88745]/25" />
+        <div className="absolute -left-10 top-[23%] h-72 w-72 rounded-full border border-[#a88745]/15" />
+
+        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-[1800px] items-center gap-10 px-6 pb-20 pt-32 sm:px-10 md:px-12 lg:grid-cols-[0.82fr_1.18fr] lg:px-20 lg:pb-24 lg:pt-36">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10"
+          >
+            <div className="mb-8 flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#776b4d]">
+              <span className="grid h-8 w-8 place-items-center rounded-full border border-[#776b4d]/40">01</span>
+              The Shabil visual edit
+            </div>
+
+            <h1 className="max-w-[9ch] text-[clamp(4.2rem,9vw,9.4rem)] font-black uppercase leading-[0.76] tracking-[-0.07em]">
+              Dress
+              <span className="block font-normal italic normal-case tracking-[-0.055em] text-[#a88745]">outside</span>
+              the lines.
+            </h1>
+
+            <div className="mt-9 flex max-w-xl items-start gap-5 border-t border-[#171816]/20 pt-7">
+              <span className="mt-1 h-12 w-px bg-[#a88745]" />
+              <div>
+                <p className="max-w-md text-sm leading-7 text-[#555650] sm:text-base">
+                  A playful edit of pieces made to mix, match, and move differently.
+                </p>
+                <Link to="/products" className="group mt-6 inline-flex items-center gap-7 bg-[#171816] px-7 py-5 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#a88745]">
+                  Enter the edit
+                  <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </Link>
               </div>
-            </motion.div>
-            <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.24em] text-[#8b8b83] sm:mt-14">01 / Your style · Your pace · Delivered to you</p>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative min-h-[24svh] overflow-hidden sm:min-h-[38svh] md:min-h-0"
-          >
-            <img
-              src={localProducts.find((product) => product.id === 9)?.images?.[0]}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-              alt="Shabil summer dress from the latest collection"
-              fetchpriority="high"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white sm:bottom-9 sm:left-9 sm:right-9">
-              <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-white/75">The latest edit</p>
-                <p className="mt-2 text-lg font-semibold">A little more you.</p>
-              </div>
-              <Link to="/product/9" aria-label="Discover the featured dress" className="grid h-12 w-12 place-items-center border border-white/70 transition-colors hover:bg-white hover:text-[#171816]">
-                <ArrowUpRight size={18} />
-              </Link>
             </div>
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mx-auto h-[560px] w-full max-w-[780px] sm:h-[680px] lg:h-[720px]"
+          >
+            <div className="absolute left-[8%] top-[4%] h-[78%] w-[62%] overflow-hidden bg-[#d8cfbd] shadow-[0_30px_80px_rgba(23,24,22,0.14)]">
+              <img
+                src={localProducts.find((product) => product.id === 9)?.images?.[0]}
+                className="h-full w-full object-cover object-center"
+                alt="Featured Shabil dress"
+                fetchpriority="high"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              <p className="absolute bottom-6 left-6 text-[9px] font-bold uppercase tracking-[0.25em] text-white/75">01 · The statement</p>
+            </div>
+
+            <Link
+              to={`/productdetails/${localProducts.find((product) => product.id === 1)?.id}`}
+              className="group absolute right-0 top-[2%] h-[46%] w-[40%] overflow-hidden border-[10px] border-[#efe9dc] bg-white shadow-[0_22px_60px_rgba(23,24,22,0.16)]"
+            >
+              <img src={localProducts.find((product) => product.id === 1)?.images?.[0]} alt="Featured Shabil top" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 pt-12 text-[8px] font-bold uppercase tracking-[0.22em] text-white">Playful layer</div>
+            </Link>
+
+            <Link
+              to={`/productdetails/${localProducts.find((product) => product.id === 2)?.id}`}
+              className="group absolute bottom-[2%] right-[7%] h-[42%] w-[45%] overflow-hidden border-[10px] border-[#efe9dc] bg-white shadow-[0_22px_60px_rgba(23,24,22,0.16)]"
+            >
+              <img src={localProducts.find((product) => product.id === 2)?.images?.[0]} alt="Featured Shabil t-shirt" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 pt-12 text-[8px] font-bold uppercase tracking-[0.22em] text-white">Everyday icon</div>
+            </Link>
+
+            <div className="absolute right-[2%] top-[49%] grid h-20 w-20 place-items-center rounded-full bg-[#a88745] text-center text-[8px] font-bold uppercase leading-4 tracking-[0.18em] text-white sm:h-24 sm:w-24">
+              Mix<br />& match
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between border-t border-[#171816]/15 pt-4 text-[9px] font-bold uppercase tracking-[0.22em] text-[#776b4d] sm:left-10 sm:right-10 md:left-12 md:right-12 lg:left-20 lg:right-20">
+          <span>Style is a form of play</span>
+          <span>Shabil · 2026</span>
         </div>
       </section>
 
@@ -81,7 +120,7 @@ const Home = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.slice(0, 8).map((product, idx) => (
+          {featuredProducts.map((product, idx) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 30 }}
@@ -90,7 +129,7 @@ const Home = () => {
               viewport={{ once: true }}
               className="group"
             >
-              <Link to={`/product/${product.id}`} className="block">
+              <Link to={`/productdetails/${product.id}`} className="block">
                 <div className="aspect-[3/4] bg-gray-50 overflow-hidden mb-4">
                   <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
@@ -102,7 +141,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Signature Collections - Showcase the 5 Main Categories */}
+      {/* Signature Collections */}
       <section className="py-32 bg-[#f9f9f9]">
         <div className="max-w-[1800px] mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
@@ -117,7 +156,7 @@ const Home = () => {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
             {[
-              { name: 'All', img: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&auto=format&fit=crop&q=60', path: '/products', label: '01' },
+              { name: 'Kids', img: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&auto=format&fit=crop&q=60', path: '/products?category=kids', label: '01' },
               { name: 'Male', img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=60', path: '/products?gender=male', label: '02' },
               { name: 'Female', img: 'https://images.unsplash.com/photo-1550639524-a6f58345a2ca?w=600&auto=format&fit=crop&q=60', path: '/products?gender=female', label: '03' },
             ].map((cat, idx) => (
@@ -144,8 +183,10 @@ const Home = () => {
                        <div className="w-0 h-[1px] bg-accent mx-auto group-hover:w-12 transition-all duration-700" />
                        <p className="text-[6px] md:text-[8px] font-bold text-accent uppercase tracking-[0.5em] translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700">Enter Archives</p>
                       <p className="text-[7px] md:text-[9px] font-bold text-white/80 uppercase tracking-widest translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700">
-                        {cat.name === 'All' 
-                          ? getPriceRange(products.flatMap(p => p.variants))
+                        {cat.name === 'Kids'
+                          ? products.some(p => p.category && p.category.toLowerCase() === 'kids')
+                            ? getPriceRange(products.filter(p => p.category && p.category.toLowerCase() === 'kids').flatMap(p => p.variants))
+                            : 'Explore Collection'
                           : products.filter(p => p.gender && p.gender.toLowerCase() === cat.name.toLowerCase()).length > 0
                             ? getPriceRange(products.filter(p => p.gender && p.gender.toLowerCase() === cat.name.toLowerCase()).flatMap(p => p.variants))
                             : 'Explore Collection'}
@@ -159,7 +200,7 @@ const Home = () => {
 
           <div className="mt-20 flex justify-center">
             <Link to="/products" className="group relative px-16 py-6 overflow-hidden border border-primary/10 backdrop-blur-sm bg-primary text-white">
-              <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.4em] group-hover:text-accent transition-colors duration-500">Shop All Collections</span>
+              <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.4em] group-hover:text-accent transition-colors duration-500">Shop the collection</span>
               <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </Link>
           </div>
@@ -180,43 +221,132 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Full-bleed editorial image */}
-      <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden flex items-center justify-center group">
-        <img
-          src={localProducts[1]?.images?.[0]}
-          alt="Shabil collection"
+      <section className="relative min-h-[760px] overflow-hidden bg-[#171612] text-white">
+        <motion.img
+          initial={{ scale: 1.08, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          src={localProducts[2]?.images?.[0]}
+          alt="Shabil editorial style"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="relative z-10 text-center text-white">
-          <h2 className="text-4xl md:text-7xl font-black elegant-font tracking-tighter">Wear what feels like you.</h2>
-          <Link to="/products" className="mt-8 inline-flex items-center gap-4 border border-white/70 px-7 py-4 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-white hover:text-primary transition-colors">Discover the collection <ArrowUpRight size={15} /></Link>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 mx-auto flex min-h-[760px] max-w-[1800px] flex-col justify-between px-6 py-16 sm:px-10 md:px-12 md:py-20 lg:px-20 lg:py-24"
+        >
+          <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.32em] text-[#dfc994]">
+            <span className="h-px w-12 bg-[#dfc994]" />
+            The Philosophy
+          </div>
+
+          <blockquote className="my-16 max-w-[1100px]">
+            <span className="block font-serif text-7xl leading-none text-[#dfc994]/70 sm:text-9xl" aria-hidden="true">“</span>
+            <p className="mt-[-2rem] text-[clamp(3.5rem,8vw,8.5rem)] font-black uppercase leading-[0.84] tracking-[-0.06em] sm:mt-[-3rem]">
+              Fashion fades,
+              <span className="block font-normal italic normal-case text-[#dfc994]">only style remains.</span>
+            </p>
+          </blockquote>
+
+          <footer className="flex flex-col gap-4 border-t border-white/25 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[9px] font-bold uppercase tracking-[0.26em] text-white/65">A Shabil point of view</p>
+            <p className="max-w-sm text-xs leading-6 text-white/55">Style is the quiet confidence to choose what feels unmistakably yours.</p>
+          </footer>
+        </motion.div>
       </section>
 
-      {/* Why Us / Values */}
-      <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-          <div className="text-center space-y-6">
-            <div className="w-16 h-16 bg-gray-50 flex items-center justify-center mx-auto rounded-full">
-              <Globe size={24} className="text-accent" />
+      <section className="bg-[#f4f0e7] text-[#171612]">
+        <div className="grid min-h-[760px] lg:grid-cols-[1.15fr_0.85fr]">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative min-h-[440px] overflow-hidden lg:min-h-full"
+          >
+            <img
+              src={localProducts[1]?.images?.[0]}
+              alt="Shabil collection"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
+            <p className="absolute bottom-6 left-6 text-[9px] font-bold uppercase tracking-[0.28em] text-white/70 md:bottom-10 md:left-10">
+              The Shabil perspective · 2026
+            </p>
+          </motion.div>
+
+          <div className="flex flex-col justify-between px-6 py-16 sm:px-10 md:px-14 lg:px-16 lg:py-20 xl:px-24">
+            <div>
+              <p className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#776b4d]">
+                <span className="h-px w-10 bg-[#776b4d]" />
+                Style, on your terms
+              </p>
+              <h2 className="mt-8 max-w-[9ch] text-5xl font-black uppercase leading-[0.9] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+                Wear what
+                <span className="block font-normal italic normal-case text-[#a88745]">feels like you.</span>
+              </h2>
+              <p className="mt-8 max-w-md text-sm leading-7 text-[#555650] md:text-base">
+                Clothes should do more than complete an outfit. Find expressive pieces that feel natural, effortless, and unmistakably yours.
+              </p>
             </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Delivery to you</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">Browse and order online, with delivery options shown for your destination at checkout.</p>
+
+            <Link
+              to="/products"
+              className="group mt-12 inline-flex w-fit items-center gap-8 border-b border-[#776b4d] pb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#776b4d] transition-colors hover:text-[#171612]"
+            >
+              Discover the collection
+              <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
           </div>
-          <div className="text-center space-y-6">
-            <div className="w-16 h-16 bg-gray-50 flex items-center justify-center mx-auto rounded-full">
-              <Award size={24} className="text-accent" />
+        </div>
+
+        <div className="border-t border-[#171612]/10 px-6 py-16 sm:px-10 md:px-14 lg:px-20 lg:py-20">
+          <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#776b4d]">Why Shabil</p>
+              <h3 className="mt-3 text-3xl font-black uppercase tracking-tight sm:text-4xl">A better way to shop</h3>
             </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Shop with confidence</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">Find the details, available sizes, and delivery information you need before you order.</p>
+            <p className="max-w-sm text-xs leading-6 text-[#555650]">Thoughtful details, clear information, and support at every step.</p>
           </div>
-          <div className="text-center space-y-6">
-            <div className="w-16 h-16 bg-gray-50 flex items-center justify-center mx-auto rounded-full">
-              <Sparkles size={24} className="text-accent" />
-            </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Personal service</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">A considered online edit, with support available whenever you need help choosing or ordering.</p>
+
+          <div className="grid border-y border-[#171612]/10 md:grid-cols-3">
+            {[
+              {
+                number: '01',
+                icon: Globe,
+                title: 'Delivery to you',
+                text: 'Browse and order online, with delivery options shown for your destination at checkout.'
+              },
+              {
+                number: '02',
+                icon: Award,
+                title: 'Shop with confidence',
+                text: 'Find the details, available sizes, and delivery information you need before you order.'
+              },
+              {
+                number: '03',
+                icon: Sparkles,
+                title: 'Personal service',
+                text: 'A considered online edit, with support available whenever you need help choosing or ordering.'
+              }
+            ].map(({ number, icon: Icon, title, text }) => (
+              <div key={number} className="group border-b border-[#171612]/10 px-0 py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold tracking-[0.24em] text-[#776b4d]">{number}</span>
+                  <div className="grid h-12 w-12 place-items-center border border-[#171612]/15 text-[#776b4d] transition-colors group-hover:bg-[#776b4d] group-hover:text-white">
+                    <Icon size={20} strokeWidth={1.5} />
+                  </div>
+                </div>
+                <h4 className="mt-12 text-base font-bold uppercase tracking-[0.12em]">{title}</h4>
+                <p className="mt-4 max-w-sm text-xs leading-6 text-[#555650]">{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

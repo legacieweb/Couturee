@@ -13,6 +13,32 @@ const getPriceRange = (variants) => {
   return min === max ? `$${min.toLocaleString()}` : `$${min.toLocaleString()} - $${max.toLocaleString()}`
 }
 
+const categoryMatchesProduct = (product, categorySlug) => {
+  const productCategory = product.category?.toLowerCase()
+  const searchableText = `${product.name} ${product.description}`.toLowerCase()
+
+  switch (categorySlug) {
+    case 'shorts':
+      return searchableText.includes('shorts')
+    case 'skirts':
+      return searchableText.includes('skirt')
+    case 'outerwear':
+      return productCategory === 'jackets' || searchableText.includes('coat') || searchableText.includes('jacket')
+    case 'tshirts':
+      return searchableText.includes('t-shirt') || searchableText.includes('tshirt') || searchableText.includes(' tee ')
+    case 'hats-caps':
+      return /\b(hat|hats|cap|caps)\b/.test(searchableText)
+    case 'accessories':
+      return productCategory === 'bags'
+    case 'pajamas':
+      return searchableText.includes('pajama')
+    case 'kids':
+      return productCategory === 'kids'
+    default:
+      return productCategory === categorySlug
+  }
+}
+
 const Products = ({ forcedCategory }) => {
   const location = useLocation()
   const [products, setProducts] = useState([])
@@ -28,12 +54,10 @@ const Products = ({ forcedCategory }) => {
 
   const filteredCategories = useMemo(() => {
     if (!gender || gender === 'All') return categories
-    const matchingSlugs = new Set(
-      products
-        .filter(p => p.gender && p.gender.toLowerCase() === gender.toLowerCase())
-        .map(p => p.category.toLowerCase())
+    const genderProducts = products.filter(p => p.gender && p.gender.toLowerCase() === gender.toLowerCase())
+    return categories.filter(category =>
+      genderProducts.some(product => categoryMatchesProduct(product, category.slug))
     )
-    return categories.filter(c => c.slug === 'all' || matchingSlugs.has(c.slug))
   }, [gender, products])
 
   useEffect(() => {
@@ -57,11 +81,7 @@ const Products = ({ forcedCategory }) => {
     let result = [...products]
     const activeFilter = forcedCategory || categoryFilter
     if (activeFilter && activeFilter !== 'all') {
-      result = result.filter(p => {
-        const productCategory = p.category.toLowerCase()
-        const filterCategory = activeFilter.toLowerCase()
-        return productCategory === filterCategory
-      })
+      result = result.filter(p => categoryMatchesProduct(p, activeFilter.toLowerCase()))
     }
     if (gender !== 'All') result = result.filter(p => p.gender && p.gender.toLowerCase() === gender.toLowerCase())
     if (searchQuery) {
@@ -173,60 +193,22 @@ const Products = ({ forcedCategory }) => {
       {/* Collections Navigation - Interactive Category Buttons */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-10">
-          <div className="lg:hidden">
-            <div className="flex overflow-x-auto space-x-4 pb-3 scrollbar-hide">
+          <div className="w-full overflow-x-auto overscroll-x-contain scrollbar-hide">
+            <div className="flex w-max min-w-full items-center justify-start gap-3 px-1 py-2 md:gap-4 lg:justify-center">
               {filteredCategories.map((category) => {
-                const isActive = categoryFilter === category.slug || (categoryFilter === null && category.slug === 'all')
+                const isActive = categoryFilter === category.slug
                 return (
-                  <motion.div
+                  <Link
                     key={category.slug}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    to={`/products?category=${category.slug}${gender !== 'All' ? `&gender=${gender.toLowerCase()}` : ''}`}
+                    className={`flex-shrink-0 rounded-xl border-2 px-6 py-3 text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 md:px-8 md:py-4 lg:px-10 lg:py-5 lg:text-sm ${
+                      isActive
+                        ? 'border-accent bg-accent text-white'
+                        : 'border-gray-200 bg-white text-primary hover:border-accent hover:bg-accent hover:text-white'
+                    }`}
                   >
-                    <Link
-                      to={`/products?category=${category.slug}${gender !== 'All' ? `&gender=${gender.toLowerCase()}` : ''}`}
-                      className={`flex-shrink-0 px-8 py-4 border-2 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex items-center justify-center font-bold uppercase tracking-widest text-[11px] ${
-                        isActive
-                          ? 'bg-accent text-white border-accent'
-                          : 'bg-white text-primary border-gray-200 hover:border-accent hover:bg-accent hover:text-white'
-                      }`}
-                    >
-                      {category.name}
-                    </Link>
-                  </motion.div>
-                )
-              })}
-            </div>
-          </div>
-          <div className="hidden lg:flex items-center justify-center">
-            <div className="flex items-center space-x-6">
-              {filteredCategories.map((category) => {
-                const isActive = categoryFilter === category.slug || (categoryFilter === null && category.slug === 'all')
-                return (
-                  <motion.div
-                    key={category.slug}
-                    whileHover={{ scale: 1.08, y: -4 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative"
-                  >
-                    <Link
-                      to={`/products?category=${category.slug}${gender !== 'All' ? `&gender=${gender.toLowerCase()}` : ''}`}
-                      className={`px-10 py-5 border-2 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 font-bold uppercase tracking-widest text-sm flex items-center justify-center ${
-                        isActive
-                          ? 'bg-accent text-white border-accent'
-                          : 'bg-white text-primary border-gray-200 hover:border-accent hover:bg-accent hover:text-white'
-                      }`}
-                    >
-                      {category.name}
-                    </Link>
-                    {isActive && (
-                      <motion.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-accent"
-                      />
-                    )}
-                  </motion.div>
+                    {category.name}
+                  </Link>
                 )
               })}
             </div>
@@ -249,7 +231,7 @@ const Products = ({ forcedCategory }) => {
                 transition={{ delay: idx * 0.1 }}
                 className="group"
               >
-                <Link to={`/product/${product.id}`}>
+                <Link to={`/productdetails/${product.id}`}>
 <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-gray-50 group-hover:shadow-2xl transition-all duration-700">
                     <img 
                       src={product.images[0]} 

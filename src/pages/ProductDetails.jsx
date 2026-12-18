@@ -5,6 +5,7 @@ import { categorySizeGuides } from '../data/sizeGuides'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plus, Share2, Info, Check, X } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { applyProductSeo, resetPageSeo } from '../utils/seo'
 
 const ProductDetails = () => {
   const { id } = useParams()
@@ -37,6 +38,12 @@ useEffect(() => {
     }
     applyProduct(localProduct)
   }, [id])
+
+  useEffect(() => {
+    if (!product) return undefined
+    applyProductSeo(product)
+    return resetPageSeo
+  }, [product])
 
   const nextImage = () => {
     setSelectedImage((prev) => (prev + 1) % product.images.length)
@@ -77,7 +84,11 @@ if (!product) return null
   const handleShare = async () => {
     try {
       if (navigator.share) {
-        await navigator.share({ title: product.name, url: window.location.href })
+        await navigator.share({
+          title: product.name,
+          text: `Discover ${product.name} at Shabil.`,
+          url: window.location.href,
+        })
       } else {
         await navigator.clipboard.writeText(window.location.href)
         setShareMessage('Product link copied.')
@@ -344,7 +355,7 @@ if (!product) return null
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {relatedProducts.map(p => (
-              <Link key={p.id} to={`/product/${p.id}`} className="group">
+              <Link key={p.id} to={`/productdetails/${p.id}`} className="group">
                 <div className="aspect-[3/4] overflow-hidden bg-gray-50 mb-6 relative">
                   <img src={p.images[0]} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0" />
                 </div>

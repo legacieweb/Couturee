@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { HashRouter as Router, Routes, Route, Link, useNavigate, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, Link, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { ShoppingBag, Search, User, Menu, X, Instagram, ArrowRight, Heart } from 'lucide-react'
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -103,9 +103,9 @@ const Navbar = () => {
             {/* Center: Navigation links */}
             <div className="hidden lg:flex justify-center">
               <div className="hidden lg:flex items-center space-x-10">
-                <Link to="/products" className="group relative overflow-hidden text-[10px] font-bold uppercase tracking-[0.3em]">
-                  <span className="block group-hover:-translate-y-full transition-transform duration-500">All</span>
-                  <span className="absolute top-full left-0 block group-hover:-translate-y-full transition-transform duration-500 text-accent">All</span>
+                <Link to="/products?category=kids" className="group relative overflow-hidden text-[10px] font-bold uppercase tracking-[0.3em]">
+                  <span className="block group-hover:-translate-y-full transition-transform duration-500">Kids</span>
+                  <span className="absolute top-full left-0 block group-hover:-translate-y-full transition-transform duration-500 text-accent">Kids</span>
                 </Link>
                 <Link to="/products?gender=male" className="group relative overflow-hidden text-[10px] font-bold uppercase tracking-[0.3em]">
                   <span className="block group-hover:-translate-y-full transition-transform duration-500">Male</span>
@@ -157,10 +157,10 @@ const Navbar = () => {
               </button>
             </div>
 <div className="flex-grow flex flex-col items-center justify-center space-y-8">
-{['Home', 'All', 'Male', 'Female'].map((item) => (
+{['Home', 'Kids', 'Male', 'Female'].map((item) => (
                   <Link 
                     key={item} 
-                    to={item === 'Home' ? '/' : item === 'All' ? '/products' : `/products?gender=${item.toLowerCase()}`}
+                    to={item === 'Home' ? '/' : item === 'Kids' ? '/products?category=kids' : `/products?gender=${item.toLowerCase()}`}
                     className="text-4xl md:text-6xl font-black elegant-font hover:text-accent transition-colors uppercase tracking-tighter"
                   >
                     {item}
@@ -244,51 +244,51 @@ const Navbar = () => {
 }
 
 const Footer = () => (
-  <footer className="relative overflow-hidden border-t border-[#b49a66]/40 bg-[#171612] text-[#f7f4ec]">
+  <footer className="relative overflow-hidden border-t border-[#b49a66]/40 bg-[#f4f0e7] text-[#171612]">
     <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-20">
       <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
         <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#c6ad7b]">A more personal way to shop</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#776b4d]">A more personal way to shop</p>
           <Link to="/" className="mt-3 inline-block text-5xl font-normal elegant-font tracking-tight">SHABIL</Link>
-          <p className="mt-4 max-w-sm font-serif text-base italic leading-7 text-white/60">Find the pieces that feel like you. We’ll bring them to your door.</p>
-          <Link to="/products" className="mt-7 inline-flex items-center gap-3 border-b border-[#b49a66]/60 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#e3d4b3] transition-colors hover:text-white">Explore the collection <ArrowRight size={14} /></Link>
+          <p className="mt-4 max-w-sm font-serif text-base italic leading-7 text-[#555650]">Find the pieces that feel like you. We’ll bring them to your door.</p>
+          <Link to="/products" className="mt-7 inline-flex items-center gap-3 border-b border-[#b49a66]/60 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#776b4d] transition-colors hover:text-[#171612]">Explore the collection <ArrowRight size={14} /></Link>
           <div className="mt-8 flex items-center gap-5">
-            <a href="https://www.instagram.com/shabil/" target="_blank" rel="noopener noreferrer" aria-label="Shabil on Instagram" className="text-white/50 hover:text-[#e3d4b3] transition-colors"><Instagram size={18} /></a>
-            <a href="https://www.tiktok.com/@shabil.fashion.co" target="_blank" rel="noopener noreferrer" aria-label="Shabil on TikTok" className="text-white/50 hover:text-[#e3d4b3] transition-colors">
+            <a href="https://www.instagram.com/shabil/" target="_blank" rel="noopener noreferrer" aria-label="Shabil on Instagram" className="text-[#555650] hover:text-[#776b4d] transition-colors"><Instagram size={18} /></a>
+            <a href="https://www.tiktok.com/@shabil.fashion.co" target="_blank" rel="noopener noreferrer" aria-label="Shabil on TikTok" className="text-[#555650] hover:text-[#776b4d] transition-colors">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
             </a>
           </div>
         </div>
 
         <div>
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c6ad7b]">The collection</h3>
-          <ul className="mt-6 space-y-4 font-serif text-[15px] text-white/70">
-            {[{ name: 'All pieces', path: '/products' }, { name: 'Shop men', path: '/products?gender=male' }, { name: 'Shop women', path: '/products?gender=female' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-white">{item.name}</Link></li>)}
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">The collection</h3>
+          <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
+            {[{ name: 'Shop kids', path: '/products?category=kids' }, { name: 'Shop men', path: '/products?gender=male' }, { name: 'Shop women', path: '/products?gender=female' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link></li>)}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c6ad7b]">Here to help</h3>
-          <ul className="mt-6 space-y-4 font-serif text-[15px] text-white/70">
-            {[{ name: 'How to shop', path: '/store-locator' }, { name: 'Shipping & delivery', path: '/shipping-policy' }, { name: 'Returns', path: '/refunds-policy' }, { name: 'Contact us', path: '/contact' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-white">{item.name}</Link></li>)}
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">Here to help</h3>
+          <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
+            {[{ name: 'How to shop', path: '/store-locator' }, { name: 'Shipping & delivery', path: '/shipping-policy' }, { name: 'Returns', path: '/refunds-policy' }, { name: 'Contact us', path: '/contact' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link></li>)}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#c6ad7b]">Your Shabil</h3>
-          <ul className="mt-6 space-y-4 font-serif text-[15px] text-white/70">
-            <li><Link to="/auth" className="transition-colors hover:text-white">Sign in</Link></li>
-            <li><Link to="/wishlist" className="transition-colors hover:text-white">Saved pieces</Link></li>
-            <li><Link to="/cart" className="transition-colors hover:text-white">Shopping bag</Link></li>
-            <li><Link to="/about" className="transition-colors hover:text-white">Our story</Link></li>
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">Your Shabil</h3>
+          <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
+            <li><Link to="/auth" className="transition-colors hover:text-[#171612]">Sign in</Link></li>
+            <li><Link to="/wishlist" className="transition-colors hover:text-[#171612]">Saved pieces</Link></li>
+            <li><Link to="/cart" className="transition-colors hover:text-[#171612]">Shopping bag</Link></li>
+            <li><Link to="/about" className="transition-colors hover:text-[#171612]">Our story</Link></li>
           </ul>
         </div>
       </div>
 
-      <div className="mt-14 border-t border-white/10 pt-6 flex flex-col gap-4 text-[10px] font-medium uppercase tracking-[0.12em] text-white/40 md:flex-row md:items-center md:justify-between">
+      <div className="mt-14 border-t border-[#171612]/10 pt-6 flex flex-col gap-4 text-[10px] font-medium uppercase tracking-[0.12em] text-[#555650] md:flex-row md:items-center md:justify-between">
         <p>© 2026 Shabil. All rights reserved.</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {[{ name: 'Privacy', path: '/privacy-policy' }, { name: 'Terms', path: '/terms-of-service' }].map((item) => <Link key={item.name} to={item.path} className="transition-colors hover:text-white">{item.name}</Link>)}
+          {[{ name: 'Privacy', path: '/privacy-policy' }, { name: 'Terms', path: '/terms-of-service' }].map((item) => <Link key={item.name} to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link>)}
         </div>
       </div>
     </div>
@@ -334,7 +334,8 @@ function App() {
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
               <Route path="/refunds-policy" element={<RefundsPolicy />} />
 
-              <Route path="/product/:id" element={<ProductDetails />} />
+              <Route path="/productdetails/:id" element={<ProductDetails />} />
+              <Route path="/product/:id" element={<Navigate to="/products" replace />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={
                 <ProtectedRoute role="user">
