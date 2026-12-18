@@ -90,15 +90,16 @@ if (!product) return null
   };
 
   const handleShare = async () => {
+    const shareUrl = `${window.location.origin}${productUrl(product)}`
     try {
       if (navigator.share) {
         await navigator.share({
           title: product.name,
           text: `Discover ${product.name} at Shabil.`,
-          url: window.location.href,
+          url: shareUrl,
         })
       } else {
-        await navigator.clipboard.writeText(window.location.href)
+        await navigator.clipboard.writeText(shareUrl)
         setShareMessage('Product link copied.')
         window.setTimeout(() => setShareMessage(''), 2500)
       }

@@ -1,3 +1,5 @@
+import { productUrl } from './productUrl'
+
 const DEFAULT_SEO = {
   title: 'Shabil | Shop Fashion Online',
   description: 'Discover and shop the Shabil fashion collection online, with delivery options available at checkout.',
@@ -54,7 +56,7 @@ const getPriceRange = (product) => {
 }
 
 export const applyProductSeo = (product) => {
-  const url = `${window.location.origin}${window.location.pathname}`
+  const url = `${window.location.origin}${productUrl(product)}`
   const title = `${product.name} | Shabil`
   const description = truncate(product.description || DEFAULT_SEO.description, 160)
   const image = product.images?.[0] || DEFAULT_SEO.image
