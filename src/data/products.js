@@ -1177,4 +1177,74 @@ export const products = [
     gender: "female",
     rating: 4.8
   },
+  {
+    id: 51,
+    name: "Wide Leg Pants, High Waist, Side Stripe, Drawstring, Sporty Casual, Pull On, All Ages, Christmas, Thanksgiving Outfit Women, Daily Work Travel, Quality Checked",
+    description: "These wide leg pants are designed for comfort and style. Featuring a high waist and side stripe detail, they offer a sporty casual look perfect for daily wear, work, travel, or special occasions like Christmas and Thanksgiving. The drawstring waistband ensures a customizable fit, making them suitable for all ages.",
+    images: [
+      "https://cf.cjdropshipping.com/055291c4-ef3c-45e0-a07e-bd057fb7eb82.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1d8615b3-c6de-4953-839f-15580c8fc262.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/a4e6b159-f0ae-4775-a8d8-fa7747aef464.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/fa42fb3b-36ce-44d6-9446-8fec731ae57a.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/5c35a51b-105e-479e-81db-1c257f55267a.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v51-1', color: 'Black', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
+      { id: 'v51-2', color: 'Coffee', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 1 },
+            { id: 'v51-3', color: 'Military green', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
+      { id: 'v51-4', color: 'Mottled gray', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 3 },
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+     {
+    id: 52,
+    name: "Hand-painted Spider Denim Shorts Gender-neutral Style For Women",
+    description: "These hand-painted spider denim shorts are a unique and stylish addition to any wardrobe. Featuring a gender-neutral design, they offer a comfortable fit and a distinctive hand-painted spider motif that adds an edgy touch to your summer outfits. Perfect for casual wear or making a fashion statement.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/b30683e3-8de9-41b2-b4a9-f4c90ed3df67.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/caed5774-dc89-4914-80f3-7aa042b7de69.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/6cfc5695-1232-4f50-881c-e49c6ac5be58.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/7e6614b0-7e14-41c2-8eae-fd653fed28a3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/876d1fb3-6097-47ad-9942-5eef6ffc8794.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/b12a7f00-5a6f-4222-9322-3f791a1199c3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/b5dacde7-94e6-40fe-969b-7300d98338d2.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v52-1', color: 'Gray', sizes: 'XS,S,M,L,XL', prices: [39.99,39.99,39.99,39.99,39.99], stocks: [15, 12, 8, 6,22], imageIndex: 0 },
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 53,
+    name: "European And American Women's Fashion New Autumn Collection Solid Color Sexy Mesh See-Through Long-Sleeve Backless Jumpsuit Shorts",
+    description: "This European and American women's fashion jumpsuit is a stylish addition to any wardrobe. Featuring a solid color design with sexy mesh see-through long sleeves and a backless cut, this jumpsuit is perfect for making a bold fashion statement. Ideal for autumn outings, parties, or special occasions, it combines elegance with a touch of allure.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/a079abdc-09eb-480a-bcdf-cfe767bda9bc.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/7252f48b-53b3-498c-b394-5c29aa3f17e7.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/bdddc464-3ce3-437b-bb4d-4dc675c50404.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/cbf4c61b-9d71-4b20-8f24-0dcf753b6dd3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/8cdfb1c3-93ec-47eb-84c2-6afe1343f078.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/899c606e-3f4c-48ef-9a12-08a90f0eaeb9.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v53-1', color: 'Black', sizes: 'S,M,L', prices: [26,26,26], stocks: [15, 12, 8], imageIndex: 0 },
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
 ];
