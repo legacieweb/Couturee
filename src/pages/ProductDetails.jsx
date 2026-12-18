@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plus, Share2, Info, Check, X } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { applyProductSeo, resetPageSeo } from '../utils/seo'
+import { productSlug, productUrl } from '../utils/productUrl'
 
 const ProductDetails = () => {
   const { id } = useParams()
@@ -23,7 +24,14 @@ const ProductDetails = () => {
   const [shareMessage, setShareMessage] = useState('')
 
 useEffect(() => {
-    const localProduct = products.find(p => String(p.id) === String(id))
+    const localProduct = products.find((p) =>
+      String(p.id) === String(id) ||
+      `${productSlug(p.name)}-${p.id}` === id ||
+      productSlug(p.name) === id
+    )
+    if (localProduct && id !== `${productSlug(localProduct.name)}-${localProduct.id}`) {
+      navigate(productUrl(localProduct), { replace: true })
+    }
     const applyProduct = (foundProduct) => {
       if (!foundProduct) return
       setProduct(foundProduct)
@@ -37,7 +45,7 @@ useEffect(() => {
       }
     }
     applyProduct(localProduct)
-  }, [id])
+  }, [id, navigate])
 
   useEffect(() => {
     if (!product) return undefined
@@ -355,7 +363,7 @@ if (!product) return null
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {relatedProducts.map(p => (
-              <Link key={p.id} to={`/productdetails/${p.id}`} className="group">
+              <Link key={p.id} to={productUrl(p)} className="group">
                 <div className="aspect-[3/4] overflow-hidden bg-gray-50 mb-6 relative">
                   <img src={p.images[0]} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0" />
                 </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Routes, Route, Link, useNavigate, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, Link, useNavigate, useLocation, Navigate, useParams } from 'react-router-dom'
 import { ShoppingBag, Search, User, Menu, X, Instagram, ArrowRight, Heart } from 'lucide-react'
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -23,6 +23,11 @@ import ScrollToTop from './components/ScrollToTop'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { CartProvider, useCart } from './context/CartContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
+
+const LegacyProductRedirect = () => {
+  const { id } = useParams()
+  return <Navigate to={`/products/${id}`} replace />
+}
 
 const ProtectedRoute = ({ children, role }) => {
   const { user, loading } = useAuth()
@@ -334,7 +339,8 @@ function App() {
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
               <Route path="/refunds-policy" element={<RefundsPolicy />} />
 
-              <Route path="/productdetails/:id" element={<ProductDetails />} />
+              <Route path="/products/:id" element={<ProductDetails />} />
+              <Route path="/productdetails/:id" element={<LegacyProductRedirect />} />
               <Route path="/product/:id" element={<Navigate to="/products" replace />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={

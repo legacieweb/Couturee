@@ -6,7 +6,13 @@ import { products } from '../src/data/products.js'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = join(root, 'dist')
 const origin = 'https://shabil.iyonicorp.com'
-const template = await readFile(join(dist, 'productdetails', 'index.html'), 'utf8')
+const template = await readFile(join(dist, 'products', 'index.html'), 'utf8')
+const productSlug = (name) => name
+  .normalize('NFKD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '')
 
 const escapeHtml = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -48,7 +54,8 @@ const getPriceRange = (product) => {
 }
 
 for (const product of products) {
-  const url = `${origin}/productdetails/${product.id}`
+  const slug = `${productSlug(product.name)}-${product.id}`
+  const url = `${origin}/products/${slug}`
   const title = `${product.name} | Shabil`
   const description = truncate(product.description || 'Shop the Shabil fashion collection online.', 160)
   const image = product.images?.[0] || `${origin}/og-image.jpg`
@@ -106,9 +113,11 @@ for (const product of products) {
   const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>`
   html = html.replace('</head>', `${jsonLdScript}\n  </head>`)
 
-  const outputDir = join(dist, 'productdetails', String(product.id))
-  await mkdir(outputDir, { recursive: true })
-  await writeFile(join(outputDir, 'index.html'), html)
+  for (const routeKey of [slug, String(product.id)]) {
+    const outputDir = join(dist, 'products', routeKey)
+    await mkdir(outputDir, { recursive: true })
+    await writeFile(join(outputDir, 'index.html'), html)
+  }
 }
 
 console.log(`Generated SEO pages for ${products.length} products.`)

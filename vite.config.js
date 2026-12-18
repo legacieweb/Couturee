@@ -10,7 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        productdetails: resolve(fileURLToPath(new URL('.', import.meta.url)), 'productdetails/index.html'),
+        product: resolve(fileURLToPath(new URL('.', import.meta.url)), 'products/index.html'),
       },
     },
   },

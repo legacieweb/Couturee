@@ -4,6 +4,7 @@ import { products as localProducts } from '../data/products'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Search, ChevronRight, Loader2 } from 'lucide-react'
 import { categories } from '../components/CollectionsNavBar'
+import { productUrl } from '../utils/productUrl'
 
 const getPriceRange = (variants) => {
   const allPrices = variants.flatMap(v => v.prices || [])
@@ -231,7 +232,7 @@ const Products = ({ forcedCategory }) => {
                 transition={{ delay: idx * 0.1 }}
                 className="group"
               >
-                <Link to={`/productdetails/${product.id}`}>
+                <Link to={productUrl(product)}>
 <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-gray-50 group-hover:shadow-2xl transition-all duration-700">
                     <img 
                       src={product.images[0]} 

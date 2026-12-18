@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { products as localProducts } from '../data/products'
 import { ArrowUpRight, Globe, Award, Sparkles } from 'lucide-react'
+import { productUrl } from '../utils/productUrl'
 
 const getPriceRange = (variants) => {
   const allPrices = variants.flatMap(v => v.prices || [])
@@ -82,7 +83,7 @@ const Home = () => {
             </div>
 
             <Link
-              to={`/productdetails/${localProducts.find((product) => product.id === 1)?.id}`}
+              to={productUrl(localProducts.find((product) => product.id === 1))}
               className="group absolute right-0 top-[2%] h-[46%] w-[40%] overflow-hidden border-[10px] border-[#efe9dc] bg-white shadow-[0_22px_60px_rgba(23,24,22,0.16)]"
             >
               <img src={localProducts.find((product) => product.id === 1)?.images?.[0]} alt="Featured Shabil top" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -90,7 +91,7 @@ const Home = () => {
             </Link>
 
             <Link
-              to={`/productdetails/${localProducts.find((product) => product.id === 2)?.id}`}
+              to={productUrl(localProducts.find((product) => product.id === 2))}
               className="group absolute bottom-[2%] right-[7%] h-[42%] w-[45%] overflow-hidden border-[10px] border-[#efe9dc] bg-white shadow-[0_22px_60px_rgba(23,24,22,0.16)]"
             >
               <img src={localProducts.find((product) => product.id === 2)?.images?.[0]} alt="Featured Shabil t-shirt" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -129,7 +130,7 @@ const Home = () => {
               viewport={{ once: true }}
               className="group"
             >
-              <Link to={`/productdetails/${product.id}`} className="block">
+              <Link to={productUrl(product)} className="block">
                 <div className="aspect-[3/4] bg-gray-50 overflow-hidden mb-4">
                   <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Heart, ShoppingBag, ArrowUpRight, X, Trash2 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { productUrl } from '../utils/productUrl'
 
 const Wishlist = () => {
   const { wishlist, toggleWishlist, addToCart } = useCart()
@@ -54,7 +55,7 @@ const Wishlist = () => {
                 className="group relative"
               >
                 <div className="relative aspect-[3/4] overflow-hidden mb-8 bg-gray-50">
-                  <Link to={`/productdetails/${product.id}`}>
+                  <Link to={productUrl(product)}>
                     <img 
                       src={product.images[0]} 
                       alt={product.name} 
@@ -83,13 +84,13 @@ const Wishlist = () => {
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-[8px] font-bold uppercase tracking-[0.5em] text-accent mb-2">{product.category}</p>
-                    <Link to={`/productdetails/${product.id}`}>
+                    <Link to={productUrl(product)}>
                       <h3 className="text-3xl font-black elegant-font tracking-tighter leading-none group-hover:text-accent transition-colors uppercase">{product.name}</h3>
                     </Link>
                     <p className="text-sm font-bold mt-3 italic font-serif">$ {product.variants[0]?.prices?.[0]?.toLocaleString() || 'N/A'}</p>
                   </div>
                   <Link 
-                    to={`/productdetails/${product.id}`}
+                    to={productUrl(product)}
                     className="h-12 w-12 border border-gray-100 flex items-center justify-center rounded-full hover:bg-gray-50 transition-all"
                   >
                     <ArrowUpRight size={18} strokeWidth={1.5} />
