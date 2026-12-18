@@ -994,7 +994,7 @@ export const products = [
     name: "Women Tight Fitness Yoga Suits Off Shoulder Tops And Shorts Tops 2pcs Set",
     description: "This women's tight fitness yoga suit is designed for optimal performance and style. The off-shoulder tops provide a flattering fit, while the matching shorts offer comfort and flexibility during workouts. Made from high-quality, moisture-wicking fabric, this 2-piece set is perfect for yoga, gym sessions, or casual wear.",
     images: [
-      "https://cf.cjdropshipping.com/1616048963881.jpg?x-oss-process=image%2Fformat%2Cwebphttps://elyvorallc.com/cdn/shop/files/9c31207b-288f-4d56-886f-56958c7e375e.jpg?v=1785489935&width=800",
+      "https://elyvorallc.com/cdn/shop/files/9c31207b-288f-4d56-886f-56958c7e375e.jpg?v=1785489935&width=800",
       "https://elyvorallc.com/cdn/shop/files/4e251aec-e839-4ce4-b38d-1c8cc5ca505f.jpg?v=1785489935&width=800",
       "https://cf.cjdropshipping.com/1616048963876.jpg?x-oss-process=image%2Fformat%2Cwebp",
       "https://cf.cjdropshipping.com/1616048963865.jpg?x-oss-process=image%2Fformat%2Cwebp",
@@ -1055,6 +1055,125 @@ export const products = [
     ],
     shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
     category: "Tops",
+    gender: "female",
+    rating: 4.8
+  },
+      {
+    id: 46,
+    name: "American Style Black Denim Capris - High Waisted Washed Straight Leg Loose Fit Casual Summer Shorts",
+    description: "These American Style Black Denim Capris are designed for a relaxed, casual look. Featuring a high-waisted fit and washed straight leg design, they offer comfort and style for everyday wear. Perfect for pairing with your favorite tops and sneakers for a laid-back summer outfit.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/7098df26-a429-4620-bdd3-3866b5edf0c3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/5c9d7d3b-089a-4113-9d7c-ffe5f70b18bc.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/c065b10a-2535-4c1b-8271-e834c2329176.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/23aea5e4-4677-47c6-9151-cf7e49968d0f.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v46-1', color: 'Black', sizes: 'S,M,L,XL', prices: [32,32,32,32], stocks: [15, 12, 8, 6], imageIndex: 0 },
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 47,
+    name: "Retro Detachable Shearling Patchwork Wide-leg Jeans For Women",
+    description: "These retro detachable shearling patchwork wide-leg jeans are a stylish and versatile addition to any wardrobe. Featuring a unique patchwork design and detachable shearling accents, these jeans offer both comfort and fashion-forward appeal. Perfect for casual outings or making a statement at social events.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/12/16/03/d92a9527-8910-4528-babb-a1431783801f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/16/03/28a01129-0527-450f-aba1-59f32313e11c.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/16/03/71c3d275-4a04-4e20-a1ec-bff2ec3273d1.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/16/03/757f8a9f-a36e-43da-b96f-1581cbd95c84.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/16/03/bb5499df-ecaf-4b79-b866-160c839288d3.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/16/03/71c3d275-4a04-4e20-a1ec-bff2ec3273d1.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v47-1', color: 'Black', sizes: 'XS,S,M,L,XL', prices: [72,72,72,72,72], stocks: [15, 12, 8, 6,22], imageIndex: 1 },
+      { id: 'v47-2', color: 'Blue', sizes: 'XS,S,M,L,XL', prices: [72,72,72,72,72], stocks: [15, 12, 8, 6,22], imageIndex: 2 },
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 48,
+    name: "Womens Floral Print Stretchy Waist Leggings",
+    description: "These women's floral print stretchy waist leggings are designed for comfort and style. Made from a soft, stretchy fabric, they provide a flattering fit while allowing for ease of movement. The vibrant floral print adds a touch of femininity, making them perfect for casual outings, workouts, or lounging at home.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/21e5c4fd-9abc-4e29-ac59-0bcdf2d5c08e.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/f2a04e13-7aed-4133-8b8d-15484f1c1fe5.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/46b0eaf1-8f86-4c78-b619-22dfae6ac67f.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v48-1', color: 'Default', sizes: 'XS,S,M,L,XL,2XL,3XL,4XL,5XL', prices: [22,24,24,24,24,25,25,25,25], stocks: [15, 12, 8, 6,22,3,4,3,3], imageIndex: 0 },
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+     {
+    id: 49,
+    name: "American-Style Street Side-Striped Quick-Dry Casual Pants For Women, Summer Loose And Lazy Style, Slimming Wide-Leg Straight Pants",
+    description: "These American-style street side-striped quick-dry casual pants are perfect for summer. Designed with a loose and lazy fit, they offer comfort while maintaining a slimming silhouette. The wide-leg straight cut adds a touch of elegance, making them suitable for both casual outings and relaxed indoor wear.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/167847da-3966-413a-9801-4b224412af17.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/74e61600-4ff0-410c-b76c-197f17eef9bf.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/2b18f49f-0678-424e-b711-bf0316380901.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/a0530c5c-7913-49ef-b55c-3d51e510a4a8.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/58b1135e-ab35-404e-a3a5-20ac2f2e66d6.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/47f947f7-896a-426b-936a-2f8450b5c8e8.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/c5aa6fea-8bcb-4a3d-b392-30e87e3f250d.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v49-1', color: 'Black', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 1 },
+      { id: 'v49-2', color: 'Navy', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 2 },
+            { id: 'v49-3', color: 'Moonlight gray', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 3 },
+      { id: 'v49-4', color: 'Off white', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 4 },
+      { id: 'v49-5', color: 'Rose pink', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 5 },
+            { id: 'v49-6', color: 'Yellow', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 6 }
+
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 50,
+    name: "Contrast Color Striped Quick-dry Curved Pants For Women, 2026 Summer New High-waisted Loose Slimming Versatile Casual Wide-leg Trousers",
+    description: "These contrast color striped quick-dry curved pants are perfect for summer. Designed with a high-waisted fit and loose silhouette, they offer comfort while maintaining a slimming effect. The versatile design makes them suitable for various occasions, from casual outings to relaxed indoor wear.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/964f9e24-d17b-4758-92e3-cd81d545422c.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/4282b662-a95a-47fd-b40d-068a49e14807.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/98bfadc9-bb82-4f6e-be6e-b0db8db84f1b.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/c17472d8-0a62-4c98-93fb-72b65fae7a46.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/ed09f00a-d4d9-404d-9655-28086cf04abd.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v50-1', color: 'Light gray', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 0 },
+      { id: 'v50-2', color: 'Light pink', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 1 },
+            { id: 'v50-3', color: 'Navy blue', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 2 },
+      { id: 'v50-4', color: 'White', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 3 },
+      { id: 'v50-5', color: 'light blue', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 4 },
+
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
     gender: "female",
     rating: 4.8
   },
