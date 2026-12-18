@@ -157,7 +157,7 @@ const Home = () => {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
             {[
               { name: 'Kids', img: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&auto=format&fit=crop&q=60', path: '/products?category=kids', label: '01' },
-              { name: 'Male', img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=60', path: '/products?gender=male', label: '02' },
+              { name: 'Male', img: 'https://images.unsplash.com/photo-1646562390284-8553ced285db?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', path: '/products?gender=male', label: '02' },
               { name: 'Female', img: 'https://images.unsplash.com/photo-1550639524-a6f58345a2ca?w=600&auto=format&fit=crop&q=60', path: '/products?gender=female', label: '03' },
             ].map((cat, idx) => (
               <motion.div 
