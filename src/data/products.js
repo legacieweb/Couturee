@@ -1191,7 +1191,7 @@ export const products = [
     variants: [
       { id: 'v51-1', color: 'Black', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
       { id: 'v51-2', color: 'Coffee', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 1 },
-            { id: 'v51-3', color: 'Military green', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
+      { id: 'v51-3', color: 'Military green', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
       { id: 'v51-4', color: 'Mottled gray', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 3 },
 
 
@@ -1239,6 +1239,88 @@ export const products = [
     ],
     variants: [
       { id: 'v53-1', color: 'Black', sizes: 'S,M,L', prices: [26,26,26], stocks: [15, 12, 8], imageIndex: 0 },
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 54,
+    name: "European And American Style Corduroy High-Waisted Curved Seam Banana Pants New Autumn And Winter Drapey Loose Wide-Leg Casual Trousers For Women",
+    description: "These European and American style corduroy high-waisted curved seam banana pants are a must-have for autumn and winter. Featuring a drapey loose fit and wide-leg design, they offer both comfort and style. The high-waisted cut and curved seams provide a flattering silhouette, making these casual trousers perfect for everyday wear or special occasions.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/2a95a69c-e48d-44c5-9c89-34d41bd370d8.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/b03ca92d-af52-45c9-98a4-8a26de2edd40.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/57cf3895-a00e-4cce-915a-8d21a044f6d0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/18a59dd3-66da-4af9-96a4-c85f740bd534.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/2f2e0a76-4eba-49f8-9ed8-3a5ce5e441db.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/733fe0ae-5716-4c30-b186-db3884b289fe.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/e4a11219-8004-4a8d-b348-f21a2e8362e2.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/154bfa99-2340-4664-ba04-e87d2780151e.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/5ef77847-1771-4d02-ac9e-ac932cb361f4.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/8f4d9c87-5a1f-4e6c-808a-c2a21e8c192e.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v54-1', color: 'Khaki', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
+      { id: 'v54-2', color: 'Black', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 1 },
+      { id: 'v54-3', color: 'Army green', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
+      { id: 'v54-4', color: 'Navy blue', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 3 },
+      { id: 'v54-5', color: 'Pink', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 4 },
+      { id: 'v54-6', color: 'White', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 5 },
+      { id: 'v54-7', color: 'Wine red', sizes: 'S,M,L,XL,2XL', prices: [38,38,38,38,38], stocks: [15, 12, 8, 6,7], imageIndex: 6 },
+
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 55,
+    name: "Women's Vintage Camouflage Cargo Pants",
+    description: "These women's vintage camouflage cargo pants are designed for a rugged, stylish look. Featuring a classic camouflage pattern and multiple cargo pockets, they offer both functionality and fashion. Perfect for casual outings, outdoor activities, or adding an edgy touch to your everyday wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/d8bcf94b-88d3-4215-af20-7364573fec4d.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/b75b0f4f-4d4c-4a52-81af-63c3b97560ea.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/c9e84763-d7fd-4ba2-a3d2-5555ef71d8a1.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/28620826-bef7-494f-9e91-4abc2d44416c.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/0fe7dfbc-e5a7-4672-8e4a-7bbb1433f50f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/14/09/73adaecd-9473-43eb-842b-5f20bb29b959_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v55-1', color: 'Branch Pattern', sizes: 'XS,S,M,L,XL,2XL', prices: [28,28,28,28,28,28], stocks: [15, 12, 8, 6,7,5], imageIndex: 0 },
+      { id: 'v55-2', color: 'White And Gray', sizes: 'XS,S,M,L,XL,2XL', prices: [28,28,28,28,28,28], stocks: [15, 12, 8, 6,7,5], imageIndex: 4 },
+      { id: 'v55-3', color: 'Army green', sizes: 'XS,S,M,L,XL,2XL', prices: [28,28,28,28,28,28], stocks: [15, 12, 8, 6,7,5], imageIndex: 2 }
+
+
+
+    ],
+    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 56,
+    name: "Womens Star-print Wide-leg Casual High-street Straight-leg Trousers",
+    description: "These women's star-print wide-leg casual high-street straight-leg trousers are a fashionable and comfortable choice for everyday wear. Featuring a playful star print and a relaxed wide-leg fit, they offer both style and ease of movement. Perfect for casual outings, social gatherings, or simply lounging in comfort, these trousers are a versatile addition to any wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/6854be18-498c-41ed-aa9f-02c062de2389.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/9e09fb3c-510c-4d82-8c5f-10b6a71c5043.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/45bcb290-85a5-4237-bc5b-3129b60ad8c8.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://cf.cjdropshipping.com/quick/product/c4de1003-0a92-4f5d-bc41-785bb07c2933.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/355de294-044f-4a23-9fc4-09d181030c40.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v56-1', color: 'Navy Blue', sizes: 'S,M,L,XL,2XL,3XL', prices: [30,32,32,32,32,32], stocks: [15, 12, 8, 6,7,5], imageIndex: 0 },
+      { id: 'v56-2', color: 'Gray', sizes: 'S,M,L,XL,2XL,3XL', prices: [30,32,32,32,32,32], stocks: [15, 12, 8, 6,7,5], imageIndex: 2 }
+
 
 
     ],
