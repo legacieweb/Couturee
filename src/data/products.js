@@ -1347,7 +1347,7 @@ export const products = [
         { id: 'v57-1', color: 'Army green', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
         { id: 'v57-1', color: 'Grass green camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
         { id: 'v57-1', color: 'Orange brown camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 3 },
-        { id: 'v57-1', color: 'Snow camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
+        { id: 'v57-1', color: 'Snow camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 5 },
 
 
 
@@ -1449,7 +1449,50 @@ export const products = [
 
     ],
     shippingTime: shippingTimes,
-    category: "Bottoms",
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 62,
+    name: "Black Lace Up PU Leather Skirts",
+    description: "These black lace-up PU leather skirts are a bold and stylish choice for fashion-forward individuals. Featuring a lace-up design and made from high-quality PU leather, they offer a sleek and edgy look. Perfect for nights out, parties, or adding a touch of attitude to your everyday wardrobe, these skirts are versatile and trendy.",
+    images: [
+      "https://cf.cjdropshipping.com/1622875960642.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622875960648.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622875960653.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622875960649.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622875960655.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v62-1', color: 'Black', sizes: 'S,M,L,XL,2XL,3XL,4ZL,5XL', prices: [21,21,21,21,21,21,21,21], stocks: [15, 12, 8, 6,7,5,1,13], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 63,
+    name: "Women's Fashion Skirts Go With Everything",
+    description: "These women's fashion skirts are designed to complement any outfit, making them a versatile addition to your wardrobe. With a timeless design and flattering fit, they can be paired with various tops and accessories for different occasions. Ideal for casual wear, office attire, or special events, these skirts offer both style and comfort.",
+    images: [
+      "https://cf.cjdropshipping.com/17006976/1727612273150791680.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17006976/1727612273385672704.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17006976/1727612273947709440.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17006976/1727612272911716352.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v63-1', color: 'Black', sizes: 'S,M,L', prices: [27,27,27], stocks: [15, 12, 8], imageIndex: 0 },
+      { id: 'v63-2', color: 'Silver', sizes: 'S,M,L', prices: [27,27,27], stocks: [15, 12, 8], imageIndex: 1 },
+
+
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
     gender: "female",
     rating: 4.8
   },
