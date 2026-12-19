@@ -1633,7 +1633,48 @@ export const products = [
       "https://cf.cjdropshipping.com/3d3cb05e-3c12-4bef-915d-792927937508.jpg?x-oss-process=image%2Fformat%2Cwebp"
     ],
     variants: [
-      { id: 'v70-1', color: 'Black', sizes: 'S,M,L,XL', prices: [52,52,52,52], stocks: [15, 12, 8, 6], imageIndex: 0 },
+      { id: 'v70-1', color: 'Blue', sizes: 'S,M,L,XL', prices: [52,52,52,52], stocks: [15, 12, 8, 6], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+  {
+    id: 71,
+    name: "Black Goth Aesthetic Pleated Skirts Women Lace Trim Dance",
+    description: "These black goth aesthetic pleated skirts for women feature lace trim and are perfect for dance or casual wear. The pleated design adds movement and style, while the lace trim provides a touch of elegance. Ideal for those who love gothic fashion, these skirts can be paired with various tops and accessories to create unique looks.",
+    images: [
+      "https://cf.cjdropshipping.com/1620182216936.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1620182216980.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1620182216970.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1620182179857.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v71-1', color: 'Black', sizes: 'S,M,L', prices: [25,25,25], stocks: [12, 8, 6], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+       {
+    id: 72,
+    name: "New European And American Leather Skirts Cross Bow Buttocks",
+    description: "These new European and American leather skirts feature a cross bow design that accentuates the buttocks, offering a stylish and edgy look. Made from high-quality leather, they provide a sleek silhouette and are perfect for fashion-forward individuals. Ideal for nights out, parties, or adding a bold statement to your wardrobe, these skirts combine comfort with contemporary style.",
+    images: [
+      "https://cf.cjdropshipping.com/3a80bddc-c357-419a-9325-c1f7f27a7cd2.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2025/11/15/01/b7a40616-cbb3-4223-b96b-cc5b24902697.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://cf.cjdropshipping.com/3d7406e8-c22f-479d-8e1c-ced00119dabe.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/d5a42076-988c-426a-933f-45bdcd9d8cd7.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v72-1', color: 'Black', sizes: 'S,M,L,XL', prices: [30,30,30,30], stocks: [15, 12, 8, 6], imageIndex: 0 },
+            { id: 'v72-2', color: 'Yellow A', sizes: 'S,M,L,XL', prices: [30,30,30,30], stocks: [15, 12, 8, 6], imageIndex: 1 },
+      { id: 'v72-3', color: 'Yellow B', sizes: 'S,M,L,XL', prices: [30,30,30,30], stocks: [15, 12, 8, 6], imageIndex: 2  },
+
 
     ],
     shippingTime: shippingTimes,
