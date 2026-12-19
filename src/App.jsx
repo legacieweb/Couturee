@@ -79,7 +79,12 @@ const Navbar = () => {
             
             {/* Left: Brand Name (Logo) */}
             <div className="flex">
-              <Link to="/" className="flex w-max items-center group relative overflow-hidden py-2 px-0 md:px-4">
+              <Link to="/" onClick={(event) => {
+                if (/^\/products\/[^/]+\/?$/.test(window.location.pathname) && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                  event.preventDefault()
+                  window.location.assign('/#/')
+                }
+              }} className="flex w-max items-center group relative overflow-hidden py-2 px-0 md:px-4">
                 <div className="flex overflow-hidden relative">
                   {"SHABIL".split("").map((char, index) => (
                     <motion.span
