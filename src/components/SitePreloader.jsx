@@ -42,10 +42,13 @@ export const ProductLoadingProvider = ({ children }) => {
     const handlePageShow = (event) => {
       if (event.persisted) setVisible(false)
     }
+    const showLoader = () => setVisible(true)
     document.addEventListener('click', handleProductClick, true)
+    window.addEventListener('shabil:navigating', showLoader)
     window.addEventListener('pageshow', handlePageShow)
     return () => {
       document.removeEventListener('click', handleProductClick, true)
+      window.removeEventListener('shabil:navigating', showLoader)
       window.removeEventListener('pageshow', handlePageShow)
     }
   }, [])
