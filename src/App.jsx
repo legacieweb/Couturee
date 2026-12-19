@@ -71,9 +71,9 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${scrolled ? 'bg-white py-4 shadow-sm' : 'bg-transparent py-8'}`}>
+      <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 ${scrolled || location.pathname !== '/' ? 'bg-white py-2 shadow-sm sm:py-4' : 'bg-[#efe9dc] py-3 sm:py-6'}`}>
         <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-12">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-3 items-center">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[1fr_auto_1fr] items-center">
             
             {/* Left: Brand Name (Logo) */}
             <div className="flex">
@@ -124,24 +124,24 @@ const Navbar = () => {
             </div>
 
             {/* Right: Actions + Menu */}
-            <div className="flex justify-end items-center gap-3 sm:gap-4 lg:gap-10">
-              <button onClick={() => setIsOpen(true)} aria-label="Open menu" className="lg:hidden p-2">
-                <Menu size={20} strokeWidth={1.5} />
-              </button>
-              <button onClick={() => setIsSearchOpen(true)} className="hover:text-accent transition-colors">
+            <div className="flex justify-end items-center gap-1 sm:gap-3 lg:gap-5">
+              <button onClick={() => setIsSearchOpen(true)} aria-label="Search" className="grid h-10 w-10 place-items-center hover:text-accent transition-colors">
                 <Search size={18} strokeWidth={1.5} />
               </button>
-              <Link to={user ? (user.role === 'admin' ? '/admin/dashboard' : '/dashboard') : '/auth'} className="hidden lg:inline-flex hover:text-accent transition-colors">
+              <Link to="/wishlist" aria-label="Wishlist" className="relative hidden h-10 w-10 place-items-center hover:text-accent transition-colors sm:grid">
+                <Heart size={18} strokeWidth={1.5} className={wishlistCount > 0 ? "text-red-500 fill-red-500" : ""} />
+                {wishlistCount > 0 && <span className="absolute top-0 right-0 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{wishlistCount}</span>}
+              </Link>
+              <Link to="/cart" aria-label="Shopping bag" className="relative grid h-10 w-10 place-items-center hover:text-accent transition-colors">
+                <ShoppingBag size={18} strokeWidth={1.5} />
+                {cartItemCount > 0 && <span className="absolute top-0 right-0 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{cartItemCount}</span>}
+              </Link>
+              <Link to={user ? (user.role === 'admin' ? '/admin/dashboard' : '/dashboard') : '/auth'} aria-label="User profile" className="grid h-10 w-10 place-items-center hover:text-accent transition-colors">
                 <User size={18} strokeWidth={1.5} />
               </Link>
-              <Link to="/wishlist" className="relative hover:text-accent transition-colors">
-                <Heart size={18} strokeWidth={1.5} className={wishlistCount > 0 ? "text-red-500 fill-red-500" : ""} />
-                <span className="absolute -top-2 -right-2 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{wishlistCount}</span>
-              </Link>
-              <Link to="/cart" className="relative p-2 hover:text-accent transition-colors">
-                <ShoppingBag size={18} strokeWidth={1.5} />
-                <span className="absolute top-0 right-0 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{cartItemCount}</span>
-              </Link>
+              <button onClick={() => setIsOpen(true)} aria-label="Open menu" aria-expanded={isOpen} className="grid h-10 w-10 place-items-center hover:text-accent transition-colors">
+                <Menu size={21} strokeWidth={1.5} />
+              </button>
             </div>
           </div>
         </div>
@@ -154,10 +154,10 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[110] bg-white flex flex-col"
+            className="fixed inset-0 z-[110] flex flex-col overflow-y-auto bg-white"
           >
-            <div className="p-8 flex justify-end">
-              <button onClick={() => setIsOpen(false)}>
+            <div className="flex justify-end p-5 sm:p-8">
+              <button onClick={() => setIsOpen(false)} aria-label="Close menu">
                 <X size={32} strokeWidth={1} />
               </button>
             </div>
@@ -177,6 +177,9 @@ const Navbar = () => {
                 >
                   <User size={18} strokeWidth={1.5} />
                   {user ? 'My Account' : 'Sign In'}
+                </Link>
+                <Link to="/wishlist" className="flex items-center gap-3 text-base font-bold uppercase tracking-[0.2em] text-gray-500 hover:text-accent transition-colors">
+                  <Heart size={18} strokeWidth={1.5} /> Saved pieces
                 </Link>
              </div>
             <div className="p-12 flex justify-center space-x-8 border-t border-gray-100">

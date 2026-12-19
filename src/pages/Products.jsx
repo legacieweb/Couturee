@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { useLocation, Link } from 'react-router-dom'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { products as localProducts } from '../data/products'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Search, ChevronRight, Loader2 } from 'lucide-react'
+import { SlidersHorizontal, Search, X, Loader2 } from 'lucide-react'
 import { categories } from '../components/CollectionsNavBar'
 import { productUrl } from '../utils/productUrl'
 
@@ -42,6 +42,7 @@ const categoryMatchesProduct = (product, categorySlug) => {
 
 const Products = ({ forcedCategory }) => {
   const location = useLocation()
+  const navigate = useNavigate()
   const [products, setProducts] = useState([])
   const [filteredProducts, setFilteredProducts] = useState([])
   const [gender, setGender] = useState('All')
@@ -98,100 +99,116 @@ const Products = ({ forcedCategory }) => {
     setFilteredProducts(result)
   }, [gender, searchQuery, products, forcedCategory, categoryFilter, sortBy])
 
+  const categoryLink = (slug) => {
+    const params = new URLSearchParams()
+    if (slug) params.set('category', slug)
+    if (gender !== 'All') params.set('gender', gender.toLowerCase())
+    if (searchQuery.trim()) params.set('search', searchQuery.trim())
+    const query = params.toString()
+    return `/products${query ? `?${query}` : ''}`
+  }
+
+  const changeGender = (value) => {
+    setGender(value)
+    const params = new URLSearchParams(location.search)
+    if (value === 'All') params.delete('gender')
+    else params.set('gender', value.toLowerCase())
+    if (searchQuery.trim()) params.set('search', searchQuery.trim())
+    else params.delete('search')
+    navigate(`${location.pathname}${params.size ? `?${params}` : ''}`)
+  }
+
+  const resetFilters = () => {
+    setGender('All')
+    setCategoryFilter(null)
+    setSearchQuery('')
+    setSortBy('newest')
+    navigate(location.pathname)
+  }
+
   return (
-    <div className="min-h-screen bg-white pt-40">
-      {/* Editorial Header */}
-      <div className="max-w-[1800px] mx-auto px-6 md:px-12 mb-16">
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12">
-          <div className="max-w-2xl">
-            <motion.span 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-6 block"
-            >
-              Collection Archives
-            </motion.span>
-<motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              key={gender}
-              className="text-6xl md:text-8xl lg:text-[10vw] font-black elegant-font tracking-tighter leading-[0.8] uppercase"
-            >
-              {gender === 'All' ? 'Signature' : gender} <br/>
-              <span className="italic font-normal serif lowercase ml-[10vw]">{gender === 'All' ? 'Pieces' : 'Collection'}</span>
-            </motion.h1>
+    <div className="min-h-screen bg-white pt-24 text-[#171816] sm:pt-32">
+      <header className="mx-auto max-w-[1800px] px-5 pb-7 md:px-12 md:pb-10">
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#776b4d]">Collection archives</p>
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <h1 className="elegant-font text-4xl font-black leading-none tracking-tighter sm:text-6xl lg:text-7xl">
+              {gender === 'All' ? 'Signature pieces' : `${gender} collection`}
+            </h1>
+            <p className="mt-3 text-sm text-gray-500">{filteredProducts.length} pieces</p>
           </div>
-          <div className="flex items-center space-x-12">
-            <div className="hidden md:block text-right">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">Curation</p>
-              <p className="text-3xl font-black elegant-font">{filteredProducts.length} PIECES</p>
-            </div>
-            <button 
-              onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className="h-24 w-24 bg-primary text-white flex flex-col items-center justify-center space-y-2 hover:bg-accent transition-all group"
-            >
-              <Plus size={20} className={`transition-transform duration-500 ${isFilterOpen ? 'rotate-45' : ''}`} />
-              <span className="text-[8px] font-bold uppercase tracking-widest">Filter</span>
-            </button>
+          <button
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
+            aria-expanded={isFilterOpen}
+            aria-controls="catalog-filters"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#171816]/20 px-5 text-xs font-semibold transition-colors hover:border-[#171816] hover:bg-[#f7f4ee]"
+          >
+            {isFilterOpen ? <X size={16} /> : <SlidersHorizontal size={16} />}
+            {isFilterOpen ? 'Close filters' : 'Filters'}
+          </button>
+        </div>
+      </header>
+
+      <nav aria-label="Product categories" className="border-y border-[#171816]/10 bg-[#faf8f4]">
+        <div className="mx-auto max-w-[1800px] overflow-x-auto px-5 scrollbar-hide md:px-12">
+          <div className="flex w-max items-center gap-2 py-4">
+            {[{ name: 'All pieces', slug: null }, ...filteredCategories].map((category) => {
+              const active = (categoryFilter || null) === category.slug
+              return (
+                <Link
+                  key={category.slug || 'all'}
+                  to={categoryLink(category.slug)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:px-5 ${active
+                    ? 'border-[#171816] bg-[#171816] text-white'
+                    : 'border-[#171816]/15 bg-white text-[#555650] hover:border-[#171816] hover:text-[#171816]'}`}
+                >
+                  {category.name}
+                </Link>
+              )
+            })}
           </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Filter Overlay */}
-      <AnimatePresence>
-        {isFilterOpen && (
-          <motion.div 
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-b border-gray-100 bg-gray-50/50"
-          >
-            <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-16 grid grid-cols-1 md:grid-cols-3 gap-20">
-<div>
-                <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-8">Gender</h3>
-                <div className="flex flex-col space-y-4">
-                  {genders.map(g => (
-                    <button 
-                      key={g}
-                      onClick={() => setGender(g)}
-                      className={`text-2xl font-black elegant-font text-left hover:text-accent transition-colors ${gender === g ? 'text-primary' : 'text-gray-300'}`}
-                    >
-                      {g}
-                    </button>
-                  ))}
-                </div>
+      {isFilterOpen && (
+        <section id="catalog-filters" aria-label="Catalog filters" className="border-b border-[#171816]/10 bg-white">
+          <div className="mx-auto grid max-w-[1800px] gap-5 px-5 py-6 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.4fr_auto] lg:items-end md:px-12">
+            <fieldset>
+              <legend className="mb-2 text-xs font-semibold text-[#555650]">Gender</legend>
+              <div className="flex flex-wrap gap-2">
+                {genders.map((value) => (
+                  <button key={value} onClick={() => changeGender(value)} aria-pressed={gender === value}
+                    className={`rounded-full border px-4 py-2 text-xs font-semibold ${gender === value ? 'border-[#171816] bg-[#171816] text-white' : 'border-gray-200 text-gray-600 hover:border-gray-500'}`}>
+                    {value}
+                  </button>
+                ))}
               </div>
-              <div>
-                <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-8">Sort By</h3>
-                <div className="flex flex-col space-y-4 text-2xl font-black elegant-font text-gray-300">
-                  {[
-                    { label: 'Newest First', value: 'newest' },
-                    { label: 'Price: High - Low', value: 'price-high' },
-                    { label: 'Price: Low - High', value: 'price-low' },
-                  ].map((option) => (
-                    <button key={option.value} onClick={() => setSortBy(option.value)} className={`text-left transition-colors hover:text-accent ${sortBy === option.value ? 'text-primary' : ''}`}>{option.label}</button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-8">Refine</h3>
-                <div className="relative">
-                  <Search size={20} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-300" />
-                  <input 
-                    type="text" 
-                    placeholder="Keywords..." 
-                    className="w-full bg-transparent border-b border-gray-200 py-4 pl-10 text-xl font-black elegant-font focus:outline-none focus:border-accent"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </fieldset>
+            <label className="flex flex-col gap-2 text-xs font-semibold text-[#555650]">
+              Sort by
+              <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}
+                className="min-h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm font-normal text-[#171816] focus:border-[#776b4d] focus:outline-none">
+                <option value="newest">Newest first</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="price-low">Price: low to high</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-2 text-xs font-semibold text-[#555650]">
+              Search products
+              <span className="relative">
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <input type="search" placeholder="Search by keyword" value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="min-h-10 w-full rounded-lg border border-gray-200 pl-9 pr-3 text-sm font-normal text-[#171816] focus:border-[#776b4d] focus:outline-none" />
+              </span>
+            </label>
+            <button onClick={resetFilters} className="min-h-10 justify-self-start text-xs font-semibold text-[#776b4d] underline underline-offset-4">Clear filters</button>
+          </div>
+        </section>
+      )}
 
-      <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-24">
+      <div className="mx-auto max-w-[1800px] px-5 py-8 md:px-12 md:py-14">
         {loading ? (
           <div className="py-32 flex flex-col items-center justify-center space-y-6">
             <Loader2 size={40} className="animate-spin text-accent" />
@@ -256,35 +273,9 @@ const Products = ({ forcedCategory }) => {
         ) : (
           <div className="py-32 text-center">
             <h2 className="text-4xl font-black elegant-font text-gray-200 uppercase mb-8">No pieces found</h2>
-            <button onClick={() => {setGender('All'); setSearchQuery('')}} className="text-[10px] font-bold uppercase tracking-[0.3em] border-b-2 border-accent pb-2">Reset Collection</button>
+            <button onClick={resetFilters} className="text-[10px] font-bold uppercase tracking-[0.3em] border-b-2 border-accent pb-2">Reset Collection</button>
           </div>
         )}
-      </div>
-
-      {/* Collections Navigation - Interactive Category Buttons */}
-      <div className="bg-white border-t border-gray-100">
-        <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-10">
-          <div className="w-full overflow-x-auto overscroll-x-contain scrollbar-hide">
-            <div className="flex w-max min-w-full items-center justify-start gap-3 px-1 py-2 md:gap-4 lg:justify-center">
-              {filteredCategories.map((category) => {
-                const isActive = categoryFilter === category.slug
-                return (
-                  <Link
-                    key={category.slug}
-                    to={`/products?category=${category.slug}${gender !== 'All' ? `&gender=${gender.toLowerCase()}` : ''}`}
-                    className={`flex-shrink-0 rounded-xl border-2 px-6 py-3 text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 md:px-8 md:py-4 lg:px-10 lg:py-5 lg:text-sm ${
-                      isActive
-                        ? 'border-accent bg-accent text-white'
-                        : 'border-gray-200 bg-white text-primary hover:border-accent hover:bg-accent hover:text-white'
-                    }`}
-                  >
-                    {category.name}
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Editorial Footer Quote */}

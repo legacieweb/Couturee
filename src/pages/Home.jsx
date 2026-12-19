@@ -28,36 +28,36 @@ const Home = () => {
 
   return (
     <div className="bg-white">
-      <section className="relative min-h-[100svh] overflow-hidden bg-[#efe9dc] text-[#171816]">
+      <section className="relative overflow-hidden bg-[#efe9dc] text-[#171816] lg:min-h-[100svh]">
         <div className="absolute inset-x-0 top-0 h-px bg-[#171816]/10" />
         <div className="absolute -left-24 top-[18%] h-72 w-72 rounded-full border border-[#a88745]/25" />
         <div className="absolute -left-10 top-[23%] h-72 w-72 rounded-full border border-[#a88745]/15" />
 
-        <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-[1800px] items-center gap-10 px-6 pb-20 pt-32 sm:px-10 md:px-12 lg:grid-cols-[0.82fr_1.18fr] lg:px-20 lg:pb-24 lg:pt-36">
+        <div className="relative z-10 mx-auto grid max-w-[1800px] items-center gap-7 px-5 pb-14 pt-24 sm:gap-10 sm:px-10 sm:pt-32 md:px-12 lg:min-h-[100svh] lg:grid-cols-[0.82fr_1.18fr] lg:px-20 lg:pb-24 lg:pt-36">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10"
           >
-            <div className="mb-8 flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#776b4d]">
+            <div className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] sm:mb-8 sm:gap-4 text-[#776b4d]">
               <span className="grid h-8 w-8 place-items-center rounded-full border border-[#776b4d]/40">01</span>
               The Shabil visual edit
             </div>
 
-            <h1 className="max-w-[9ch] text-[clamp(4.2rem,9vw,9.4rem)] font-black uppercase leading-[0.76] tracking-[-0.07em]">
+            <h1 className="max-w-[9ch] text-[clamp(3.3rem,14vw,5.5rem)] lg:text-[clamp(4.2rem,9vw,9.4rem)] font-black uppercase leading-[0.76] tracking-[-0.07em]">
               Dress
               <span className="block font-normal italic normal-case tracking-[-0.055em] text-[#a88745]">outside</span>
               the lines.
             </h1>
 
-            <div className="mt-9 flex max-w-xl items-start gap-5 border-t border-[#171816]/20 pt-7">
-              <span className="mt-1 h-12 w-px bg-[#a88745]" />
+            <div className="mt-5 flex max-w-xl items-start gap-3 border-t border-[#171816]/20 pt-4 sm:mt-9 sm:gap-5 sm:pt-7">
+              <span className="mt-1 h-12 w-px shrink-0 bg-[#a88745]" />
               <div>
                 <p className="max-w-md text-sm leading-7 text-[#555650] sm:text-base">
                   A playful edit of pieces made to mix, match, and move differently.
                 </p>
-                <Link to="/products" className="group mt-6 inline-flex items-center gap-7 bg-[#171816] px-7 py-5 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#a88745]">
+                <Link to="/products" className="group mt-4 inline-flex items-center gap-5 bg-[#171816] px-5 py-3 sm:mt-6 sm:px-7 sm:py-5 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#a88745]">
                   Enter the edit
                   <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </Link>
@@ -69,14 +69,14 @@ const Home = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto h-[560px] w-full max-w-[780px] sm:h-[680px] lg:h-[720px]"
+            className="relative mx-auto h-[clamp(260px,78vw,460px)] w-full max-w-[780px] sm:h-[560px] lg:h-[720px]"
           >
             <div className="absolute left-[8%] top-[4%] h-[78%] w-[62%] overflow-hidden bg-[#d8cfbd] shadow-[0_30px_80px_rgba(23,24,22,0.14)]">
               <img
                 src={localProducts.find((product) => product.id === 9)?.images?.[0]}
                 className="h-full w-full object-cover object-center"
                 alt="Featured Shabil dress"
-                fetchpriority="high"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               <p className="absolute bottom-6 left-6 text-[9px] font-bold uppercase tracking-[0.25em] text-white/75">01 · The statement</p>
@@ -98,13 +98,13 @@ const Home = () => {
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 pt-12 text-[8px] font-bold uppercase tracking-[0.22em] text-white">Everyday icon</div>
             </Link>
 
-            <div className="absolute right-[2%] top-[49%] grid h-20 w-20 place-items-center rounded-full bg-[#a88745] text-center text-[8px] font-bold uppercase leading-4 tracking-[0.18em] text-white sm:h-24 sm:w-24">
+            <div className="absolute right-[2%] top-[49%] grid h-14 w-14 place-items-center rounded-full sm:h-24 sm:w-24 bg-[#a88745] text-center text-[8px] font-bold uppercase leading-4 tracking-[0.18em] text-white sm:h-24 sm:w-24">
               Mix<br />& match
             </div>
           </motion.div>
         </div>
 
-        <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between border-t border-[#171816]/15 pt-4 text-[9px] font-bold uppercase tracking-[0.22em] text-[#776b4d] sm:left-10 sm:right-10 md:left-12 md:right-12 lg:left-20 lg:right-20">
+        <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between border-t border-[#171816]/15 pt-3 text-[8px] sm:bottom-6 sm:pt-4 font-bold uppercase tracking-[0.22em] text-[#776b4d] sm:left-10 sm:right-10 md:left-12 md:right-12 lg:left-20 lg:right-20">
           <span>Style is a form of play</span>
           <span>Shabil · 2026</span>
         </div>
