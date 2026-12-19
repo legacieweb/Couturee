@@ -115,7 +115,7 @@ for (const product of products) {
     },
   }
 
-  const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>`
+  const jsonLdScript = `<script type="application/ld+json" data-seo-jsonld>${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>`
   html = html.replace('</head>', `${jsonLdScript}\n  </head>`)
 
   for (const routeKey of new Set([slug, slugWithId, String(product.id)])) {

@@ -1377,5 +1377,80 @@ export const products = [
     gender: "female",
     rating: 4.8
   },
+  {
+    id: 59,
+    name: "Skirts Tight Dancing Fitness Short Skirts Tide",
+    description: "These skirts are designed for tight dancing and fitness activities, offering both style and functionality. The short length and trendy design make them perfect for workouts, dance classes, or casual wear. Made from high-quality materials, they provide comfort and flexibility, allowing for ease of movement during physical activities.",
+    images: [
+      "https://cf.cjdropshipping.com/2a44ca5a-3699-40bb-82b1-0e14c5cdc697.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/47b1d6e3-7be0-404f-ae1e-e32dd595e60e.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/7cf0865e-d08c-4d1a-a478-8cb9b3587547.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/32d87443-77af-436f-96e8-be0412f4a01f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/4c93d705-5d9e-4048-9a34-d484e4bfd546.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/db023a04-fe91-4b52-9fb3-2efaeef84eb2.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/24d70d75-fe92-4206-987c-5666b7616dd0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/6015ca7b-b22a-49ae-b41d-cfb8d5e7cf23.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/b23d1e2a-d368-4c10-8c3b-c151563e2c08.png?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+        { id: 'v59-1', color: 'Khaki', sizes: 'S,M,L', prices: [38,38,38], stocks: [15, 12, 8], imageIndex: 0 },
+                { id: 'v59-2', color: 'Black', sizes: 'S,M,L', prices: [38,38,38], stocks: [15, 12, 8], imageIndex: 2 },
+        { id: 'v59-3', color: 'Grey', sizes: 'S,M,L', prices: [38,38,38], stocks: [15, 12, 8], imageIndex: 4 },
+        { id: 'v59-4', color: 'White', sizes: 'S,M,L', prices: [38,38,38], stocks: [15, 12, 8], imageIndex: 6 },
 
+
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 60,
+    name: "New Skirts, High Waist, A-line Skirts, Are Thin, Plus Size, Mid-length Summer Skirts",
+    description: "These new skirts are designed for a flattering fit, featuring a high waist and A-line silhouette that enhances your figure. Made from lightweight materials, they are perfect for summer wear, offering comfort and style. Available in plus sizes and mid-length options, these skirts are versatile for various occasions, from casual outings to more formal events.",
+    images: [
+      "https://cf.cjdropshipping.com/1622440744523.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622440744525.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622440744524.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622440744505.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1622440744510.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v60-1', color: 'Branch Pattern', sizes: 'XS,S,M,L,XL,2XL,3XL', prices: [32,32,32,32,32,32,32], stocks: [15, 12, 8, 6,7,5,3], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 61,
+    name: "Running Badminton Yoga Skirts Women",
+    description: "These running, badminton, and yoga skirts for women are designed for active lifestyles. Made from breathable and flexible materials, they provide comfort and ease of movement during sports and fitness activities. The stylish design makes them suitable for both workouts and casual wear, ensuring you look great while staying active.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2024/05/23/03/4ed114f4-7b07-45a6-834b-2b6551e9a650_trans.jpeg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://cf.cjdropshipping.com/17164224/2405230347530320300.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17164224/2405230347560324500.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17164224/2405230347550329300.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17164224/2405230347540325900.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v61-1', color: 'Green Pear', sizes: 'S,M,L,XL', prices: [27,27,27,27], stocks: [15, 12, 8, 6], imageIndex: 0 },
+      { id: 'v61-2', color: 'Blue', sizes: 'S,M,L,XL', prices: [27,27,27,27], stocks: [15, 12, 8, 6], imageIndex: 2 },
+            { id: 'v61-3', color: 'Black', sizes: 'S,M,L,XL', prices: [27,27,27,27], stocks: [15, 12, 8, 6], imageIndex: 3 },
+      { id: 'v61-4', color: 'White', sizes: 'S,M,L,XL', prices: [27,27,27,27], stocks: [15, 12, 8, 6], imageIndex: 3 },
+
+
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Bottoms",
+    gender: "female",
+    rating: 4.8
+  },
 ];

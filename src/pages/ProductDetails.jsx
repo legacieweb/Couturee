@@ -9,6 +9,11 @@ import { useCart } from '../context/CartContext'
 import { applyProductSeo, resetPageSeo } from '../utils/seo'
 import { productSlug, productUrl } from '../utils/productUrl'
 
+const getVariantImageIndex = (product, variant) => {
+  const index = variant?.imageIndex
+  return Number.isInteger(index) && index >= 0 && index < product.images.length ? index : 0
+}
+
 const ProductDetails = () => {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -42,7 +47,7 @@ useEffect(() => {
         setSelectedSize(firstSizes[0])
         setSelectedColor(firstVariant.color)
         setSelectedVariant(firstVariant)
-        setSelectedImage(firstVariant.imageIndex !== undefined ? firstVariant.imageIndex : 0)
+        setSelectedImage(getVariantImageIndex(foundProduct, firstVariant))
       }
     }
     applyProduct(localProduct)
@@ -111,7 +116,7 @@ if (!product) return null
 
   return (
     <div className="bg-white pt-16 lg:pt-32">
-      <div className="mx-auto max-w-[1800px] pb-16 lg:px-12 lg:pb-32">
+      <div className="mx-auto max-w-[1800px] px-5 pb-16 md:px-12 lg:pb-32">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-24">
           
           {/* Left: Image Carousel */}
@@ -157,14 +162,14 @@ if (!product) return null
             </div>
 
             {/* Thumbnails */}
-            <div className="flex gap-2 overflow-x-auto px-5 pb-1 lg:grid lg:grid-cols-4 lg:gap-3 lg:px-0">
+            <div className="grid grid-cols-4 gap-3">
               {product.images.map((img, idx) => (
                 <button 
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
                   aria-label={`Show image ${idx + 1}`}
                   aria-pressed={selectedImage === idx}
-                  className={`aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-md border-2 transition-all lg:w-auto ${selectedImage === idx ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'}`}
+                  className={`aspect-[3/4] overflow-hidden border-2 transition-all ${selectedImage === idx ? 'border-accent scale-95' : 'border-transparent opacity-50 hover:opacity-100'}`}
                 >
                   <img src={img} alt={`${product.name} thumb ${idx}`} className="w-full h-full object-cover" />
                 </button>
@@ -173,7 +178,7 @@ if (!product) return null
           </div>
 
           {/* Right: Product Info (Sticky) */}
-          <div className="min-w-0 px-5 lg:col-span-7 lg:px-0">
+          <div className="min-w-0 lg:col-span-7">
             <div className="space-y-6 lg:sticky lg:top-32 lg:space-y-10">
               <div>
                 <div className="mb-4 flex items-start justify-between gap-3 lg:mb-6">
@@ -223,7 +228,7 @@ if (!product) return null
                               if (variant) {
                                 const sizeIndex = variant.sizes.split(',').map(s => s.trim()).indexOf(size)
                                 setSelectedVariant(variant)
-                                if (variant.imageIndex !== undefined) setSelectedImage(variant.imageIndex)
+                                setSelectedImage(getVariantImageIndex(product, variant))
                               }
                             }}
                             disabled={!isAvailable}
@@ -252,7 +257,7 @@ if (!product) return null
                                 const firstSize = sizes[0] || ''
                                 if (firstSize) setSelectedSize(firstSize)
                                 setSelectedVariant(variant)
-                                if (variant.imageIndex !== undefined) setSelectedImage(variant.imageIndex)
+                                setSelectedImage(getVariantImageIndex(product, variant))
                               }
                             }}
                             aria-pressed={selectedColor === color}
@@ -358,7 +363,7 @@ if (!product) return null
         </div>
 
         {/* Lookbook Expansion (Related) */}
-        <div className="mt-14 px-5 lg:mt-64 lg:px-0">
+        <div className="mt-14 lg:mt-64">
           <div className="mb-6 flex items-end justify-between gap-3 lg:mb-16">
             <h2 className="elegant-font text-2xl font-black tracking-tighter lg:text-4xl">More to explore</h2>
             <Link to="/products" className="text-[10px] font-bold uppercase tracking-widest border-b border-primary pb-2">View All</Link>
