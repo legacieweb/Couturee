@@ -54,7 +54,8 @@ const getPriceRange = (product) => {
 }
 
 for (const product of products) {
-  const slug = `${productSlug(product.name)}-${product.id}`
+  const slug = productSlug(product.name)
+  const slugWithId = `${slug}-${product.id}`
   const url = `${origin}/products/${slug}`
   const title = `${product.name} | Shabil`
   const description = truncate(product.description || 'Shop the Shabil fashion collection online.', 160)
@@ -113,7 +114,7 @@ for (const product of products) {
   const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>`
   html = html.replace('</head>', `${jsonLdScript}\n  </head>`)
 
-  for (const routeKey of [slug, String(product.id)]) {
+  for (const routeKey of new Set([slug, slugWithId, String(product.id)])) {
     const outputDir = join(dist, 'products', routeKey)
     await mkdir(outputDir, { recursive: true })
     await writeFile(join(outputDir, 'index.html'), html)

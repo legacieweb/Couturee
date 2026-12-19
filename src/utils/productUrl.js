@@ -6,4 +6,4 @@ export const productSlug = (name) => name
   .replace(/^-|-$/g, '')
 
 export const productUrl = (product) =>
-  `/products/${productSlug(product.name)}-${product.id}`
+  `/products/${productSlug(product.name)}`
