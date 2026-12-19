@@ -249,52 +249,42 @@ const Navbar = () => {
   )
 }
 
+const footerGroups = [
+  { title: 'Shop', links: [{ name: 'All products', path: '/products' }, { name: 'Men', path: '/products?gender=male' }, { name: 'Women', path: '/products?gender=female' }, { name: 'Sets', path: '/products?category=sets' }] },
+  { title: 'Help', links: [{ name: 'Shipping & delivery', path: '/shipping-policy' }, { name: 'Returns', path: '/refunds-policy' }, { name: 'Contact us', path: '/contact' }] },
+  { title: 'Your account', links: [{ name: 'Sign in', path: '/auth' }, { name: 'Saved pieces', path: '/wishlist' }, { name: 'Shopping bag', path: '/cart' }, { name: 'Our story', path: '/about' }] }
+]
+
 const Footer = () => (
-  <footer className="relative overflow-hidden border-t border-[#b49a66]/40 bg-[#f4f0e7] text-[#171612]">
-    <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-20">
-      <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
+  <footer className="border-t border-[#b49a66]/30 bg-[#f4f0e7] text-[#25241f]">
+    <div className="mx-auto max-w-[1800px] px-6 py-10 sm:px-10 md:px-12 md:py-16 lg:px-20">
+      <div className="grid gap-9 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#776b4d]">A more personal way to shop</p>
-          <Link to="/" className="mt-3 inline-block text-5xl font-normal elegant-font tracking-tight">SHABIL</Link>
-          <p className="mt-4 max-w-sm font-serif text-base italic leading-7 text-[#555650]">Find the pieces that feel like you. We’ll bring them to your door.</p>
-          <Link to="/products" className="mt-7 inline-flex items-center gap-3 border-b border-[#b49a66]/60 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#776b4d] transition-colors hover:text-[#171612]">Explore the collection <ArrowRight size={14} /></Link>
-          <div className="mt-8 flex items-center gap-5">
-            <a href="https://www.instagram.com/shabil/" target="_blank" rel="noopener noreferrer" aria-label="Shabil on Instagram" className="text-[#555650] hover:text-[#776b4d] transition-colors"><Instagram size={18} /></a>
-            <a href="https://www.tiktok.com/@shabil.fashion.co" target="_blank" rel="noopener noreferrer" aria-label="Shabil on TikTok" className="text-[#555650] hover:text-[#776b4d] transition-colors">
+          <Link to="/" className="elegant-font inline-block text-4xl font-black tracking-tighter">SHABIL</Link>
+          <p className="mt-3 max-w-xs text-sm leading-6 text-[#555650]">Discover pieces for your personal style.</p>
+          <div className="mt-5 flex items-center gap-3">
+            <a href="https://www.instagram.com/shabil/" target="_blank" rel="noopener noreferrer" aria-label="Shabil on Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-[#25241f]/20 hover:bg-white"><Instagram size={18} /></a>
+            <a href="https://www.tiktok.com/@shabil.fashion.co" target="_blank" rel="noopener noreferrer" aria-label="Shabil on TikTok" className="grid h-10 w-10 place-items-center rounded-full border border-[#25241f]/20 hover:bg-white">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
             </a>
           </div>
         </div>
-
-        <div>
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">The collection</h3>
-          <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
-            {[{ name: 'Shop men', path: '/products?gender=male' }, { name: 'Shop women', path: '/products?gender=female' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link></li>)}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">Here to help</h3>
-          <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
-            {[{ name: 'How to shop', path: '/store-locator' }, { name: 'Shipping & delivery', path: '/shipping-policy' }, { name: 'Returns', path: '/refunds-policy' }, { name: 'Contact us', path: '/contact' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link></li>)}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">Your Shabil</h3>
-          <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
-            <li><Link to="/auth" className="transition-colors hover:text-[#171612]">Sign in</Link></li>
-            <li><Link to="/wishlist" className="transition-colors hover:text-[#171612]">Saved pieces</Link></li>
-            <li><Link to="/cart" className="transition-colors hover:text-[#171612]">Shopping bag</Link></li>
-            <li><Link to="/about" className="transition-colors hover:text-[#171612]">Our story</Link></li>
-          </ul>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3">
+          {footerGroups.map((group, index) => (
+            <div key={group.title} className={index === 2 ? 'col-span-2 sm:col-span-1' : ''}>
+              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#776b4d]">{group.title}</h2>
+              <ul className={`mt-3 text-sm text-[#555650] ${index === 2 ? 'flex flex-wrap gap-x-5 sm:block' : ''}`}>
+                {group.links.map((item) => <li key={item.path}><Link to={item.path} className="inline-flex min-h-9 items-center hover:text-[#171612] hover:underline">{item.name}</Link></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
-
-      <div className="mt-14 border-t border-[#171612]/10 pt-6 flex flex-col gap-4 text-[10px] font-medium uppercase tracking-[0.12em] text-[#555650] md:flex-row md:items-center md:justify-between">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#25241f]/15 pt-5 text-xs text-[#555650] md:mt-12">
         <p>© 2026 Shabil. All rights reserved.</p>
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {[{ name: 'Privacy', path: '/privacy-policy' }, { name: 'Terms', path: '/terms-of-service' }].map((item) => <Link key={item.name} to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link>)}
+        <div className="flex gap-5">
+          <Link to="/privacy-policy" className="hover:underline">Privacy</Link>
+          <Link to="/terms-of-service" className="hover:underline">Terms</Link>
         </div>
       </div>
     </div>

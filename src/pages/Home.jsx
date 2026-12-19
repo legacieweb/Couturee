@@ -221,6 +221,29 @@ const Home = () => {
         </div>
       </section>
 
+      {products.some((product) => product.category?.toLowerCase() === 'sets') && (
+        <section className="mx-auto max-w-[1800px] px-6 py-14 md:px-12 md:py-24">
+          <div className="mb-7 flex items-end justify-between gap-4 md:mb-12">
+            <div>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">The collection</p>
+              <h2 className="elegant-font text-4xl font-black tracking-tighter md:text-6xl">Sets</h2>
+            </div>
+            <Link to="/products?category=sets" className="border-b border-[#776b4d] pb-1 text-xs font-semibold text-[#776b4d]">View all sets</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 lg:grid-cols-4 lg:gap-8">
+            {products.filter((product) => product.category?.toLowerCase() === 'sets').map((product) => (
+              <a key={product.id} href={productUrl(product)} className="group block">
+                <div className="aspect-[3/4] overflow-hidden bg-[#f4f0e7]">
+                  <img src={product.images[0]} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <h3 className="elegant-font mt-3 text-base font-bold leading-tight md:text-xl">{product.name}</h3>
+                <p className="mt-2 text-xs font-semibold text-[#676258]">{getPriceRange(product.variants)}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Horizontal Marquee Section */}
       <div className="py-14 md:py-20 border-y border-gray-100 overflow-hidden relative" aria-label="A better way to shop. Discover your next favourite. Delivered to your door.">
         <div className="marquee-track flex w-max whitespace-nowrap text-[12vw] md:text-[8vw] font-light elegant-font opacity-20 uppercase select-none" aria-hidden="true">
