@@ -61,6 +61,10 @@ for (const product of products) {
   const description = truncate(product.description || 'Shop the Shabil fashion collection online.', 160)
   const image = product.images?.[0] || `${origin}/og-image.jpg`
   const prices = getPriceRange(product)
+  const priceLabel = prices.low === prices.high
+    ? `$${prices.low.toLocaleString()}`
+    : `$${prices.low.toLocaleString()} - $${prices.high.toLocaleString()}`
+  const metadataDescription = `${description} Price: ${priceLabel}`
   const inStock = product.variants.some((variant) =>
     variant.stocks?.some((stock) => Number(stock) > 0)
   )
@@ -74,7 +78,7 @@ for (const product of products) {
   html = replaceMeta(html, 'property', 'og:type', 'product')
   html = replaceMeta(html, 'property', 'og:url', url)
   html = replaceMeta(html, 'property', 'og:title', title)
-  html = replaceMeta(html, 'property', 'og:description', description)
+  html = replaceMeta(html, 'property', 'og:description', metadataDescription)
   html = replaceMeta(html, 'property', 'og:image', image)
   html = ensureMeta(html, 'property', 'og:image:alt', product.name)
   html = ensureMeta(html, 'property', 'og:site_name', 'Shabil')
@@ -83,7 +87,7 @@ for (const product of products) {
   html = replaceTwitterMeta(html, 'twitter:card', 'summary_large_image')
   html = replaceTwitterMeta(html, 'twitter:url', url)
   html = replaceTwitterMeta(html, 'twitter:title', title)
-  html = replaceTwitterMeta(html, 'twitter:description', description)
+  html = replaceTwitterMeta(html, 'twitter:description', metadataDescription)
   html = replaceTwitterMeta(html, 'twitter:image', image)
   html = ensureMeta(html, 'name', 'twitter:image:alt', product.name)
   html = replaceCanonical(html, url)

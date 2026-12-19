@@ -61,6 +61,10 @@ export const applyProductSeo = (product) => {
   const description = truncate(product.description || DEFAULT_SEO.description, 160)
   const image = product.images?.[0] || DEFAULT_SEO.image
   const prices = getPriceRange(product)
+  const priceLabel = prices.low === prices.high
+    ? `$${prices.low.toLocaleString()}`
+    : `$${prices.low.toLocaleString()} - $${prices.high.toLocaleString()}`
+  const metadataDescription = `${description} Price: ${priceLabel}`
   const inStock = product.variants.some((variant) =>
     variant.stocks?.some((stock) => Number(stock) > 0)
   )
@@ -73,7 +77,7 @@ export const applyProductSeo = (product) => {
   setMeta('property', 'og:type', 'product')
   setMeta('property', 'og:url', url)
   setMeta('property', 'og:title', title)
-  setMeta('property', 'og:description', description)
+  setMeta('property', 'og:description', metadataDescription)
   setMeta('property', 'og:image', image)
   setMeta('property', 'og:image:alt', product.name)
   setMeta('property', 'og:site_name', 'Shabil')
@@ -82,7 +86,7 @@ export const applyProductSeo = (product) => {
   setMeta('name', 'twitter:card', 'summary_large_image')
   setMeta('name', 'twitter:url', url)
   setMeta('name', 'twitter:title', title)
-  setMeta('name', 'twitter:description', description)
+  setMeta('name', 'twitter:description', metadataDescription)
   setMeta('name', 'twitter:image', image)
   setMeta('name', 'twitter:image:alt', product.name)
   setLink('canonical', url)
