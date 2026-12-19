@@ -1,9 +1,10 @@
-import React, { useMemo } from 'react'
+import React, { useLayoutEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { products as localProducts } from '../data/products'
 import { ArrowUpRight, Globe, Award, Sparkles } from 'lucide-react'
-import { productUrl } from '../utils/productUrl'
+import { displayProductName, productUrl } from '../utils/productUrl'
+import { useProductLoading } from '../components/SitePreloader'
 
 const getPriceRange = (variants) => {
   const allPrices = variants.flatMap(v => v.prices || [])
@@ -14,6 +15,8 @@ const getPriceRange = (variants) => {
 }
 
 const Home = () => {
+  const { markReady } = useProductLoading()
+  useLayoutEffect(() => { markReady() }, [markReady])
   const products = localProducts
   const featuredProducts = useMemo(() => {
     const shuffled = [...localProducts]
@@ -152,7 +155,7 @@ const Home = () => {
                 <div className="aspect-[3/4] bg-gray-50 overflow-hidden mb-4">
                   <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
-                <h3 className="text-sm font-black elegant-font uppercase group-hover:text-accent transition-colors leading-tight">{product.name}</h3>
+                <h3 title={product.name} className="text-sm font-black elegant-font uppercase group-hover:text-accent transition-colors leading-tight">{displayProductName(product.name)}</h3>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-primary mt-2">{getPriceRange(product.variants)}</p>
               </a>
             </motion.div>
@@ -236,7 +239,7 @@ const Home = () => {
                 <div className="aspect-[3/4] overflow-hidden bg-[#f4f0e7]">
                   <img src={product.images[0]} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <h3 className="elegant-font mt-3 text-base font-bold leading-tight md:text-xl">{product.name}</h3>
+                <h3 title={product.name} className="elegant-font mt-3 text-base font-bold leading-tight md:text-xl">{displayProductName(product.name)}</h3>
                 <p className="mt-2 text-xs font-semibold text-[#676258]">{getPriceRange(product.variants)}</p>
               </a>
             ))}

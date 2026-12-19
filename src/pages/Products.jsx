@@ -4,7 +4,7 @@ import { products as localProducts } from '../data/products'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SlidersHorizontal, Search, X, Loader2 } from 'lucide-react'
 import { categories } from '../components/CollectionsNavBar'
-import { productUrl } from '../utils/productUrl'
+import { displayProductName, productUrl } from '../utils/productUrl'
 
 const getPriceRange = (variants) => {
   const allPrices = variants.flatMap(v => v.prices || [])
@@ -255,7 +255,7 @@ const Products = ({ forcedCategory }) => {
                   <div className="space-y-3">
                     <div className="flex justify-between items-end">
                       <h3 className="text-xs md:text-xl font-black elegant-font tracking-tight uppercase leading-tight group-hover:text-accent transition-colors duration-500">
-                        {product.name}
+                        {displayProductName(product.name)}
                       </h3>
                     </div>
                     

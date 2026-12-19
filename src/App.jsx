@@ -305,7 +305,7 @@ function App() {
           <div className="min-h-screen flex flex-col selection:bg-accent selection:text-white">
           {!isDashboardPath && <Navbar />}
           <main className="flex-grow">
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="sync" initial={false}>
               <motion.div
                 key={location.pathname}
                 initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}

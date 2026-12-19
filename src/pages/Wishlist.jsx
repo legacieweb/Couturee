@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Heart, ShoppingBag, ArrowUpRight, X, Trash2 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
-import { productUrl } from '../utils/productUrl'
+import { displayProductName, productUrl } from '../utils/productUrl'
 
 const Wishlist = () => {
   const { wishlist, toggleWishlist, addToCart } = useCart()
@@ -85,7 +85,7 @@ const Wishlist = () => {
                   <div>
                     <p className="text-[8px] font-bold uppercase tracking-[0.5em] text-accent mb-2">{product.category}</p>
                     <a href={productUrl(product)}>
-                      <h3 className="text-3xl font-black elegant-font tracking-tighter leading-none group-hover:text-accent transition-colors uppercase">{product.name}</h3>
+                      <h3 title={product.name} className="text-3xl font-black elegant-font tracking-tighter leading-none group-hover:text-accent transition-colors uppercase">{displayProductName(product.name)}</h3>
                     </a>
                     <p className="text-sm font-bold mt-3 italic font-serif">$ {product.variants[0]?.prices?.[0]?.toLocaleString() || 'N/A'}</p>
                   </div>

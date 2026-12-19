@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plus, Share2, Info, Check, X } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { applyProductSeo, resetPageSeo } from '../utils/seo'
-import { productSlug, productUrl } from '../utils/productUrl'
+import { displayProductName, productSlug, productUrl } from '../utils/productUrl'
 import { useProductLoading } from '../components/SitePreloader'
 
 const getVariantImageIndex = (product, variant) => {
@@ -198,7 +198,7 @@ if (!product) return null
                 <div className="mb-4 flex items-start justify-between gap-3 lg:mb-6">
                   <div>
                     <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.25em] text-accent lg:mb-4">Signature Collection</span>
-                    <h1 className="elegant-font text-3xl font-black leading-tight tracking-tighter lg:text-5xl lg:leading-[0.9]">{product.name}</h1>
+                    <h1 title={product.name} className="elegant-font text-3xl font-black leading-tight tracking-tighter lg:text-5xl lg:leading-[0.9]">{displayProductName(product.name)}</h1>
                   </div>
                   <button onClick={handleShare} aria-label="Share this product" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 transition-all hover:bg-gray-50">
                     <Share2 size={18} strokeWidth={1.5} />
@@ -388,7 +388,7 @@ if (!product) return null
                 <div className="aspect-[3/4] overflow-hidden bg-gray-50 mb-6 relative">
                   <img src={p.images[0]} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0" />
                 </div>
-                <h3 className="text-xl font-black elegant-font uppercase group-hover:text-accent transition-colors">{p.name}</h3>
+                <h3 title={p.name} className="text-xl font-black elegant-font uppercase group-hover:text-accent transition-colors">{displayProductName(p.name)}</h3>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-2">$ {p.variants[0]?.prices?.[0]?.toLocaleString() || 'N/A'}</p>
               </a>
             ))}

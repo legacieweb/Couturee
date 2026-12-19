@@ -1722,4 +1722,28 @@ export const products = [
     gender: "male",
     rating: 4.5
   },
+   {
+    id: 75,
+    name: "Vintage Washed Distressed Faux Two-Piece Long Sleeve T-Shirt - Men's Loose Fit Crew Neck Streetwear Top With Batik Print",
+    description: "This vintage washed distressed faux two-piece long sleeve T-shirt is designed for men who appreciate a relaxed and stylish look. Featuring a loose fit and crew neck, it offers comfort and ease of movement. The batik print adds a unique and artistic touch, making it perfect for streetwear fashion. Ideal for casual outings or layering, this T-shirt combines vintage aesthetics with modern comfort.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/3714857f-363d-4036-971f-fed2a0f3476b.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/5576b6fb-f42b-4613-b74d-1c2f755d7d8b.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/85590151-1348-4a96-8212-a1a73e33a3d1.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/2ad4fcf1-635e-47e1-85e1-d826f2e1f674.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/23fae440-b65b-4364-a4c8-ddd3f09b59f9.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v75-1', color: 'Gray', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 0 },
+            { id: 'v75-2', color: 'Apricot', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 1 },
+      { id: 'v75-3', color: 'Army Green', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 2 },
+      { id: 'v75-4', color: 'Black', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 3},
+      { id: 'v75-5', color: 'Brown', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 4 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
 ];
