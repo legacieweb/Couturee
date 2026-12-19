@@ -71,7 +71,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 ${scrolled || location.pathname !== '/' ? 'bg-white py-2 shadow-sm sm:py-4' : 'bg-[#efe9dc] py-3 sm:py-6'}`}>
+      <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 ${scrolled || location.pathname !== '/' ? 'bg-white py-2 shadow-sm sm:py-4' : 'bg-transparent py-3 text-white lg:bg-[#efe9dc] lg:py-6 lg:text-[#171816]'}`}>
         <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-12">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[1fr_auto_1fr] items-center">
             
@@ -139,7 +139,7 @@ const Navbar = () => {
               <Link to={user ? (user.role === 'admin' ? '/admin/dashboard' : '/dashboard') : '/auth'} aria-label="User profile" className="grid h-10 w-10 place-items-center hover:text-accent transition-colors">
                 <User size={18} strokeWidth={1.5} />
               </Link>
-              <button onClick={() => setIsOpen(true)} aria-label="Open menu" aria-expanded={isOpen} className="grid h-10 w-10 place-items-center hover:text-accent transition-colors">
+              <button onClick={() => setIsOpen(true)} aria-label="Open menu" aria-expanded={isOpen} className="grid h-10 w-10 place-items-center hover:text-accent transition-colors lg:hidden">
                 <Menu size={21} strokeWidth={1.5} />
               </button>
             </div>

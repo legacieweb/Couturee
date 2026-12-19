@@ -28,7 +28,25 @@ const Home = () => {
 
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden bg-[#efe9dc] text-[#171816] lg:min-h-[100svh]">
+      <section className="relative isolate flex min-h-[min(760px,100svh)] items-end overflow-hidden bg-[#302a23] text-white lg:hidden">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 grid grid-cols-[3fr_2fr] grid-rows-2 gap-0.5">
+          <img src={localProducts.find((product) => product.id === 9)?.images?.[0]} alt="" fetchPriority="high" className="row-span-2 h-full min-h-0 w-full object-cover object-center" />
+          <img src={localProducts.find((product) => product.id === 1)?.images?.[0]} alt="" className="h-full min-h-0 w-full object-cover object-center" />
+          <img src={localProducts.find((product) => product.id === 2)?.images?.[0]} alt="" className="h-full min-h-0 w-full object-cover object-center" />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/15 to-black/85" />
+        <div className="w-full px-6 pb-10 pt-28 sm:px-10 sm:pb-14">
+          <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.24em] text-white/80">The Shabil visual edit</p>
+          <h1 className="elegant-font text-[clamp(3.5rem,13vw,6rem)] font-black uppercase leading-[0.85] tracking-[-0.065em]">
+            Dress <span className="font-normal italic normal-case text-[#e8cb86]">outside</span><br />the lines.
+          </h1>
+          <p className="mt-5 max-w-sm text-sm leading-6 text-white/85 sm:text-base">A playful edit of pieces made to mix, match, and move differently.</p>
+          <Link to="/products" className="mt-6 inline-flex min-h-[44px] items-center gap-5 bg-white px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#171816] transition-colors hover:bg-[#e8cb86]">
+            Enter the edit <ArrowUpRight size={17} />
+          </Link>
+        </div>
+      </section>
+      <section className="relative hidden overflow-hidden bg-[#efe9dc] text-[#171816] lg:block lg:min-h-[100svh]">
         <div className="absolute inset-x-0 top-0 h-px bg-[#171816]/10" />
         <div className="absolute -left-24 top-[18%] h-72 w-72 rounded-full border border-[#a88745]/25" />
         <div className="absolute -left-10 top-[23%] h-72 w-72 rounded-full border border-[#a88745]/15" />

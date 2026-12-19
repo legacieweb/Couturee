@@ -149,9 +149,10 @@ const Products = ({ forcedCategory }) => {
         </div>
       </header>
 
-      <nav aria-label="Product categories" className="border-y border-[#171816]/10 bg-[#faf8f4]">
-        <div className="mx-auto max-w-[1800px] overflow-x-auto px-5 scrollbar-hide md:px-12">
-          <div className="flex w-max items-center gap-2 py-4">
+      <nav aria-label="Product categories" className="border-t border-gray-100 bg-white">
+        <div className="mx-auto max-w-[1800px] px-6 py-6 md:px-12 md:py-10">
+          <div className="overflow-x-auto overscroll-x-contain scrollbar-hide">
+          <div className="flex w-max min-w-full items-center gap-3 px-1 py-2 md:gap-4 lg:justify-center">
             {[{ name: 'All pieces', slug: null }, ...filteredCategories].map((category) => {
               const active = (categoryFilter || null) === category.slug
               return (
@@ -159,14 +160,15 @@ const Products = ({ forcedCategory }) => {
                   key={category.slug || 'all'}
                   to={categoryLink(category.slug)}
                   aria-current={active ? 'page' : undefined}
-                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:px-5 ${active
-                    ? 'border-[#171816] bg-[#171816] text-white'
-                    : 'border-[#171816]/15 bg-white text-[#555650] hover:border-[#171816] hover:text-[#171816]'}`}
+                  className={`flex-shrink-0 rounded-xl border-2 px-6 py-3 text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 md:px-8 md:py-4 lg:px-10 lg:py-5 lg:text-sm ${active
+                    ? 'border-accent bg-accent text-white'
+                    : 'border-gray-200 bg-white text-primary hover:border-accent hover:bg-accent hover:text-white'}`}
                 >
                   {category.name}
                 </Link>
               )
             })}
+          </div>
           </div>
         </div>
       </nav>
