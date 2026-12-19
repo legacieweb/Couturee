@@ -370,13 +370,13 @@ if (!product) return null
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-12">
             {relatedProducts.map(p => (
-              <Link key={p.id} to={productUrl(p)} className="group">
+              <a key={p.id} href={productUrl(p)} className="group">
                 <div className="aspect-[3/4] overflow-hidden bg-gray-50 mb-6 relative">
                   <img src={p.images[0]} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0" />
                 </div>
                 <h3 className="text-xl font-black elegant-font uppercase group-hover:text-accent transition-colors">{p.name}</h3>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-2">$ {p.variants[0]?.prices?.[0]?.toLocaleString() || 'N/A'}</p>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

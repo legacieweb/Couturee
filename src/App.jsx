@@ -20,13 +20,15 @@ import ShippingPolicy from './pages/ShippingPolicy'
 import RefundsPolicy from './pages/RefundsPolicy'
 import Collection from './pages/Collection'
 import ScrollToTop from './components/ScrollToTop'
+import SitePreloader from './components/SitePreloader'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { CartProvider, useCart } from './context/CartContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 
 const LegacyProductRedirect = () => {
   const { id } = useParams()
-  return <Navigate to={`/products/${id}`} replace />
+  useEffect(() => { window.location.replace(`/products/${id}`) }, [id])
+  return null
 }
 
 const ProtectedRoute = ({ children, role }) => {
@@ -108,10 +110,6 @@ const Navbar = () => {
             {/* Center: Navigation links */}
             <div className="hidden lg:flex justify-center">
               <div className="hidden lg:flex items-center space-x-10">
-                <Link to="/products?category=kids" className="group relative overflow-hidden text-[10px] font-bold uppercase tracking-[0.3em]">
-                  <span className="block group-hover:-translate-y-full transition-transform duration-500">Kids</span>
-                  <span className="absolute top-full left-0 block group-hover:-translate-y-full transition-transform duration-500 text-accent">Kids</span>
-                </Link>
                 <Link to="/products?gender=male" className="group relative overflow-hidden text-[10px] font-bold uppercase tracking-[0.3em]">
                   <span className="block group-hover:-translate-y-full transition-transform duration-500">Male</span>
                   <span className="absolute top-full left-0 block group-hover:-translate-y-full transition-transform duration-500 text-accent">Male</span>
@@ -162,10 +160,10 @@ const Navbar = () => {
               </button>
             </div>
 <div className="flex-grow flex flex-col items-center justify-center space-y-8">
-{['Home', 'Kids', 'Male', 'Female'].map((item) => (
+{['Home', 'Male', 'Female'].map((item) => (
                   <Link 
                     key={item} 
-                    to={item === 'Home' ? '/' : item === 'Kids' ? '/products?category=kids' : `/products?gender=${item.toLowerCase()}`}
+                    to={item === 'Home' ? '/' : `/products?gender=${item.toLowerCase()}`}
                     className="text-4xl md:text-6xl font-black elegant-font hover:text-accent transition-colors uppercase tracking-tighter"
                   >
                     {item}
@@ -271,7 +269,7 @@ const Footer = () => (
         <div>
           <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#776b4d]">The collection</h3>
           <ul className="mt-6 space-y-4 font-serif text-[15px] text-[#555650]">
-            {[{ name: 'Shop kids', path: '/products?category=kids' }, { name: 'Shop men', path: '/products?gender=male' }, { name: 'Shop women', path: '/products?gender=female' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link></li>)}
+            {[{ name: 'Shop men', path: '/products?gender=male' }, { name: 'Shop women', path: '/products?gender=female' }].map((item) => <li key={item.name}><Link to={item.path} className="transition-colors hover:text-[#171612]">{item.name}</Link></li>)}
           </ul>
         </div>
 
@@ -312,6 +310,7 @@ function App() {
   return (
     <AuthProvider>
       <CartProvider>
+          <SitePreloader />
           <ScrollToTop />
           <div className="min-h-screen flex flex-col selection:bg-accent selection:text-white">
           {!isDashboardPath && <Navbar />}

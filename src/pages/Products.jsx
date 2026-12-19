@@ -33,8 +33,6 @@ const categoryMatchesProduct = (product, categorySlug) => {
       return productCategory === 'bags'
     case 'pajamas':
       return searchableText.includes('pajama')
-    case 'kids':
-      return productCategory === 'kids'
     default:
       return productCategory === categorySlug
   }
@@ -226,7 +224,7 @@ const Products = ({ forcedCategory }) => {
                 transition={{ delay: idx * 0.1 }}
                 className="group"
               >
-                <Link to={productUrl(product)}>
+                <a href={productUrl(product)}>
 <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-gray-50 group-hover:shadow-2xl transition-all duration-700">
                     <img 
                       src={product.images[0]} 
@@ -268,7 +266,7 @@ const Products = ({ forcedCategory }) => {
                       <div className="flex-grow h-[1px] bg-gray-100 group-hover:bg-accent/30 transition-colors duration-700" />
                     </div>
                   </div>
-                </Link>
+                </a>
               </motion.div>
             ))}
           </div>

@@ -55,13 +55,13 @@ const Wishlist = () => {
                 className="group relative"
               >
                 <div className="relative aspect-[3/4] overflow-hidden mb-8 bg-gray-50">
-                  <Link to={productUrl(product)}>
+                  <a href={productUrl(product)}>
                     <img 
                       src={product.images[0]} 
                       alt={product.name} 
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110"
                     />
-                  </Link>
+                  </a>
                   
                   {/* Quick Remove */}
                   <button 
@@ -84,17 +84,17 @@ const Wishlist = () => {
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-[8px] font-bold uppercase tracking-[0.5em] text-accent mb-2">{product.category}</p>
-                    <Link to={productUrl(product)}>
+                    <a href={productUrl(product)}>
                       <h3 className="text-3xl font-black elegant-font tracking-tighter leading-none group-hover:text-accent transition-colors uppercase">{product.name}</h3>
-                    </Link>
+                    </a>
                     <p className="text-sm font-bold mt-3 italic font-serif">$ {product.variants[0]?.prices?.[0]?.toLocaleString() || 'N/A'}</p>
                   </div>
-                  <Link 
-                    to={productUrl(product)}
+                  <a 
+                    href={productUrl(product)}
                     className="h-12 w-12 border border-gray-100 flex items-center justify-center rounded-full hover:bg-gray-50 transition-all"
                   >
                     <ArrowUpRight size={18} strokeWidth={1.5} />
-                  </Link>
+                  </a>
                 </div>
               </motion.div>
             ))}

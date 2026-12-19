@@ -181,7 +181,7 @@ const Checkout = () => {
   const [orderInfo, setOrderInfo] = useState(null)
   const [paymentProcessing, setPaymentProcessing] = useState(false)
   const [showCountryPopup, setShowCountryPopup] = useState(false)
-  const [checkoutServices, setCheckoutServices] = useState({ loading: true, payments: false, mailer: false })
+  const [checkoutServices, setCheckoutServices] = useState({ loading: true, payments: false })
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -217,10 +217,10 @@ const Checkout = () => {
     let active = true
     api.getHealth()
       .then((health) => {
-        if (active) setCheckoutServices({ loading: false, payments: Boolean(health.payment_verification_configured), mailer: Boolean(health.mailer_configured) })
+        if (active) setCheckoutServices({ loading: false, payments: Boolean(health.payment_verification_configured) })
       })
       .catch(() => {
-        if (active) setCheckoutServices({ loading: false, payments: false, mailer: false })
+        if (active) setCheckoutServices({ loading: false, payments: false })
       })
     return () => { active = false }
   }, [])
@@ -299,7 +299,6 @@ const Checkout = () => {
 
   const handlePlaceOrder = async (reference) => {
     setPaymentProcessing(true)
-    await new Promise(resolve => setTimeout(resolve, 2000))
     try {
       const orderData = {
         user_id: user?.id || null,
@@ -341,7 +340,7 @@ const Checkout = () => {
 
   const displayAmount = orderTotal
   const paystackCurrency = 'USD'
-  const paystackAmount = orderTotal * 100
+  const paystackAmount = Math.round(orderTotal * 100)
 
   const componentProps = {
     email: formData.email,
@@ -506,17 +505,9 @@ const Checkout = () => {
                     <div className="h-4 w-4 rounded-full border-4 border-primary" />
                   </div>
                 </div>
-                <div className="mt-5 p-4 bg-[#f4f5f2] flex items-start space-x-4">
-                  <div className="text-accent mt-0.5">
-                    <ShieldCheck size={18} />
-                  </div>
-                  <p className="text-xs text-gray-500 leading-relaxed font-serif italic">
-                    Secure checkout with card payments through Paystack.
-                  </p>
-                </div>
               </section>
 
-              {isFormValid && checkoutServices.payments && checkoutServices.mailer && publicKey && (
+              {isFormValid && checkoutServices.payments && publicKey && (
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -535,7 +526,7 @@ const Checkout = () => {
                   />
                 </motion.div>
               )}
-              {isFormValid && !(checkoutServices.payments && checkoutServices.mailer && publicKey) && (
+              {isFormValid && !(checkoutServices.payments && publicKey) && (
                 <div className="w-full border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-900" role="status">
                   {checkoutServices.loading
                     ? 'Checking secure checkout services…'

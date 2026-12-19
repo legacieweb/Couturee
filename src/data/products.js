@@ -1563,4 +1563,43 @@ export const products = [
     gender: "female",
     rating: 4.8
   },
+  {
+    id: 67,
+    name: "Summer Women's Fashion Sequin Feather Stitched Short Skirts",
+    description: "These summer women's fashion sequin feather stitched short skirts are designed to make a statement. Featuring intricate sequin detailing and feather accents, they offer a glamorous and eye-catching look. Perfect for parties, special occasions, or nights out, these skirts combine style and sophistication, ensuring you stand out in any crowd.",
+    images: [
+      "https://cf.cjdropshipping.com/6ee7e2f2-bf36-418e-b7fc-c92586d741fb.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/076e7245-3201-4fa3-9d5a-8150d8dc1394.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/466eedcc-f7e0-4add-9eb7-e00ef817be60.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/ccba7e1f-f998-4f67-a828-f250dfbb7631.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v67-1', color: 'Pink', sizes: 'S,M,L,XL', prices: [40,40,40,40], stocks: [15, 12, 8, 6], imageIndex: 0 },
+      { id: 'v67-2', color: 'Black', sizes: 'S,M,L,XL', prices: [40,40,40,40], stocks: [15, 12, 8, 6], imageIndex: 2 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 68,
+    name: "Fashion Vacation Women's Clothing Skirts Two-piece Set",
+    description: "This fashion vacation women's clothing skirts two-piece set is perfect for a stylish and comfortable summer look. The set includes a matching top and skirt, designed with trendy patterns and lightweight materials. Ideal for beach vacations, casual outings, or summer parties, this ensemble offers both fashion and ease of wear.",
+    images: [
+      "https://cf.cjdropshipping.com/17200512/2407042356370321100.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17200512/2407042356350329600.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17200512/2407042356360326800.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17200512/2407042356370327100.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v68-1', color: 'Black', sizes: 'S,M,L,XL', prices: [29,29,29,30], stocks: [15, 12, 8, 6], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
 ];

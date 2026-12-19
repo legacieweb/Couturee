@@ -1,5 +1,4 @@
 export const categories = [
-  { name: 'KIDS', slug: 'kids' },
   { name: 'TOPS', slug: 'tops' },
   { name: 'JACKETS', slug: 'jackets' },
   { name: 'DRESSES', slug: 'dresses' },

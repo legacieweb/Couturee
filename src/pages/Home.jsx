@@ -100,21 +100,21 @@ const Home = () => {
               <p className="absolute bottom-6 left-6 text-[9px] font-bold uppercase tracking-[0.25em] text-white/75">01 · The statement</p>
             </div>
 
-            <Link
-              to={productUrl(localProducts.find((product) => product.id === 1))}
+            <a
+              href={productUrl(localProducts.find((product) => product.id === 1))}
               className="group absolute right-0 top-[2%] h-[46%] w-[40%] overflow-hidden border-[10px] border-[#efe9dc] bg-white shadow-[0_22px_60px_rgba(23,24,22,0.16)]"
             >
               <img src={localProducts.find((product) => product.id === 1)?.images?.[0]} alt="Featured Shabil top" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 pt-12 text-[8px] font-bold uppercase tracking-[0.22em] text-white">Playful layer</div>
-            </Link>
+            </a>
 
-            <Link
-              to={productUrl(localProducts.find((product) => product.id === 2))}
+            <a
+              href={productUrl(localProducts.find((product) => product.id === 2))}
               className="group absolute bottom-[2%] right-[7%] h-[42%] w-[45%] overflow-hidden border-[10px] border-[#efe9dc] bg-white shadow-[0_22px_60px_rgba(23,24,22,0.16)]"
             >
               <img src={localProducts.find((product) => product.id === 2)?.images?.[0]} alt="Featured Shabil t-shirt" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 pt-12 text-[8px] font-bold uppercase tracking-[0.22em] text-white">Everyday icon</div>
-            </Link>
+            </a>
 
             <div className="absolute right-[2%] top-[49%] grid h-14 w-14 place-items-center rounded-full sm:h-24 sm:w-24 bg-[#a88745] text-center text-[8px] font-bold uppercase leading-4 tracking-[0.18em] text-white sm:h-24 sm:w-24">
               Mix<br />& match
@@ -148,13 +148,13 @@ const Home = () => {
               viewport={{ once: true }}
               className="group"
             >
-              <Link to={productUrl(product)} className="block">
+              <a href={productUrl(product)} className="block">
                 <div className="aspect-[3/4] bg-gray-50 overflow-hidden mb-4">
                   <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
                 <h3 className="text-sm font-black elegant-font uppercase group-hover:text-accent transition-colors leading-tight">{product.name}</h3>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-primary mt-2">{getPriceRange(product.variants)}</p>
-              </Link>
+              </a>
             </motion.div>
           ))}
         </div>
@@ -173,9 +173,8 @@ const Home = () => {
 </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {[
-              { name: 'Kids', img: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&auto=format&fit=crop&q=60', path: '/products?category=kids', label: '01' },
               { name: 'Male', img: 'https://images.unsplash.com/photo-1646562390284-8553ced285db?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', path: '/products?gender=male', label: '02' },
               { name: 'Female', img: 'https://images.unsplash.com/photo-1550639524-a6f58345a2ca?w=600&auto=format&fit=crop&q=60', path: '/products?gender=female', label: '03' },
             ].map((cat, idx) => (
@@ -202,11 +201,7 @@ const Home = () => {
                        <div className="w-0 h-[1px] bg-accent mx-auto group-hover:w-12 transition-all duration-700" />
                        <p className="text-[6px] md:text-[8px] font-bold text-accent uppercase tracking-[0.5em] translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700">Enter Archives</p>
                       <p className="text-[7px] md:text-[9px] font-bold text-white/80 uppercase tracking-widest translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700">
-                        {cat.name === 'Kids'
-                          ? products.some(p => p.category && p.category.toLowerCase() === 'kids')
-                            ? getPriceRange(products.filter(p => p.category && p.category.toLowerCase() === 'kids').flatMap(p => p.variants))
-                            : 'Explore Collection'
-                          : products.filter(p => p.gender && p.gender.toLowerCase() === cat.name.toLowerCase()).length > 0
+                        {products.filter(p => p.gender && p.gender.toLowerCase() === cat.name.toLowerCase()).length > 0
                             ? getPriceRange(products.filter(p => p.gender && p.gender.toLowerCase() === cat.name.toLowerCase()).flatMap(p => p.variants))
                             : 'Explore Collection'}
                       </p>
