@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate, Link } from 'react-router-dom'
-import { Mail, Lock, User, ArrowRight, ShieldCheck, ChevronLeft, Eye, EyeOff } from 'lucide-react'
+import { ArrowRight, ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 const Auth = () => {
@@ -39,198 +38,88 @@ const Auth = () => {
     }
   }
 
+  const inputStyle = 'mt-2 w-full rounded-lg border border-[#dcd7cc] bg-white px-4 py-3.5 text-base text-[#25241f] placeholder:text-[#918c82] focus:border-[#776b4d] focus:outline-none focus:ring-2 focus:ring-[#a88745]/25'
+
   return (
-    <div className="fixed inset-0 z-[200] bg-white flex flex-col lg:flex-row overflow-hidden">
-      
-      {/* Visual Section - Left Side */}
-      <div className="hidden lg:block relative w-1/2 h-full bg-primary overflow-hidden">
-        <motion.div 
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="absolute inset-0"
-        >
-          <img 
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-            alt="Maison Editorial" 
-            className="w-full h-full object-cover opacity-80"
+    <div className="fixed inset-0 z-[200] overflow-y-auto bg-[#f8f6f0] text-[#25241f]">
+      <div className="grid min-h-[100dvh] lg:grid-cols-[1fr_1fr]">
+        <aside className="relative hidden overflow-hidden bg-[#302a23] lg:block">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/60 via-transparent to-transparent" />
-        </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/40" />
+          <Link to="/" className="absolute left-10 top-10 elegant-font text-3xl font-black tracking-tighter text-white">SHABIL</Link>
+          <div className="absolute bottom-12 left-10 right-10 text-white xl:bottom-16 xl:left-16">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#e8cb86]">The Shabil collection</p>
+            <h2 className="elegant-font max-w-lg text-5xl font-black leading-[0.95] xl:text-7xl">Your style, your space.</h2>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-white/90">Keep your favourite pieces close and follow your orders from one place.</p>
+          </div>
+        </aside>
 
-        {/* Brand Overlay */}
-        <div className="absolute top-12 left-12 z-10">
-          <Link to="/" className="text-3xl font-black elegant-font text-white tracking-tighter flex flex-col leading-none">
-            <span>shabil</span>
-            <span className="text-[8px] tracking-[0.8em] text-accent ml-1 -mt-1 font-bold">254</span>
-          </Link>
-        </div>
-
-        <div className="absolute bottom-20 left-20 z-10 max-w-lg">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          >
-            <p className="text-accent text-[10px] font-bold uppercase tracking-[0.5em] mb-6">Since 2024</p>
-            <h2 className="text-7xl font-black elegant-font text-white mb-8 uppercase tracking-tighter leading-[0.9]">
-              The <br /> Essence of <br /> Luxury.
-            </h2>
-            <div className="w-20 h-px bg-accent mb-8" />
-            <p className="text-white/60 text-lg font-medium uppercase tracking-[0.2em] leading-relaxed">
-              Step into the world of bespoke craftsmanship and timeless elegance.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Form Section - Right Side */}
-      <div className="flex-grow h-full overflow-y-auto bg-white flex flex-col relative">
-        
-        {/* Mobile Header / Top Bar */}
-        <div className="p-8 lg:p-12 flex justify-between items-center">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="flex items-center space-x-3 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-primary transition-colors group"
-          >
-            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            <span>Return</span>
-          </button>
-          
-          <div className="lg:hidden">
-            <Link to="/" className="text-xl font-black elegant-font tracking-tighter flex flex-col leading-none text-center">
-              <span>shabil</span>
+        <main className="flex min-h-[100dvh] flex-col px-6 py-6 sm:px-10 lg:px-12">
+          <div className="flex items-center justify-between">
+            <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#555248] hover:text-[#171816]">
+              <ArrowLeft size={17} /> Back to shop
             </Link>
+            <Link to="/" className="elegant-font text-2xl font-black tracking-tighter lg:hidden">SHABIL</Link>
           </div>
-          
-          <div className="hidden lg:block text-[10px] font-bold uppercase tracking-widest text-gray-300">
-            Secure Entry Portal
-          </div>
-        </div>
 
-        {/* Content Centering Container */}
-        <div className="flex-grow flex items-center justify-center p-8 md:p-16 lg:p-24">
-          <div className="w-full max-w-md">
-            
-            <div className="mb-16">
-              <div className="flex space-x-10 mb-12">
-                <button 
-                  onClick={() => setIsLogin(true)}
-                  className={`text-[10px] font-bold uppercase tracking-[0.4em] pb-3 transition-all relative ${isLogin ? 'text-primary' : 'text-gray-300'}`}
-                >
-                  Sign In
-                  {isLogin && <motion.div layoutId="underline" className="absolute bottom-0 left-0 w-full h-[2px] bg-accent" />}
-                </button>
-                <button 
-                  onClick={() => setIsLogin(false)}
-                  className={`text-[10px] font-bold uppercase tracking-[0.4em] pb-3 transition-all relative ${!isLogin ? 'text-primary' : 'text-gray-300'}`}
-                >
-                  Register
-                  {!isLogin && <motion.div layoutId="underline" className="absolute bottom-0 left-0 w-full h-[2px] bg-accent" />}
-                </button>
+          <div className="flex flex-1 items-center justify-center py-10 sm:py-14">
+            <div className="w-full max-w-md">
+              <div className="mb-7 inline-flex rounded-full border border-[#dcd7cc] bg-[#efebe1] p-1">
+                {['Sign in', 'Create account'].map((label, index) => (
+                  <button key={label} type="button" onClick={() => { setIsLogin(index === 0); setError('') }}
+                    aria-pressed={isLogin === (index === 0)}
+                    className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${isLogin === (index === 0) ? 'bg-white text-[#25241f] shadow-sm' : 'text-[#676258] hover:text-[#25241f]'}`}>
+                    {label}
+                  </button>
+                ))}
               </div>
-              
-              <motion.h1 
-                key={isLogin ? 'login-title' : 'reg-title'}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="text-5xl font-black elegant-font uppercase tracking-tighter text-primary leading-none"
-              >
-                {isLogin ? 'Welcome \nBack.' : 'Join the \nMaison.'}
-              </motion.h1>
-            </div>
-
-            {error && (
-              <motion.div 
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mb-8 p-4 bg-red-50 text-red-500 text-[10px] font-bold uppercase tracking-widest border-l-2 border-red-500"
-              >
-                {error}
-              </motion.div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-10">
-              <AnimatePresence mode='wait'>
+              <h1 className="elegant-font text-4xl font-black leading-tight tracking-tighter sm:text-5xl">
+                {isLogin ? 'Welcome back' : 'Create your account'}
+              </h1>
+              <p className="mb-8 mt-3 text-sm leading-6 text-[#676258]">
+                {isLogin ? 'Sign in to view your saved pieces and orders.' : 'Join Shabil to save favourites and track your orders.'}
+              </p>
+              {error && <p role="alert" className="mb-5 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {!isLogin && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="relative group"
-                  >
-                    <User size={18} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-accent transition-colors" />
-                    <input 
-                      type="text" 
-                      placeholder="Your Full Name" 
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-transparent border-b border-gray-100 py-5 pl-10 text-sm font-medium focus:outline-none focus:border-primary transition-colors placeholder:text-gray-300"
-                    />
-                  </motion.div>
+                  <label className="block text-sm font-semibold">
+                    Full name
+                    <input type="text" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name" className={inputStyle} />
+                  </label>
                 )}
-              </AnimatePresence>
-
-              <div className="relative group">
-                <Mail size={18} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-accent transition-colors" />
-                <input 
-                  type="email" 
-                  placeholder="Email Address" 
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-transparent border-b border-gray-100 py-5 pl-10 text-sm font-medium focus:outline-none focus:border-primary transition-colors placeholder:text-gray-300"
-                />
-              </div>
-
-              <div className="relative">
-                <Lock size={18} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none" />
-                <input 
-                  type={showPassword ? "text" : "password"} 
-                  placeholder="Secret Password" 
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-transparent border-b border-gray-100 py-5 pl-10 pr-12 text-sm font-medium focus:outline-none focus:border-primary transition-colors placeholder:text-gray-300"
-                />
-                <button 
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition-colors z-[50] p-2 flex items-center justify-center"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-
-              {isLogin && (
-                <div className="flex justify-end">
-                  <Link to="/contact" className="text-[10px] font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors">
-                    Need help signing in?
-                  </Link>
+                <label className="block text-sm font-semibold">
+                  Email address
+                  <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com" className={inputStyle} />
+                </label>
+                <div>
+                  <label htmlFor="auth-password" className="text-sm font-semibold">Password</label>
+                  <div className="relative">
+                    <input id="auth-password" type={showPassword ? 'text' : 'password'} autoComplete={isLogin ? 'current-password' : 'new-password'}
+                      required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password"
+                      className={`${inputStyle} pr-12`} />
+                    <button type="button" onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute bottom-0 right-1 grid h-12 w-11 place-items-center text-[#676258]">
+                      {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                    </button>
+                  </div>
                 </div>
-              )}
-
-              <button 
-                type="submit" 
-                disabled={loading}
-                className="w-full bg-primary text-white py-8 flex items-center justify-between px-10 group hover:bg-black transition-all rounded-sm shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em]">
-                  {loading ? 'Processing...' : (isLogin ? 'Access Account' : 'Confirm Membership')}
-                </span>
-                {!loading && <ArrowRight size={20} className="group-hover:translate-x-3 transition-transform text-accent" />}
-              </button>
-            </form>
+                {isLogin && <div className="text-right"><Link to="/contact" className="text-sm font-medium text-[#776b4d] underline underline-offset-4">Need help signing in?</Link></div>}
+                <button type="submit" disabled={loading}
+                  className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-lg bg-[#25241f] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#51452e] disabled:cursor-not-allowed disabled:opacity-50">
+                  {loading ? 'Please wait…' : isLogin ? 'Sign in' : 'Create account'} <ArrowRight size={18} />
+                </button>
+              </form>
+            </div>
           </div>
-        </div>
-
-        {/* Bottom Footer Section for Auth */}
-        <div className="p-12 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-black">
-          © 2026 shabil • PRIVATE ACCESS
-        </div>
-
+          <p className="text-center text-xs text-[#676258]">© Shabil</p>
+        </main>
       </div>
     </div>
   )

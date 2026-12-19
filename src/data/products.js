@@ -1,3 +1,5 @@
+import { shippingTimes } from './shipping.js'
+
 export const products = [
   // TOPS (4 products)
   {
@@ -13,7 +15,7 @@ export const products = [
     variants: [
       { id: 'v1-1', color: 'Red', sizes: 'S,M,L,XL', prices: [15, 17, 18, 20], stocks: [15, 12, 8, 6], imageIndex: 0 },
     ],
-    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -37,7 +39,7 @@ export const products = [
       { id: 'v2-2', color: 'Black', sizes: 'S,M,L,XL', prices: [16.55, 17.78, 18.00, 18.77], stocks: [14, 10, 8, 6], imageIndex: 1 },
       { id: 'v2-3', color: 'White', sizes: 'S,M,L,XL', prices: [16.55, 17.78, 18.00, 18.77], stocks: [14, 10, 8, 6], imageIndex: 2 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.7
@@ -57,7 +59,7 @@ export const products = [
     variants: [
       { id: 'v5-1', color: 'Black', sizes: 'S,M,L,XL,2XL,3XL,4XL', prices: [110,110,110,110,110,110,110,], stocks: [519, 519, 519,110,110,110,110,], imageIndex: 0 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "4-7 days", japan: "4-5 days" },
+    shippingTime: shippingTimes,
     category: "Jackets",
     gender: "male",
     rating: 4.9
@@ -77,7 +79,7 @@ export const products = [
       { id: 'v6-1', color: 'Black', sizes: 'M,L,XL,2XL', prices: [39.99, 40.21, 40.65, 41], stocks: [4, 6, 6, 6], imageIndex: 0 },
       { id: 'v6-2', color: 'Brown', sizes: 'M,L,XL,2XL', prices: [39.99, 40.21, 40.65, 41], stocks: [4, 6, 6, 6], imageIndex: 3 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "4-7 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Jackets",
     gender: "male",
     rating: 4.8
@@ -98,7 +100,7 @@ export const products = [
       { id: 'v7-2', color: 'Brown', sizes: 'S,M,L,XL,2XL,3XL,4XL', prices: [92, 96, 98, 100, 102, 104, 106], stocks: [8, 5,3,3,3,3,3], imageIndex: 3 },
       { id: 'v7-3', color: 'Coffee', sizes: 'S,M,L,XL,2XL,3XL', prices: [94, 98, 100, 102, 104, 106], stocks: [8, 5,3,3,3,3], imageIndex: 4 }
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "4-7 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Jackets",
     gender: "male",
     rating: 4.7
@@ -118,7 +120,7 @@ export const products = [
     variants: [
       { id: 'v8-1', color: 'Black', sizes: 'M,L,XL,2XL,3XL', prices: [64.55, 64.99, 65.24, 65.99, 66.55], stocks: [3, 2,2,2,2], imageIndex: 0 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "4-7 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Jackets",
     gender: "male",
     rating: 5.0
@@ -150,7 +152,7 @@ export const products = [
       { id: 'v9-7', color: 'Pink', sizes: 'S,M,L,XL,XXL', prices: [30, 30.24, 30.77, 31.22, 31.69], stocks: [7, 5, 5, 5, 5], imageIndex: 7 },
       { id: 'v9-8', color: 'Rose', sizes: 'S,M,L,XL,XXL', prices: [30, 30.24, 30.77, 31.22, 31.69], stocks: [7, 5, 5, 5, 5], imageIndex: 8 }
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "4-7 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.6
@@ -175,7 +177,7 @@ export const products = [
       { id: 'v10-3', color: 'Pink', sizes: 'S,M,L,XL', prices: [24.59, 25.30, 25.99, 26], stocks: [4,4,4,4], imageIndex: 4},
       { id: 'v10-4', color: 'Red', sizes: 'XS,S,M,L,XL', prices: [24, 24.59, 25.30, 25.99, 26], stocks: [3, 4,4,4,4], imageIndex: 6 },
     ],
-    shippingTime: { usa: "3-7 days", uk: "4-7 days", canada: "7-14 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.9
@@ -201,7 +203,7 @@ export const products = [
       { id: 'v11-4', color: 'Purple', sizes: 'S,M,L', prices: [29, 29.44, 29.88], stocks: [4, 2,4], imageIndex: 0 },
       { id: 'v11-5', color: 'Yellow', sizes: 'S,M,L', prices: [29, 29.44, 29.88], stocks: [4, 2,4], imageIndex: 0 },
     ],
-    shippingTime: { usa: "3-8 days", uk: "4-7 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.8
@@ -225,7 +227,7 @@ export const products = [
       { id: 'v12-1', color: 'Dark Blue', sizes: 'XS,S,M,L', prices: [28, 29, 30, 31], stocks: [5, 3, 3, 3], imageIndex: 0 },
       { id: 'v12-2', color: 'Champagne', sizes: 'S,M,L', prices: [29, 30, 31], stocks: [3, 3, 3], imageIndex: 4 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", japan: "4-7 days"},
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.7
@@ -249,7 +251,7 @@ export const products = [
       { id: 'v13-1', color: 'Denim Blue', sizes: 'S,M,L,XL,XXL', prices: [68, 68.32,68.55,68.76,69], stocks: [12, 15, 9, 9,8], imageIndex: 5 },
             { id: 'v13-2', color: 'Washed Black', sizes: 'S,M,L,XL,XXL', prices: [68, 68.32,68.55,68.76,69], stocks: [12, 15, 9, 9,8], imageIndex: 6 },
     ],
-    shippingTime: {usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "male",
     rating: 4.5
@@ -267,7 +269,7 @@ export const products = [
     variants: [
       { id: 'v14-1', color: 'Khaki', sizes: 'S,M,L,XL', prices: [60, 60,60,60,], stocks: [12, 15, 9, 9], imageIndex: 3 },
     ],
-    shippingTime: {usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "male",
     rating: 4.6
@@ -283,7 +285,7 @@ export const products = [
     variants: [
       { id: 'v15-1', color: 'White', sizes: 'S,M,L,XL', prices: [40, 40,40,40,], stocks: [12, 15, 9, 9], imageIndex: 0 },
     ],
-    shippingTime: {usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -302,7 +304,7 @@ export const products = [
     variants: [
       { id: 'v16-1', color: 'Blue', sizes: 'S,M,L,XL,XXL', prices: [60, 60, 60, 60, 60, ], stocks: [7, 5,60, 60, 60, ], imageIndex: 0 },
     ],
-    shippingTime: {usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "male",
     rating: 4.7
@@ -330,7 +332,7 @@ export const products = [
             { id: 'v17-2', color: 'Brown', sizes: 'Original',prices: [101], stocks: [20], imageIndex: 2 },
       { id: 'v17-3', color: 'Coffee', sizes: 'Original',prices: [101], stocks: [20], imageIndex: 3 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "female",
     rating: 4.9
@@ -354,7 +356,7 @@ export const products = [
       { id: 'v18-3', color: 'Denim With Mocha Color', sizes: 'Original', prices: [70], stocks: [12], imageIndex: 3 },
       { id: 'v18-4', color: 'Denim With Pink', sizes: 'Original', prices: [70], stocks: [12], imageIndex: 4 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "female",
     rating: 4.8
@@ -385,7 +387,7 @@ export const products = [
       { id: 'v19-5', color: 'Beige White', sizes: 'Original', prices: [59.99], stocks: [15], imageIndex: 7 },
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", canada: "7-15 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "female",
     rating: 4.7
@@ -407,7 +409,7 @@ export const products = [
       { id: 'v20-2', color: 'Black', sizes: 'Original', prices: [45], stocks: [8], imageIndex: 2 },
       { id: 'v20-3', color: 'Green', sizes: 'Original', prices: [45], stocks: [8], imageIndex: 4 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "male",
     rating: 4.6
@@ -433,7 +435,7 @@ export const products = [
       { id: 'v21-4', color: 'Scorpio Camouflage', sizes: 'Original', prices: [30], stocks: [8], imageIndex: 5 },
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "male",
     rating: 4.6
@@ -458,7 +460,7 @@ export const products = [
    
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "male",
     rating: 4.6
@@ -477,7 +479,7 @@ export const products = [
       { id: 'v23-1', color: 'Black', sizes: 'Original', prices: [110], stocks: [8], imageIndex: 2 }   
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-7 days", japan: "4-7 days" },
+    shippingTime: shippingTimes,
     category: "Bags",
     gender: "male",
     rating: 4.6
@@ -507,7 +509,7 @@ export const products = [
       { id: 'v24-5', color: 'Burgundy', sizes: 'S,M,L,XL', prices: [30.55, 30.78, 30.00, 30.77], stocks: [14, 10, 8, 6], imageIndex: 4 },
       { id: 'v24-6', color: 'Green', sizes: 'S,M,L,XL', prices: [30.55, 30.78, 30.00, 30.77], stocks: [14, 10, 8, 6], imageIndex: 5 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.7
@@ -525,7 +527,7 @@ export const products = [
     variants: [
       { id: 'v25-1', color: 'Pink', sizes: 'S,M,L,XL,XXL', prices: [35.55, 35.78, 36.00, 36.77,36.99], stocks: [14, 10, 8, 6, 4], imageIndex: 0 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.7
@@ -551,7 +553,7 @@ export const products = [
             { id: 'v26-2', color: 'White', sizes: 'S,M,L,XL', prices: [45,45,45,45], stocks: [14, 10, 6, 4], imageIndex: 4 },
             { id: 'v26-3', color: 'Green', sizes: 'S,M,L,XL', prices: [45,45,45,45], stocks: [14, 8, 6, 4], imageIndex: 7 },
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Dresses",
     gender: "female",
     rating: 4.7
@@ -579,7 +581,7 @@ export const products = [
             { id: 'v27-4', color: 'Red', sizes: 'S,M,L,XL,XXL', prices: [39,39,39,39], stocks: [14, 8, 6, 4,10], imageIndex: 4 },
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -604,7 +606,7 @@ export const products = [
             { id: 'v28-2', color: 'Skin Color', sizes: 'S,M,L,XL,2XL,3XL,4XL,5XL', prices: [41,41,41,41,41,41,41,41], stocks: [14, 10, 8, 6,7,6,5,4], imageIndex: 2 },
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -631,7 +633,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -661,7 +663,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -688,7 +690,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -714,7 +716,7 @@ export const products = [
       { id: 'v32-4', color: 'Grey', sizes: 'S,M,L,XL', prices: [30,30,30,30], stocks: [14, 10, 8, 6], imageIndex: 5 },
       { id: 'v32-5', color: 'Pink', sizes: 'S,M,L,XL', prices: [30,30,30,30], stocks: [14, 10, 8, 6], imageIndex: 1 }
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -746,7 +748,7 @@ export const products = [
       { id: 'v33-8', color: 'Rose Red', sizes: 'S,M,L,XL', prices: [35,35,35,35], stocks: [14, 10, 8, 6], imageIndex: 8 },
 
 ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -776,7 +778,7 @@ export const products = [
       { id: 'v34-5', color: 'Green', sizes: 'S,M,L,XL,2XL', prices: [34,34,34,34,34], stocks: [10, 8, 6,7,63], imageIndex: 5 },
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -801,7 +803,7 @@ export const products = [
       { id: 'v35-4', color: 'Wine Red', sizes: 'S,M,L,XL', prices: [25,25,25,25], stocks: [14, 10, 8, 6], imageIndex: 5 },
 
     ],
-    shippingTime: { usa: "5-11 days", uk: "4-9 days", canada: "7-15 days", japan: "4-7 days", china: "3-5 days", kenya: "20-60 days" },
+    shippingTime: shippingTimes,
     category: "Jumpsuits",
     gender: "female",
     rating: 4.7
@@ -828,7 +830,7 @@ export const products = [
       { id: 'v36-5', color: 'Purple', sizes: 'S,M,L,XL', prices: [22, 22, 22, 22], stocks: [15, 12, 8, 6], imageIndex: 4 },
 
     ],
-    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -849,7 +851,7 @@ export const products = [
 
 
     ],
-    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -893,7 +895,7 @@ export const products = [
 
 
     ],
-    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Sets",
     gender: "female",
     rating: 4.8
@@ -918,7 +920,7 @@ export const products = [
       { id: 'v39-1', color: 'Silver Gray', sizes: 'S,M,L,XL,XXL', prices: [44, 44, 44, 44,44], stocks: [12, 10, 8, 6,3], imageIndex: 0 },
       { id: 'v39-2', color: 'Rose Red', sizes: 'S,M,L,XL,XXL', prices: [44, 44, 44, 44,44], stocks: [12, 10, 8, 6,3], imageIndex: 1 }
     ],
-    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Sets",
     gender: "female",
     rating: 4.7
@@ -940,7 +942,7 @@ export const products = [
 
 
     ],
-    shippingTime: { kenya: "2-3 days", usa: "7-10 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -964,7 +966,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "7-10 days", canada: "7-10 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -984,7 +986,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -1007,7 +1009,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -1031,7 +1033,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -1053,7 +1055,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "10-14 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Tops",
     gender: "female",
     rating: 4.8
@@ -1073,7 +1075,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1096,7 +1098,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1115,7 +1117,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1145,7 +1147,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1172,7 +1174,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1197,7 +1199,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1220,7 +1222,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1242,7 +1244,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1276,7 +1278,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1301,7 +1303,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1324,7 +1326,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1350,7 +1352,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Bottoms",
     gender: "female",
     rating: 4.8
@@ -1370,7 +1372,7 @@ export const products = [
 
 
     ],
-    shippingTime: { usa: "4-8 days", uk: "4-7 days", canada: "4-7 days", japan: "3-5 days", southAfrica: "5-7 days" },
+    shippingTime: shippingTimes,
     category: "Skirts",
     gender: "female",
     rating: 4.8

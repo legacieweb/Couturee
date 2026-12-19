@@ -6,20 +6,14 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../utils/api'
 import { products } from '../data/products'
+import { deliveryCountries } from '../data/shipping'
 import { PaystackButton } from 'react-paystack'
 import jsPDF from 'jspdf'
 import 'jspdf-autotable'
 
-const COUNTRY_DETAILS = {
-  kenya: { label: 'Kenya (Domestic)', flag: '🇰🇪' },
-  usa: { label: 'United States', flag: '🇺🇸' },
-  uk: { label: 'United Kingdom', flag: '🇬🇧' },
-  canada: { label: 'Canada', flag: '🇨🇦' },
-  japan: { label: 'Japan', flag: '🇯🇵' },
-  southafrica: { label: 'South Africa', flag: '🇿🇦' },
-  china: { label: 'China', flag: '🇨🇳' }
-}
-const KENYA_REGIONS = ['Nairobi', 'Mombasa', 'Kisumu', 'Nakuru', 'Eldoret', 'Thika', 'Kiambu', 'Other (Rest of Kenya)']
+const COUNTRY_DETAILS = Object.fromEntries(
+  deliveryCountries.map(({ value, label, flag }) => [value, { label, flag }])
+)
 const DELIVERY_FEE = 1
 
 const normalizeCountryKey = (key) => key.toLowerCase()
@@ -193,7 +187,7 @@ const Checkout = () => {
     name: user?.name || '',
     email: user?.email || '',
     address: '',
-    city: 'Nairobi',
+    city: '',
     country: '',
     phone: ''
   })
@@ -368,7 +362,7 @@ const Checkout = () => {
     return null
   }
 
-  const isFormValid = formData.name && formData.email && formData.address && formData.phone && selectedCountry && (formData.country === 'kenya' ? formData.city : formData.country)
+  const isFormValid = formData.name && formData.email && formData.address && formData.phone && selectedCountry && formData.city && formData.country
 
   return (
     <div className="pt-28 md:pt-36 pb-20 bg-[#f4f5f2] min-h-screen">
@@ -473,22 +467,12 @@ const Checkout = () => {
                         </button>
                       </div>
                     </div>
-                    {formData.country === 'kenya' && (
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">City / Region</label>
-                        <select 
-                          required 
-                          name="city"
-                          value={formData.city}
-                          onChange={handleInputChange}
-                          className="w-full border border-gray-200 bg-white px-3 py-3 text-sm focus:outline-none focus:border-primary font-sans" 
-                        >
-                          {KENYA_REGIONS.map(r => (
-                            <option key={r} value={r}>{r}</option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
+                    <div className="space-y-2">
+                      <label htmlFor="delivery-city" className="text-[10px] font-bold uppercase tracking-widest text-gray-400">City</label>
+                      <input id="delivery-city" required type="text" name="city" value={formData.city}
+                        onChange={handleInputChange} placeholder="Your city"
+                        className="w-full border border-gray-200 bg-white px-3 py-3 text-sm focus:outline-none focus:border-primary font-sans" />
+                    </div>
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Phone</label>
                       <input 
@@ -497,7 +481,7 @@ const Checkout = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        placeholder="07XX XXX XXX" 
+                        placeholder="+1 555 000 0000" 
                         className="w-full border border-gray-200 bg-white px-3 py-3 text-sm focus:outline-none focus:border-primary font-sans" 
                       />
                     </div>
@@ -645,7 +629,7 @@ const Checkout = () => {
                         <div>
                           <p className="text-3xl font-black elegant-font tracking-tighter">{selectedCountry.label}</p>
                           <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 mt-1">
-                            {formData.country === 'kenya' && formData.city ? formData.city : 'International'}
+                            {formData.city || 'International'}
                           </p>
                         </div>
                       </div>

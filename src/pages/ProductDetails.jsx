@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { products } from '../data/products'
 import { categorySizeGuides } from '../data/sizeGuides'
+import { deliveryCountries, deliveryEstimate } from '../data/shipping'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plus, Share2, Info, Check, X } from 'lucide-react'
 import { useCart } from '../context/CartContext'
@@ -29,7 +30,7 @@ useEffect(() => {
       `${productSlug(p.name)}-${p.id}` === id ||
       productSlug(p.name) === id
     )
-    if (localProduct && id !== `${productSlug(localProduct.name)}-${localProduct.id}`) {
+    if (localProduct && id !== productSlug(localProduct.name)) {
       navigate(productUrl(localProduct), { replace: true })
     }
     const applyProduct = (foundProduct) => {
@@ -109,12 +110,12 @@ if (!product) return null
   };
 
   return (
-    <div className="bg-white pt-32">
-      <div className="max-w-[1800px] mx-auto px-6 md:px-12 pb-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+    <div className="bg-white pt-16 lg:pt-32">
+      <div className="mx-auto max-w-[1800px] pb-16 lg:px-12 lg:pb-32">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-24">
           
           {/* Left: Image Carousel */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="min-w-0 space-y-3 lg:col-span-5 lg:space-y-6">
             <div className="relative aspect-[4/5] bg-gray-50 overflow-hidden group">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -132,13 +133,15 @@ if (!product) return null
               {/* Navigation Arrows */}
               <button 
                 onClick={prevImage}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 border border-white/20 backdrop-blur-md flex items-center justify-center rounded-full text-white opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:text-primary"
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md transition-all hover:bg-white hover:text-primary lg:opacity-0 lg:group-hover:opacity-100"
               >
                 <ChevronLeft size={20} />
               </button>
               <button 
                 onClick={nextImage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 border border-white/20 backdrop-blur-md flex items-center justify-center rounded-full text-white opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:text-primary"
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md transition-all hover:bg-white hover:text-primary lg:opacity-0 lg:group-hover:opacity-100"
               >
                 <ChevronRight size={20} />
               </button>
@@ -154,12 +157,14 @@ if (!product) return null
             </div>
 
             {/* Thumbnails */}
-            <div className="grid grid-cols-4 gap-3">
+            <div className="flex gap-2 overflow-x-auto px-5 pb-1 lg:grid lg:grid-cols-4 lg:gap-3 lg:px-0">
               {product.images.map((img, idx) => (
                 <button 
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
-                  className={`aspect-[3/4] overflow-hidden border-2 transition-all ${selectedImage === idx ? 'border-accent scale-95' : 'border-transparent opacity-50 hover:opacity-100'}`}
+                  aria-label={`Show image ${idx + 1}`}
+                  aria-pressed={selectedImage === idx}
+                  className={`aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-md border-2 transition-all lg:w-auto ${selectedImage === idx ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'}`}
                 >
                   <img src={img} alt={`${product.name} thumb ${idx}`} className="w-full h-full object-cover" />
                 </button>
@@ -168,42 +173,36 @@ if (!product) return null
           </div>
 
           {/* Right: Product Info (Sticky) */}
-          <div className="lg:col-span-7">
-            <div className="lg:sticky lg:top-32 space-y-10">
+          <div className="min-w-0 px-5 lg:col-span-7 lg:px-0">
+            <div className="space-y-6 lg:sticky lg:top-32 lg:space-y-10">
               <div>
-                <div className="flex justify-between items-start mb-6">
+                <div className="mb-4 flex items-start justify-between gap-3 lg:mb-6">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-4 block">Signature Collection</span>
-                    <h1 className="text-5xl font-black elegant-font tracking-tighter leading-[0.9] uppercase">{product.name}</h1>
+                    <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.25em] text-accent lg:mb-4">Signature Collection</span>
+                    <h1 className="elegant-font text-3xl font-black leading-tight tracking-tighter lg:text-5xl lg:leading-[0.9]">{product.name}</h1>
                   </div>
-                  <button onClick={handleShare} aria-label="Share this product" className="h-12 w-12 border border-gray-100 flex items-center justify-center rounded-full hover:bg-gray-50 transition-all">
+                  <button onClick={handleShare} aria-label="Share this product" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 transition-all hover:bg-gray-50">
                     <Share2 size={18} strokeWidth={1.5} />
                   </button>
                 </div>
                 {shareMessage && <p role="status" className="-mt-4 text-xs text-gray-500">{shareMessage}</p>}
                 
-<div className="flex items-end space-x-4 mb-8">
+<div className="mb-4 flex items-end space-x-3 lg:mb-8">
                     <p className="text-3xl font-black elegant-font">$ {currentPrice?.toLocaleString()}</p>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 pb-1">USD</p>
                   </div>
 
-                <div className="p-6 bg-gray-50 border-l-2 border-accent mb-10">
-                  <p className="text-sm italic text-gray-600 leading-relaxed font-serif">
-                    "A masterclass in silhouette and texture. This piece brings a confident, contemporary feel to your wardrobe."
-                    <span className="block mt-2 text-[10px] font-bold uppercase tracking-widest text-primary">— Maison Note</span>
-                  </p>
-                </div>
               </div>
 
               {/* Selection Logic */}
-              <div className="space-y-10">
+              <div className="space-y-5 border-t border-gray-200 pt-5 lg:space-y-10 lg:pt-8">
                 {/* Sizes */}
                 <div>
                   <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400">Size Selection</h3>
+                    <h3 className="text-sm font-semibold text-[#33312b]">Size</h3>
                     <button onClick={() => setIsSizeGuideOpen(true)} className="text-[10px] font-bold uppercase tracking-widest text-accent border-b border-accent pb-1">Size Guide</button>
                   </div>
-<div className="flex flex-wrap gap-4">
+<div className="flex flex-wrap gap-2 lg:gap-4">
                       {sizesForSelectedColor.map(size => {
                         const variantForStock = product.variants.find(v => 
                           v.color === selectedColor && 
@@ -227,7 +226,9 @@ if (!product) return null
                                 if (variant.imageIndex !== undefined) setSelectedImage(variant.imageIndex)
                               }
                             }}
-                            className={`h-14 w-14 flex items-center justify-center text-xs font-bold transition-all ${selectedSize === size ? 'bg-primary text-white scale-110 shadow-lg' : isAvailable ? 'border border-gray-100 hover:border-primary cursor-pointer' : 'border border-gray-100 opacity-30 cursor-not-allowed'}`}
+                            disabled={!isAvailable}
+                            aria-pressed={selectedSize === size}
+                            className={`flex h-11 min-w-11 items-center justify-center rounded-lg px-3 text-xs font-bold transition-all lg:h-14 lg:min-w-14 ${selectedSize === size ? 'bg-primary text-white' : isAvailable ? 'cursor-pointer border border-gray-200 hover:border-primary' : 'cursor-not-allowed border border-gray-100 opacity-30'}`}
                           >
                             {size}
                           </button>
@@ -238,7 +239,7 @@ if (!product) return null
 
                   {/* Colors for selected size */}
                   <div>
-                    <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-6">Palette Selection</h3>
+                    <h3 className="mb-3 text-sm font-semibold text-[#33312b] lg:mb-6">Color</h3>
 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       {[...new Set(product.variants.map(v => v.color))].map((color, idx, arr) => (
                         <React.Fragment key={color}>
@@ -254,11 +255,11 @@ if (!product) return null
                                 if (variant.imageIndex !== undefined) setSelectedImage(variant.imageIndex)
                               }
                             }}
-                            className={`text-xs font-bold uppercase tracking-widest transition-all ${selectedColor === color ? 'text-primary scale-105' : 'text-gray-400 hover:text-primary'}`}
+                            aria-pressed={selectedColor === color}
+                            className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all ${selectedColor === color ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-600 hover:border-primary'}`}
                           >
                             {color}
                           </button>
-                          {idx < arr.length - 1 && <span className="text-gray-300 text-xs">,</span>}
                         </React.Fragment>
                       ))}
                     </div>
@@ -282,23 +283,24 @@ if (!product) return null
                     
                     <button 
                       onClick={handleBuyNow}
-                      className={`w-full h-20 text-[10px] font-bold uppercase tracking-[0.4em] transition-all flex items-center justify-center ${inStock ? 'bg-accent text-white hover:bg-primary' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
+                      className={`flex h-12 w-full items-center justify-center rounded-lg text-sm font-semibold transition-all lg:h-20 ${inStock ? 'bg-accent text-white hover:bg-primary' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
                       disabled={!inStock}
                     >
-                      {inStock ? 'Buy Now' : 'Archive (Out of Stock)'}
+                      {inStock ? 'Buy now' : 'Out of stock'}
                     </button>
 
                     <div className="flex space-x-4">
                       <button 
                         onClick={handleAddToCart}
-                        className={`flex-grow h-20 text-[10px] font-bold uppercase tracking-[0.4em] transition-all flex items-center justify-center ${inStock ? 'bg-primary text-white hover:bg-accent' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
+                        className={`flex h-12 flex-grow items-center justify-center rounded-lg text-sm font-semibold transition-all lg:h-20 ${inStock ? 'bg-primary text-white hover:bg-accent' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
                         disabled={!inStock}
                       >
-                        {inStock ? 'Add to Collection' : 'Archive (Out of Stock)'}
+                        {inStock ? 'Add to bag' : 'Out of stock'}
                       </button>
                     <button 
                       onClick={() => toggleWishlist(product)}
-                      className="h-20 w-20 border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-all group"
+                      aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
+                      className="group flex h-12 w-12 items-center justify-center rounded-lg border border-gray-200 transition-all hover:bg-gray-50 lg:h-20 lg:w-20"
                     >
                       <Heart 
                         size={24} 
@@ -311,11 +313,10 @@ if (!product) return null
               </div>
 
               {/* Refined Accordions */}
-              <div className="pt-12 border-t border-gray-100 space-y-6">
+              <div className="space-y-4 border-t border-gray-200 pt-5 lg:space-y-6 lg:pt-12">
                 {[
                   { id: 'details', label: 'Artisanal Details', content: product.description },
-                  { id: 'care', label: 'Composition & Care', content: '100% Premium Kenya Silk. Dry clean only. Handle with extreme care to preserve the hand-beaded elements.' },
-                  { id: 'shipping', label: 'Delivery & Returns', content: 'Available delivery destinations and estimates are shown at checkout for this item. See our shipping and returns policies for more information.' }
+                  { id: 'shipping', label: 'Delivery & Returns', content: `Estimated delivery is ${deliveryEstimate} to ${deliveryCountries.map(({ label }) => label).join(', ')}. See our shipping and returns policies for more information.` }
                 ].map((item) => (
                   <div key={item.id} className="border-b border-gray-100 pb-6">
                     <button 
@@ -333,7 +334,7 @@ if (!product) return null
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-6 text-sm text-gray-500 leading-relaxed font-serif italic">{item.content}</p>
+                          <p className="pt-4 text-sm leading-6 text-gray-600">{item.content}</p>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -342,7 +343,7 @@ if (!product) return null
               </div>
 
               {/* Brand Trust */}
-              <div className="grid grid-cols-2 gap-4 pt-8">
+              <div className="hidden grid-cols-2 gap-4 pt-8 lg:grid">
                 <div className="flex items-center space-x-4 p-6 bg-gray-50">
                   <ShieldCheck size={20} className="text-accent" />
                   <span className="text-[8px] font-bold uppercase tracking-widest">Certified <br /> Authentic</span>
@@ -357,12 +358,12 @@ if (!product) return null
         </div>
 
         {/* Lookbook Expansion (Related) */}
-        <div className="mt-64">
-          <div className="flex justify-between items-end mb-16">
-            <h2 className="text-4xl font-black elegant-font tracking-tighter uppercase">More from the Archive</h2>
+        <div className="mt-14 px-5 lg:mt-64 lg:px-0">
+          <div className="mb-6 flex items-end justify-between gap-3 lg:mb-16">
+            <h2 className="elegant-font text-2xl font-black tracking-tighter lg:text-4xl">More to explore</h2>
             <Link to="/products" className="text-[10px] font-bold uppercase tracking-widest border-b border-primary pb-2">View All</Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-12">
             {relatedProducts.map(p => (
               <Link key={p.id} to={productUrl(p)} className="group">
                 <div className="aspect-[3/4] overflow-hidden bg-gray-50 mb-6 relative">

@@ -18,6 +18,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { query, withTransaction } from './db.js';
 import { products as productCatalog } from '../src/data/products.js';
+import { deliveryCountries, deliveryEstimate } from '../src/data/shipping.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -549,44 +550,13 @@ app.delete('/api/users/:id', authenticate, requireAdmin, async (req, res) => {
   }
 });
 
-const SHIPPING_CONFIG = {
-  kenya: {
-    country: 'Kenya',
-    shippingTime: '2-3 Business Days',
-    cost: '$1',
-    regions: ['Nairobi', 'Mombasa', 'Kisumu', 'Nakuru', 'Eldoret', 'Thika', 'Kiambu', 'Other (Rest of Kenya)']
-  },
-  usa: {
-    country: 'USA',
-    shippingTime: '7-10 Business Days',
-    cost: '$1',
-    regions: []
-  },
-  uk: {
-    country: 'UK',
-    shippingTime: '7-10 Business Days',
-    cost: '$1',
-    regions: []
-  },
-  canada: {
-    country: 'Canada',
-    shippingTime: '7-10 Business Days',
-    cost: '$1',
-    regions: []
-  },
-  japan: {
-    country: 'Japan',
-    shippingTime: '10-14 Business Days',
-    cost: '$1',
-    regions: []
-  },
-  southafrica: {
-    country: 'South Africa',
-    shippingTime: '5-7 Business Days',
-    cost: '$1',
-    regions: []
-  }
-};
+const SHIPPING_CONFIG = Object.fromEntries(
+  deliveryCountries.map(({ value, label }) => [value, {
+    country: label,
+    shippingTime: deliveryEstimate,
+    cost: '$1'
+  }])
+);
 
 app.get('/api/shipping-times', (req, res) => {
   const { country } = req.query;

@@ -1,5 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
+import { deliveryCountries, deliveryEstimate } from '../data/shipping'
 
 const ShippingPolicy = () => {
   return (
@@ -17,7 +18,7 @@ const ShippingPolicy = () => {
         <div className="space-y-12 text-gray-600 leading-relaxed prose prose-lg max-w-none">
           <section>
             <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">Delivery Estimates</h2>
-            <p>Delivery estimates depend on the items in your order and your destination. Available destinations and current estimates are shown during checkout before you pay.</p>
+            <p>Estimated delivery is {deliveryEstimate} to {deliveryCountries.map(({ label }) => label).join(', ')}. Available destinations are shown at checkout.</p>
           </section>
 
           <section>
