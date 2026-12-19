@@ -11,6 +11,9 @@ services:
         sync: false
     routes:
       - type: rewrite
+        source: /products/*
+        destination: /products/:splat/index.html
+      - type: rewrite
         source: /productdetails/*
         destination: /productdetails/:splat/index.html
       - type: rewrite

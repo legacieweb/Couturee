@@ -191,31 +191,6 @@ const Products = ({ forcedCategory }) => {
         )}
       </AnimatePresence>
 
-      {/* Collections Navigation - Interactive Category Buttons */}
-      <div className="bg-white border-b border-gray-100">
-        <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-10">
-          <div className="w-full overflow-x-auto overscroll-x-contain scrollbar-hide">
-            <div className="flex w-max min-w-full items-center justify-start gap-3 px-1 py-2 md:gap-4 lg:justify-center">
-              {filteredCategories.map((category) => {
-                const isActive = categoryFilter === category.slug
-                return (
-                  <Link
-                    key={category.slug}
-                    to={`/products?category=${category.slug}${gender !== 'All' ? `&gender=${gender.toLowerCase()}` : ''}`}
-                    className={`flex-shrink-0 rounded-xl border-2 px-6 py-3 text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 md:px-8 md:py-4 lg:px-10 lg:py-5 lg:text-sm ${
-                      isActive
-                        ? 'border-accent bg-accent text-white'
-                        : 'border-gray-200 bg-white text-primary hover:border-accent hover:bg-accent hover:text-white'
-                    }`}
-                  >
-                    {category.name}
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
       <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-24">
         {loading ? (
           <div className="py-32 flex flex-col items-center justify-center space-y-6">
@@ -284,6 +259,32 @@ const Products = ({ forcedCategory }) => {
             <button onClick={() => {setGender('All'); setSearchQuery('')}} className="text-[10px] font-bold uppercase tracking-[0.3em] border-b-2 border-accent pb-2">Reset Collection</button>
           </div>
         )}
+      </div>
+
+      {/* Collections Navigation - Interactive Category Buttons */}
+      <div className="bg-white border-t border-gray-100">
+        <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-10">
+          <div className="w-full overflow-x-auto overscroll-x-contain scrollbar-hide">
+            <div className="flex w-max min-w-full items-center justify-start gap-3 px-1 py-2 md:gap-4 lg:justify-center">
+              {filteredCategories.map((category) => {
+                const isActive = categoryFilter === category.slug
+                return (
+                  <Link
+                    key={category.slug}
+                    to={`/products?category=${category.slug}${gender !== 'All' ? `&gender=${gender.toLowerCase()}` : ''}`}
+                    className={`flex-shrink-0 rounded-xl border-2 px-6 py-3 text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 md:px-8 md:py-4 lg:px-10 lg:py-5 lg:text-sm ${
+                      isActive
+                        ? 'border-accent bg-accent text-white'
+                        : 'border-gray-200 bg-white text-primary hover:border-accent hover:bg-accent hover:text-white'
+                    }`}
+                  >
+                    {category.name}
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Editorial Footer Quote */}
