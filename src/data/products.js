@@ -1444,9 +1444,6 @@ export const products = [
             { id: 'v61-3', color: 'Black', sizes: 'S,M,L,XL', prices: [27,27,27,27], stocks: [15, 12, 8, 6], imageIndex: 3 },
       { id: 'v61-4', color: 'White', sizes: 'S,M,L,XL', prices: [27,27,27,27], stocks: [15, 12, 8, 6], imageIndex: 3 },
 
-
-
-
     ],
     shippingTime: shippingTimes,
     category: "Skirts",
@@ -1465,7 +1462,7 @@ export const products = [
       "https://cf.cjdropshipping.com/1622875960655.jpg?x-oss-process=image%2Fformat%2Cwebp"
     ],
     variants: [
-      { id: 'v62-1', color: 'Black', sizes: 'S,M,L,XL,2XL,3XL,4ZL,5XL', prices: [21,21,21,21,21,21,21,21], stocks: [15, 12, 8, 6,7,5,1,13], imageIndex: 0 },
+      { id: 'v62-1', color: 'Black', sizes: 'S,M,L,XL,2XL,3XL,4XL,5XL', prices: [21,21,21,21,21,21,21,21], stocks: [15, 12, 8, 6,7,5,1,13], imageIndex: 0 },
 
     ],
     shippingTime: shippingTimes,
@@ -1488,6 +1485,76 @@ export const products = [
       { id: 'v63-2', color: 'Silver', sizes: 'S,M,L', prices: [27,27,27], stocks: [15, 12, 8], imageIndex: 1 },
 
 
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 64,
+    name: "Ladies Skirts Women's Dresses Cross Drawstring Hips",
+    description: "These ladies' skirts are designed with a cross drawstring feature that accentuates the hips, offering a flattering and stylish fit. Perfect for casual outings or semi-formal occasions, these skirts combine comfort with fashion-forward design. Made from high-quality materials, they ensure durability and ease of movement.",
+    images: [
+      "https://cf.cjdropshipping.com/86b46829-c645-4fe9-82c8-fcd3182e10c8.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/cbe4791f-f6cc-4b79-9599-90c065bdc212.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/27f8a391-374b-4651-84e0-6849ab59ea3f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/38e27fb2-3d3e-4a71-aab6-1b79010c8b11.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/b0edaee0-2042-42ed-b86e-d4001ebf1319.jpg?x-oss-process=image%2Fformat%2Cwebp"
+      
+    ],
+    variants: [
+      { id: 'v64-1', color: 'Black', sizes: 'S,M,L', prices: [24,24,24], stocks: [15, 12, 8], imageIndex: 1 },
+      { id: 'v64-2', color: 'Khaki', sizes: 'S,M,L', prices: [24,24,24], stocks: [15, 12, 8], imageIndex: 2 },
+            { id: 'v64-3', color: 'Red', sizes: 'S,M,L', prices: [24,24,24], stocks: [15, 12, 8], imageIndex: 3 }
+
+
+
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+     {
+    id: 65,
+    name: "Bandage Long Skirts Se Split Bandage Skirt Streetwea",
+    description: "These bandage long skirts feature a split design, offering a chic and edgy look for streetwear fashion. The bandage style provides a snug fit that accentuates the figure, while the split adds a touch of allure. Perfect for casual outings, parties, or fashion-forward events, these skirts are a versatile addition to any wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/b0a3f956-8345-42ff-865d-a0c01b8dc445.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/5d391c53-bced-430b-abbd-18caa0c6b899.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/693d0c3f-6b39-4981-8f1b-bbe4677a2c23.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/81ef7e74-9baf-4fc4-b72b-96c9ec6a6d03.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v65-1', color: 'Khaki Leopard', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 0 },
+      { id: 'v65-2', color: 'Light Khaki Leopard', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 2 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+   {
+    id: 66,
+    name: "Printed Tie-dyed Mesh Yoga Skirts Women",
+    description: "These printed tie-dyed mesh yoga skirts for women are designed for both style and functionality. Featuring a vibrant tie-dye pattern and breathable mesh fabric, they provide comfort and flexibility during yoga sessions or casual wear. The lightweight material allows for ease of movement, making them perfect for workouts, lounging, or adding a pop of color to your everyday wardrobe.",
+    images: [
+      "https://cf.cjdropshipping.com/17112384/2403240304150322400.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17112384/2403240304150321000.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17112384/2403240304150321500.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/17112384/2403240304140329700.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v66-1', color: 'Chestnut', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 0 },
+      { id: 'v66-2', color: 'Black', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 1 },
+            { id: 'v66-3', color: 'Olive Green', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 2 },
+      { id: 'v66-4', color: 'Twilight Rose', sizes: 'S,M,L,XL', prices: [24,24,24,24], stocks: [15, 12, 8, 6], imageIndex: 2 },
 
 
     ],
