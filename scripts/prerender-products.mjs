@@ -91,6 +91,13 @@ for (const product of products) {
   html = replaceTwitterMeta(html, 'twitter:image', image)
   html = ensureMeta(html, 'name', 'twitter:image:alt', product.name)
   html = replaceCanonical(html, url)
+  const firstImageIndex = product.variants[0]?.imageIndex
+  const coverImage = Number.isInteger(firstImageIndex) && product.images?.[firstImageIndex]
+    ? product.images[firstImageIndex]
+    : product.images?.[0]
+  if (coverImage) {
+    html = html.replace('</head>', `<link rel="preload" as="image" href="${escapeHtml(coverImage)}" fetchpriority="high">\n  </head>`)
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',

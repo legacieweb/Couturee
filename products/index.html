@@ -13,9 +13,17 @@
     <meta property="og:description" content="Discover and shop the Shabil fashion collection online." />
     <meta property="product:price:amount" content="" />
     <meta property="product:price:currency" content="USD" />
+    <style>
+      .site-preloader { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #efe9dc; color: #171816; }
+      .site-preloader__word { display: flex; font-family: Georgia, serif; font-size: clamp(3.5rem, 12vw, 8rem); font-weight: 900; letter-spacing: -.075em; line-height: 1; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="site-preloader" role="status" aria-label="Loading product">
+        <div class="site-preloader__word" aria-hidden="true">SHABIL</div>
+      </div>
+    </div>
     <script type="module" src="/src/productdetails.jsx"></script>
   </body>
 </html>

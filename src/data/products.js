@@ -1347,7 +1347,7 @@ export const products = [
         { id: 'v57-1', color: 'Army green', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 0 },
         { id: 'v57-1', color: 'Grass green camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 2 },
         { id: 'v57-1', color: 'Orange brown camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 3 },
-        { id: 'v57-1', color: 'Snow camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 5 },
+        { id: 'v57-1', color: 'Snow camouflage', sizes: 'S,M,L,XL,2XL', prices: [40,40,40,40,40], stocks: [15, 12, 8, 6,7], imageIndex: 4 },
 
 
 
@@ -1595,6 +1595,45 @@ export const products = [
     ],
     variants: [
       { id: 'v68-1', color: 'Black', sizes: 'S,M,L,XL', prices: [29,29,29,30], stocks: [15, 12, 8, 6], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+     {
+    id: 69,
+    name: "Womens Denim Skirts From Europe And The US",
+    description: "These women's denim skirts from Europe and the US are a classic wardrobe staple. Featuring a timeless denim design, they offer versatility for various outfits and occasions. Perfect for casual wear, these skirts can be paired with different tops and accessories to create stylish looks for everyday wear or special events.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/8bc43f22-b8f0-4f46-81c6-4c6352ef58e5.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/f2ea1fa6-c2ec-4675-b720-345e1f78f1d5.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/5aa698b6-b328-420e-a933-04fbe7ba2cf2.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/38a9e04a-5318-49da-9e9a-7222fd5bb96a.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/d05fb991-ad2a-4c0e-9905-cbaf83a91ccb.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v69-1', color: 'Blue', sizes: 'S,M,L,XL,2XL,3XL', prices: [49,49,49,50,50,50], stocks: [15, 12, 8, 6,7,5,3], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "Skirts",
+    gender: "female",
+    rating: 4.8
+  },
+     {
+    id: 70,
+    name: "Spring Retro High Waist Women Irregular Denim Skirts",
+    description: "These spring retro high waist women's irregular denim skirts are a fashionable choice for a trendy look. Featuring an irregular hemline and high waist design, they offer a unique silhouette that enhances your style. Perfect for casual outings or semi-formal occasions, these skirts can be paired with various tops and accessories to create chic ensembles.",
+    images: [
+      "https://cf.cjdropshipping.com/70a76a37-dfd5-46bc-908e-22e440ac2f32.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/9e63cf07-ab41-4897-b601-23fd1079241e.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/4679f6a6-47cf-4b44-8330-608ff8e1a486.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/3d3cb05e-3c12-4bef-915d-792927937508.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v70-1', color: 'Black', sizes: 'S,M,L,XL', prices: [52,52,52,52], stocks: [15, 12, 8, 6], imageIndex: 0 },
 
     ],
     shippingTime: shippingTimes,

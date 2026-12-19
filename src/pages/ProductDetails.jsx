@@ -8,6 +8,7 @@ import { ChevronRight, ChevronLeft, Ruler, Truck, ShieldCheck, Heart, Minus, Plu
 import { useCart } from '../context/CartContext'
 import { applyProductSeo, resetPageSeo } from '../utils/seo'
 import { productSlug, productUrl } from '../utils/productUrl'
+import { useProductLoading } from '../components/SitePreloader'
 
 const getVariantImageIndex = (product, variant) => {
   const index = variant?.imageIndex
@@ -18,7 +19,9 @@ const ProductDetails = () => {
   const { id } = useParams()
   const navigate = useNavigate()
   const { addToCart, toggleWishlist, isInWishlist } = useCart()
+  const { markReady } = useProductLoading()
   const [product, setProduct] = useState(null)
+  const [notFound, setNotFound] = useState(false)
   const [selectedImage, setSelectedImage] = useState(0)
   const [selectedSize, setSelectedSize] = useState('')
   const [selectedColor, setSelectedColor] = useState('')
@@ -35,6 +38,13 @@ useEffect(() => {
       `${productSlug(p.name)}-${p.id}` === id ||
       productSlug(p.name) === id
     )
+    if (!localProduct) {
+      setProduct(null)
+      setNotFound(true)
+      markReady()
+      return
+    }
+    setNotFound(false)
     if (localProduct && id !== productSlug(localProduct.name)) {
       navigate(productUrl(localProduct), { replace: true })
     }
@@ -51,7 +61,7 @@ useEffect(() => {
       }
     }
     applyProduct(localProduct)
-  }, [id, navigate])
+  }, [id, navigate, markReady])
 
   useEffect(() => {
     if (!product) return undefined
@@ -67,6 +77,7 @@ useEffect(() => {
     setSelectedImage((prev) => (prev - 1 + product.images.length) % product.images.length)
   }
 
+if (notFound) return <div className="px-6 pb-16 pt-32"><h1 className="text-3xl font-bold">Product not found</h1><Link to="/products" className="mt-4 inline-block underline">Browse products</Link></div>
 if (!product) return null
 
   // Get sizes available for the selected color
@@ -122,7 +133,7 @@ if (!product) return null
           {/* Left: Image Carousel */}
           <div className="min-w-0 space-y-3 lg:col-span-5 lg:space-y-6">
             <div className="relative aspect-[4/5] bg-gray-50 overflow-hidden group">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.img
                   key={selectedImage}
                   initial={{ opacity: 0 }}
@@ -130,6 +141,9 @@ if (!product) return null
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5 }}
                   src={product.images[selectedImage]}
+                  fetchPriority="high"
+                  onLoad={markReady}
+                  onError={markReady}
                   alt={product.name}
                   className="w-full h-full object-cover"
                 />

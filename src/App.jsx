@@ -20,7 +20,7 @@ import ShippingPolicy from './pages/ShippingPolicy'
 import RefundsPolicy from './pages/RefundsPolicy'
 import Collection from './pages/Collection'
 import ScrollToTop from './components/ScrollToTop'
-import SitePreloader from './components/SitePreloader'
+import { ProductLoadingProvider } from './components/SitePreloader'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { CartProvider, useCart } from './context/CartContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -308,9 +308,9 @@ function App() {
   const isAdminPath = location.pathname.startsWith('/admin')
 
   return (
+    <ProductLoadingProvider>
     <AuthProvider>
       <CartProvider>
-          <SitePreloader />
           <ScrollToTop />
           <div className="min-h-screen flex flex-col selection:bg-accent selection:text-white">
           {!isDashboardPath && <Navbar />}
@@ -367,6 +367,7 @@ function App() {
         </div>
       </CartProvider>
   </AuthProvider>
+    </ProductLoadingProvider>
 )
 }
 
