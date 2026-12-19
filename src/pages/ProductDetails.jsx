@@ -72,6 +72,11 @@ if (!product) return null
   const sizeIndex = currentVariant?.sizes.split(',').map(s => s.trim()).indexOf(selectedSize) ?? -1
   const inStock = currentVariant ? currentVariant.stocks[sizeIndex] > 0 : false
   const currentPrice = currentVariant ? currentVariant.prices[sizeIndex] : product.variants[0]?.prices[0]
+  const priceDetails = product.variants.map((variant) => {
+    const sizes = variant.sizes.split(',').map((size) => size.trim())
+    const prices = sizes.map((size, index) => `${size}: $${variant.prices[index]?.toLocaleString() || 'N/A'}`)
+    return `${variant.color} — ${prices.join(', ')}`
+  }).join('\n')
   const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3)
 
   const handleAddToCart = () => {
@@ -313,7 +318,7 @@ if (!product) return null
               {/* Refined Accordions */}
               <div className="pt-12 border-t border-gray-100 space-y-6">
                 {[
-                  { id: 'details', label: 'Artisanal Details', content: product.description },
+                  { id: 'details', label: 'Prices', content: priceDetails },
                   { id: 'care', label: 'Composition & Care', content: '100% Premium Kenya Silk. Dry clean only. Handle with extreme care to preserve the hand-beaded elements.' },
                   { id: 'shipping', label: 'Delivery & Returns', content: 'Available delivery destinations and estimates are shown at checkout for this item. See our shipping and returns policies for more information.' }
                 ].map((item) => (
@@ -333,7 +338,7 @@ if (!product) return null
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-6 text-sm text-gray-500 leading-relaxed font-serif italic">{item.content}</p>
+                          <p className="pt-6 whitespace-pre-line text-sm text-gray-500 leading-relaxed font-serif italic">{item.content}</p>
                         </motion.div>
                       )}
                     </AnimatePresence>
