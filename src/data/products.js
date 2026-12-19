@@ -1682,4 +1682,44 @@ export const products = [
     gender: "female",
     rating: 4.8
   },
+    {
+    id: 73,
+    name: "Men's High-end Breathable Sleeveless Knitted Undershirt For Sports And Fitness",
+    description: "This men's high-end breathable sleeveless knitted undershirt is designed for sports and fitness enthusiasts. Made from premium materials, it offers excellent breathability and moisture-wicking properties, keeping you cool and comfortable during workouts. The sleeveless design allows for a full range of motion, making it ideal for various physical activities. Perfect for layering or wearing on its own, this undershirt combines style with functionality.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/fd6e164e-0757-4f32-adfd-b2cc35a83b4a.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/7a9410ab-d645-42a6-9577-f7f520b57002.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/17aec7ac-c25d-4a0a-9533-b3a845c33691.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/a3aa0749-a5fa-4527-a668-50ccbe636f2e.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/1528978d-0dce-496a-b763-833ee24a9e46.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/7e732b0f-c438-4984-9dc4-c4ece958d791.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/09/02/52d2095e-eb04-475d-a2e4-7b0df10b692c_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v73-1', color: 'Apricot', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 0 },
+            { id: 'v73-2', color: 'Black', sizes: 'S,M,L,XL,XXL', prices: [30, 30,30,30,30], stocks: [12, 15, 9, 9,8], imageIndex: 3 },
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
+      {
+    id: 74,
+    name: "Men's Cotton Short Sleeve T-Shirt - European Size Loose Fit White Ink DTG Printed Casual Top",
+    description: "This men's cotton short sleeve T-shirt is designed for comfort and style, featuring a loose fit that adheres to European sizing standards. Made from high-quality cotton, it offers breathability and softness, making it ideal for casual wear. The white ink DTG printed design adds a unique touch, allowing you to express your personality while staying comfortable throughout the day.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/12/08/01/42f99c6e-f680-4710-aba6-d27763e6ce51.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/08/01/c26eb62f-1b66-452a-a0ef-23156d68ff79.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/b996bc6b-a426-4be4-98a8-5ac8f28628de.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800"
+    ],
+    variants: [
+      { id: 'v74-1', color: 'Apricot', sizes: 'S,M,L,XL,XXL', prices: [26, 26,26,26,26], stocks: [12, 15, 9, 9,8], imageIndex: 0 },
+            { id: 'v74-2', color: 'Black', sizes: 'S,M,L,XL,XXL', prices: [26, 26,26,26,26], stocks: [12, 15, 9, 9,8], imageIndex: 1 },
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
 ];
