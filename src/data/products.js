@@ -1809,6 +1809,30 @@ export const products = [
     shippingTime: shippingTimes,
     category: "T-Shirts",
     gender: "male",
+    rating: 5.0
+  },
+   {
+    id: 79,
+    name: "Men's Pure Cotton Straight Fit T-Shirt Loose Casual Short Sleeve Summer Top For Daily Wear",
+    description: "This men's pure cotton straight fit T-shirt is designed for comfort and casual style. Made from high-quality cotton, it offers breathability and softness, making it ideal for daily wear during the summer. The loose fit and short sleeves provide ease of movement, ensuring comfort throughout the day. Perfect for pairing with jeans or shorts, this T-shirt combines simplicity with practicality for a relaxed and stylish look.",
+    images: [
+      "https://cf.cjdropshipping.com/quick/product/ba4b353d-68ca-4398-a657-be5c46e93372.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/59df2acf-f214-4d8f-8a8f-15196b7afdbf.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/8d70f878-e817-4e4c-9eb3-f4d510fa7dc7.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/62231fcb-c000-4d8a-9766-59b803415897.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/e189e077-074e-4240-83eb-6548126f1424.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/quick/product/4c5398c3-8992-4725-a71d-98fe35886f01.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+            { id: 'v79-1', color: 'Beige', sizes: 'XS,S,M,L,XL,XXL', prices: [24, 24,24,24,24,24], stocks: [12, 15, 9, 9,8,6], imageIndex: 0 },
+                        { id: 'v79-2', color: 'Black', sizes: 'XS,S,M,L,XL,XXL', prices: [24, 24,24,24,24,24], stocks: [12, 15, 9, 9,8,6], imageIndex: 2 },
+            { id: 'v79-3', color: 'White', sizes: 'XS,S,M,L,XL,XXL', prices: [24, 24,24,24,24,24], stocks: [12, 15, 9, 9,8,6], imageIndex: 3 },
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
     rating: 4.5
   },
 ];
