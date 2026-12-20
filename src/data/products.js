@@ -1821,7 +1821,8 @@ export const products = [
       "https://cf.cjdropshipping.com/quick/product/8d70f878-e817-4e4c-9eb3-f4d510fa7dc7.jpg?x-oss-process=image%2Fformat%2Cwebp",
       "https://cf.cjdropshipping.com/quick/product/62231fcb-c000-4d8a-9766-59b803415897.jpg?x-oss-process=image%2Fformat%2Cwebp",
       "https://cf.cjdropshipping.com/quick/product/e189e077-074e-4240-83eb-6548126f1424.jpg?x-oss-process=image%2Fformat%2Cwebp",
-      "https://cf.cjdropshipping.com/quick/product/4c5398c3-8992-4725-a71d-98fe35886f01.jpg?x-oss-process=image%2Fformat%2Cwebp"
+      "https://cf.cjdropshipping.com/quick/product/4c5398c3-8992-4725-a71d-98fe35886f01.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/05/03/9631178d-5264-4e5e-96d8-cbaa563d4175.jpg?x-oss-process=image%2Fformat%2Cwebp"
     ],
     variants: [
             { id: 'v79-1', color: 'Beige', sizes: 'XS,S,M,L,XL,XXL', prices: [24, 24,24,24,24,24], stocks: [12, 15, 9, 9,8,6], imageIndex: 0 },
