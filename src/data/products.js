@@ -1836,4 +1836,29 @@ export const products = [
     gender: "male",
     rating: 4.5
   },
+  {
+    id: 80,
+    name: "Men's Retro Henley-Neck Long-Sleeve T-Shirt",
+    description: "This men's retro Henley-neck long-sleeve T-shirt combines classic style with modern comfort. Featuring a Henley neckline and long sleeves, it offers a timeless look suitable for various occasions. Made from high-quality materials, it provides warmth and softness, making it ideal for cooler weather. Perfect for layering or wearing on its own, this T-shirt is a versatile addition to any wardrobe, blending vintage aesthetics with everyday practicality.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/e28e930c-4956-4012-85ac-6d47bbef4261_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/1bf6c680-2d0f-40a7-a8aa-c62bf5256d3f_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/03529373-8308-4844-a2a9-93c797c57400_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/98b19815-f911-4c02-9a20-90a0dbe0801e_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/e28e930c-4956-4012-85ac-6d47bbef4261_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/a0c6ffb9-276f-44d8-a714-07bf3e30bcc7_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/01/03/85154992-2fa0-4377-9bc0-94f9bce54012_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+            { id: 'v80-1', color: 'Army Green Camouflage', sizes: 'M,L,XL,XXL,3XL', prices: [52, 52,52,52,52], stocks: [12, 15, 9, 9,8], imageIndex: 0 },
+            { id: 'v80-2', color: 'Card Green Camouflage', sizes: 'M,L,XL,XXL,3XL', prices: [52, 52,52,52,52], stocks: [12, 15, 9, 9,8], imageIndex: 1 },
+            { id: 'v80-3', color: 'Gray Green Camouflage', sizes: 'M,L,XL,XXL,3XL', prices: [52, 52,52,52,52], stocks: [12, 15, 9, 9,8], imageIndex: 2 },
+
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
 ];
