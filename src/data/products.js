@@ -1861,4 +1861,25 @@ export const products = [
     gender: "male",
     rating: 4.5
   },
+     {
+    id: 81,
+    name: "Men's American-style Streetwear Loose-fit Crewneck Drop-shoulder Long-sleeve Top",
+    description: "This men's American-style streetwear loose-fit crewneck drop-shoulder long-sleeve top is designed for a relaxed and trendy look. Featuring a loose fit, crewneck design, and drop shoulders, it offers comfort and style for casual wear. Made from high-quality materials, it provides warmth and softness, making it suitable for various occasions. Perfect for pairing with jeans or joggers, this long-sleeve top combines contemporary streetwear aesthetics with everyday practicality.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/11/28/07/2210745a-fe66-43e8-b780-64cfc3edbfb3_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/28/07/84d67e9c-28ba-4e76-8c31-06dcdeedcf2d_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/28/07/8568df31-725e-4e19-b478-91a0f6f40eb7_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/28/07/9b9d272a-aa5c-4776-ba0f-7c54909ed147_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/28/07/f43ecb01-b953-4dd4-9361-ffa0cee3c0e1.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/11/28/07/f43ecb01-b953-4dd4-9361-ffa0cee3c0e1.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+            { id: 'v81-1', color: 'Black', sizes: 'S,M,L,XL,XXL', prices: [44, 44,44,44,44], stocks: [12, 15, 9, 9,8,6], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 5.0
+  },
 ];
