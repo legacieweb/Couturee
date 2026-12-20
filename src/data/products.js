@@ -1746,4 +1746,69 @@ export const products = [
     gender: "male",
     rating: 4.5
   },
+   {
+    id: 76,
+    name: "Men's Loose Fit Polyester T-Shirt with Japanese Sakura Print - Casual Streetwear Short Sleeve Top for Daily Wear",
+    description: "This men's loose fit polyester T-shirt features a Japanese Sakura print, offering a stylish and casual streetwear look. Made from high-quality polyester, it provides comfort and durability for daily wear. The short sleeve design and loose fit ensure ease of movement, making it perfect for various activities. Ideal for pairing with jeans or shorts, this T-shirt combines fashion with functionality for everyday style.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/12/06/01/92c670f8-cc31-4248-9b92-c48c4d0f6d8b.jpg?x-oss-process=image/format,webp,image/resize,m_fill,m_pad,w_800,h_800",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/06/01/e1028ef3-96fe-4580-88ab-a0d6d393869c.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/06/01/564f0eb0-c21c-46a5-9d60-e5cbcf0cb342.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/06/01/23275d6b-c485-459f-9580-b5f3f2445dab.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/06/01/c4e4a849-dff7-48a8-86c0-2a35e43bf0ff.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v76-1', color: 'Khaki', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 1 },
+            { id: 'v76-2', color: 'White', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 2 },
+      { id: 'v76-3', color: 'Green', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 3 },
+      { id: 'v76-4', color: 'Black', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 0},
+      { id: 'v76-5', color: 'Sky Blue', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 4 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
+    {
+    id: 77,
+    name: "Amazon Cross-border Amazon EBay European And American Men's D Printed T-shirt Round Neck Short Sleeve Graffiti Men's Short Sleeve",
+    description: "This Amazon cross-border European and American men's D printed T-shirt features a round neck and short sleeves, showcasing a graffiti-inspired design. Made from high-quality materials, it offers comfort and durability for everyday wear. The unique print adds a touch of urban style, making it perfect for casual outings or streetwear fashion. Ideal for pairing with jeans or shorts, this T-shirt combines contemporary aesthetics with practical wearability.",
+    images: [
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/89d043ac-58c4-4d71-9829-a74ab2760f2d.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/6630cdf8-8ee8-4265-924d-12ab9fd666ed.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/eb1969a0-4afa-4661-8b0b-e2e96fff87e0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/07115ad8-7c8a-42d1-b216-feb4cbbcb44f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/d41f047a-682f-44a6-b03b-5980e6136a0b.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+      { id: 'v77-1', color: 'White', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 0 },
+            { id: 'v77-2', color: 'Black', sizes: 'S,M,L,XL,XXL', prices: [20, 20,20,20,20], stocks: [12, 15, 9, 9,8], imageIndex: 1 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
+   {
+    id: 78,
+    name: "Vintage Distressed Religious Graphic T-Shirt - Men's Casual Short Sleeve Crew Neck Tee Top",
+    description: "This vintage distressed religious graphic T-shirt is designed for men who appreciate a casual and stylish look. Featuring a crew neck and short sleeves, it offers comfort and ease of wear. The distressed design and religious graphic print add a unique touch, making it perfect for everyday casual outfits or layering with other pieces. Ideal for pairing with jeans or shorts, this T-shirt combines vintage aesthetics with modern comfort.",
+    images: [
+      "https://oss-cf.cjdropshipping.com/product/2026/12/02/02/6102f65c-1c16-4311-bd0e-418c4cb1a56e.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/02/02/5adfab52-3a33-4659-8ef3-49ef67385851.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://oss-cf.cjdropshipping.com/product/2026/12/02/02/693d33eb-f17c-4db2-a17c-6b50c01a9151.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/07115ad8-7c8a-42d1-b216-feb4cbbcb44f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cj-product-center.oss-accelerate.aliyuncs.com/supplier/1688/d41f047a-682f-44a6-b03b-5980e6136a0b.jpg?x-oss-process=image%2Fformat%2Cwebp"
+    ],
+    variants: [
+            { id: 'v78-1', color: 'Black', sizes: 'S,M,L,XL,XXL,3XL', prices: [26, 26,26,26,26,26], stocks: [12, 15, 9, 9,8,6], imageIndex: 0 },
+
+    ],
+    shippingTime: shippingTimes,
+    category: "T-Shirts",
+    gender: "male",
+    rating: 4.5
+  },
 ];
